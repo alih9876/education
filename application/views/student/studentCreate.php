@@ -31,9 +31,9 @@
                                     <div class="alert alert-warning"><?php echo $error_message; ?></div>
                                 <?php } ?>
                                 <?php echo $this->customlib->getCSRF(); ?>
-                                <input type="hidden" name="sibling_name" value="<?php echo set_value('sibling_name'); ?>" id="sibling_name_next">
-                                <input type="hidden" name="sibling_id" value="<?php echo set_value('sibling_id', 0); ?>" id="sibling_id">
-                                <div class="row">
+                                <!-- <input type="hidden" name="sibling_name" value="<?php //echo set_value('sibling_name'); ?>" id="sibling_name_next">
+                                <input type="hidden" name="sibling_id" value="<?php //echo set_value('sibling_id', 0); ?>" id="sibling_id"> -->
+                                <!-- <div class="row">
                                     <?php if (!$adm_auto_insert) {  ?>
                                         <div class="col-md-3">
                                             <div class="form-group">
@@ -84,7 +84,7 @@
                                         </div>
                                     </div>
 
-                                </div>
+                                </div> -->
                                 <div class="row">
 
                                     <div class="col-md-3">
@@ -103,7 +103,7 @@
                                             </div>
                                         </div>
                                     <?php } ?>
-                                    <div class="col-md-3">
+                                    <!-- <div class="col-md-3">
                                         <div class="form-group">
                                             <label for="exampleInputFile"> <?php echo $this->lang->line('gender'); ?></label><small class="req"> *</small>
                                             <select class="form-control" name="gender">
@@ -121,7 +121,14 @@
                                             </select>
                                             <span class="text-danger"><?php echo form_error('gender'); ?></span>
                                         </div>
-                                    </div>
+                                    </div>-->
+                                    <!-- <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail1"><?php //echo $this->lang->line('address'); ?></label><small class="req"> *</small>
+                                            <input id="address" name="address" placeholder="" type="text" class="form-control date"  value="<?php echo set_value('address'); ?>" />
+                                            <span class="text-danger"><?php //echo form_error('address'); ?></span>
+                                        </div>
+                                    </div> -->
                                     <div class="col-md-3">
                                         <div class="form-group">
                                             <label for="exampleInputEmail1"><?php echo $this->lang->line('date_of_birth'); ?></label><small class="req"> *</small>
@@ -129,8 +136,32 @@
                                             <span class="text-danger"><?php echo form_error('dob'); ?></span>
                                         </div>
                                     </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('mobile_no'); ?></label>
+                                            <input id="mobileno" name="mobileno" placeholder="" type="text" class="form-control"  value="<?php echo set_value('mobileno'); ?>" />
+                                            <span class="text-danger"><?php echo form_error('mobileno'); ?></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail1">Time & Fees Plans</label>
+                                            <select  id="time_fees_plan" name="time_fees_plan" class="form-control" >
+                                                <option value="">Select Plans</option>
+                                                <option value="1">2 Days Madrassah (Tue & Thurs) - £20</option>
+                                                <option value="2">3 Days Madrassah (Mon, Wed & Fri) - £25</option>
+                                                <option value="3">5 Days Madrassah (Mon to Fri) - £40</option>
+                                                <option value="4">Nursery Class (Tue & Thurs) - £10</option>
+                                                <option value="5">Urdu Class (Sat & Sun) - £20</option>
+                                                <option value="6">Weekend Madrassah (Sat & Sun) - TBC</option>
+                                                <option value="7">Arabic Class (Sat & Sun) - £20</option>
+                                                <option value="8">Arabic & Islamic Studies (Tue, Wed & Thursday) - £45</option>
+                                            </select>
+                                            <span class="text-danger"><?php echo form_error('time_fees_plan'); ?></span>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="row">
+                                <!-- <div class="row">
                                   <?php if ($sch_setting->category) {  ?>
                                     <div class="col-md-2">
                                         <div class="form-group">
@@ -184,8 +215,8 @@
                                             </div>
                                         </div>
                                     <?php } ?>
-                                </div>
-                                <div class="row">
+                                </div> -->
+                                <!-- <div class="row">
                                   <?php if ($sch_setting->admission_date) {  ?>
                                     <div class="col-md-3">
                                         <div class="form-group">
@@ -301,12 +332,12 @@
                                         </div>
                                     </div>
 
-                                </div>
-                                <div class="row">
+                                </div> -->
+                                <!-- <div class="row">
                                     <?php
-                                    echo display_custom_fields('students');
+                                     //echo display_custom_fields('students');
                                     ?>
-                                </div>
+                                </div> -->
 
                             </div>
                         </div>
@@ -314,100 +345,9 @@
                             <h4 class="pagetitleh2"><?php echo $this->lang->line('parent_guardian_detail'); ?></h4>
                             <div class="around10">
                                 <div class="row">
-                                  <?php if ($sch_setting->father_name) {  ?>
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('father_name'); ?></label>
-                                            <input id="father_name" name="father_name" placeholder="" type="text" class="form-control"  value="<?php echo set_value('father_name'); ?>" />
-                                            <span class="text-danger"><?php echo form_error('father_name'); ?></span>
-                                        </div>
-                                    </div>
-                                <?php } if ($sch_setting->father_phone) {  ?>
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('father_phone'); ?></label>
-                                            <input id="father_phone" name="father_phone" placeholder="" type="text" class="form-control"  value="<?php echo set_value('father_phone'); ?>" />
-                                            <span class="text-danger"><?php echo form_error('father_phone'); ?></span>
-                                        </div>
-                                    </div>
-                                <?php } if ($sch_setting->father_occupation) { ?>
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('father_occupation'); ?></label>
-                                            <input id="father_occupation" name="father_occupation" placeholder="" type="text" class="form-control"  value="<?php echo set_value('father_occupation'); ?>" />
-                                            <span class="text-danger"><?php echo form_error('father_occupation'); ?></span>
-                                        </div>
-                                    </div>
-                                <?php } if ($sch_setting->father_pic) { ?>
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="exampleInputFile"><?php echo $this->lang->line('father'); ?> <?php echo $this->lang->line('photo'); ?></label>
-                                            <div><input class="filestyle form-control" type='file' name='father_pic' id="file" size='20' />
-                                            </div>
-                                            <span class="text-danger"><?php echo form_error('file'); ?></span></div>
-                                        </div>
-                                    <?php } ?>
-                                </div>
-                                <div class="row">
-                                  <?php if ($sch_setting->mother_name) { ?>
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('mother_name'); ?></label>
-                                            <input id="mother_name" name="mother_name" placeholder="" type="text" class="form-control"  value="<?php echo set_value('mother_name'); ?>" />
-                                            <span class="text-danger"><?php echo form_error('mother_name'); ?></span>
-                                        </div>
-                                    </div>
-                                <?php } if ($sch_setting->mother_phone) { ?>
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('mother_phone'); ?></label>
-                                            <input id="mother_phone" name="mother_phone" placeholder="" type="text" class="form-control"  value="<?php echo set_value('mother_phone'); ?>" />
-                                            <span class="text-danger"><?php echo form_error('mother_phone'); ?></span>
-                                        </div>
-                                    </div>
-                                <?php } if ($sch_setting->mother_occupation) { ?>
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('mother_occupation'); ?></label>
-                                            <input id="mother_occupation" name="mother_occupation" placeholder="" type="text" class="form-control"  value="<?php echo set_value('mother_occupation'); ?>" />
-                                            <span class="text-danger"><?php echo form_error('mother_occupation'); ?></span>
-                                        </div>
-                                    </div>
-                                <?php } if ($sch_setting->mother_pic) { ?>
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="exampleInputFile"><?php echo $this->lang->line('mother'); ?> <?php echo $this->lang->line('photo'); ?></label>
-                                            <div><input class="filestyle form-control" type='file' name='mother_pic' id="file" size='20' />
-                                            </div>
-                                            <span class="text-danger"><?php echo form_error('file'); ?></span></div>
-                                        </div>
-                                    <?php } ?>
-                                </div>
-                                <div class="row">
-                                    <div class="form-group col-md-12">
-                                        <label><?php echo $this->lang->line('if_guardian_is'); ?><small class="req"> *</small>&nbsp;&nbsp;&nbsp;</label>
-                                        <label class="radio-inline">
-                                            <input type="radio" name="guardian_is" <?php
-                                            echo set_value('guardian_is') == "father" ? "checked" : "";
-                                            ?>   value="father"> <?php echo $this->lang->line('father'); ?>
-                                        </label>
-                                        <label class="radio-inline">
-                                            <input type="radio" name="guardian_is" <?php
-                                            echo set_value('guardian_is') == "mother" ? "checked" : "";
-                                            ?>   value="mother"> <?php echo $this->lang->line('mother'); ?>
-                                        </label>
-                                        <label class="radio-inline">
-                                            <input type="radio" name="guardian_is" <?php
-                                            echo set_value('guardian_is') == "other" ? "checked" : "";
-                                            ?>   value="other"> <?php echo $this->lang->line('other'); ?>
-                                        </label>
-                                        <span class="text-danger"><?php echo form_error('guardian_is'); ?></span>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-6">
+                                    <div class="col-md-12">
                                         <div class="row">
-                                            <div class="col-md-6">
+                                            <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('guardian_name'); ?></label><small class="req"> *</small>
                                                     <input id="guardian_name" name="guardian_name" placeholder="" type="text" class="form-control"  value="<?php echo set_value('guardian_name'); ?>" />
@@ -415,7 +355,7 @@
                                                 </div>
                                             </div>
                                             <?php  if ($sch_setting->guardian_relation) { ?>
-                                                <div class="col-md-6">
+                                                <div class="col-md-3">
                                                     <div class="form-group">
                                                         <label for="exampleInputEmail1"><?php echo $this->lang->line('guardian_relation'); ?></label>
                                                         <input id="guardian_relation" name="guardian_relation" placeholder="" type="text" class="form-control"  value="<?php echo set_value('guardian_relation'); ?>" />
@@ -423,49 +363,56 @@
                                                     </div>
                                                 </div>
                                             <?php } ?>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-6">
+                                            <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('guardian_phone'); ?></label><small class="req"> *</small>
                                                     <input id="guardian_phone" name="guardian_phone" placeholder="" type="text" class="form-control"  value="<?php echo set_value('guardian_phone'); ?>" />
                                                     <span class="text-danger"><?php echo form_error('guardian_phone'); ?></span>
                                                 </div>
                                             </div>
-                                            <div class="col-md-6">
+                                            <div class="col-md-3">
                                                 <div class="form-group">
-                                                    <label for="exampleInputEmail1"><?php echo $this->lang->line('guardian_occupation'); ?></label>
-                                                    <input id="guardian_occupation" name="guardian_occupation" placeholder="" type="text" class="form-control"  value="<?php echo set_value('guardian_occupation'); ?>" />
-                                                    <span class="text-danger"><?php echo form_error('guardian_occupation'); ?></span>
+                                                    <label for="exampleInputEmail1"><?php echo $this->lang->line('guardian_email'); ?></label>
+                                                    <input id="guardian_email" name="guardian_email" placeholder="" type="text" class="form-control"  value="<?php echo set_value('guardian_email'); ?>" />
+                                                    <span class="text-danger"><?php echo form_error('guardian_email'); ?></span>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <?php  if ($sch_setting->guardian_email) { ?>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="exampleInputEmail1"><?php echo $this->lang->line('guardian_email'); ?></label>
-                                                <input id="guardian_email" name="guardian_email" placeholder="" type="text" class="form-control"  value="<?php echo set_value('guardian_email'); ?>" />
-                                                <span class="text-danger"><?php echo form_error('guardian_email'); ?></span>
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="exampleInputEmail1">2nd <?php echo $this->lang->line('guardian_name'); ?></label><small class="req"> *</small>
+                                                    <input id="guardian_name_2" name="guardian_name_2" placeholder="" type="text" class="form-control"  value="<?php echo set_value('guardian_name_2'); ?>" />
+                                                    <span class="text-danger"><?php echo form_error('guardian_name_2'); ?></span>
+                                                </div>
+                                            </div>
+                                            <?php  if ($sch_setting->guardian_relation) { ?>
+                                                <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label for="exampleInputEmail1">2nd <?php echo $this->lang->line('guardian_relation'); ?></label>
+                                                        <input id="guardian_relation_2" name="guardian_relation_2" placeholder="" type="text" class="form-control"  value="<?php echo set_value('guardian_relation_2'); ?>" />
+                                                        <span class="text-danger"><?php echo form_error('guardian_relation_2'); ?></span>
+                                                    </div>
+                                                </div>
+                                            <?php } ?>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="exampleInputEmail1">2nd <?php echo $this->lang->line('guardian_phone'); ?></label><small class="req"> *</small>
+                                                    <input id="guardian_phone_2" name="guardian_phone_2" placeholder="" type="text" class="form-control"  value="<?php echo set_value('guardian_phone_2'); ?>" />
+                                                    <span class="text-danger"><?php echo form_error('guardian_phone_2'); ?></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="exampleInputEmail1">2nd <?php echo $this->lang->line('guardian_email'); ?></label>
+                                                    <input id="guardian_email_2" name="guardian_email_2" placeholder="" type="text" class="form-control"  value="<?php echo set_value('guardian_email_2'); ?>" />
+                                                    <span class="text-danger"><?php echo form_error('guardian_email_2'); ?></span>
+                                                </div>
                                             </div>
                                         </div>
-                                    <?php } if ($sch_setting->guardian_pic) { ?>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <label for="exampleInputFile"><?php echo $this->lang->line('guardian'); ?> <?php echo $this->lang->line('photo'); ?></label>
-                                                <div><input class="filestyle form-control" type='file' name='guardian_pic' id="file" size='20' />
-                                                </div>
-                                                <span class="text-danger"><?php echo form_error('file'); ?></span></div>
-                                            </div>
-                                        <?php } if ($sch_setting->guardian_address) { ?>
-                                            <div class="col-md-6">
-                                                <label for="exampleInputEmail1"><?php echo $this->lang->line('guardian_address'); ?></label>
-                                                <textarea id="guardian_address" name="guardian_address" placeholder="" class="form-control" rows="2"><?php echo set_value('guardian_address'); ?></textarea>
-                                                <span class="text-danger"><?php echo form_error('guardian_address'); ?></span>
-                                            </div>
-                                        <?php } ?>
                                     </div>
                                 </div>
+                            </div>
                             </div>
 
 
@@ -473,42 +420,29 @@
                              <div class="panel box collapsed-box border0 mb0">
                                 <div class="addmoredetail-title">
 
-                                    <a data-widget="collapse" data-original-title="Collapse" class="collapsed btn boxplus">
+                                    <!-- <a data-widget="collapse" data-original-title="Collapse" class="collapsed btn boxplus"> -->
                                         <i class="fa fa-fw fa-plus"></i><?php echo $this->lang->line('add_more_details'); ?>
-                                    </a>
+                                    <!-- </a>  -->
 
                                 </div>
-                                <div class="box-body">
+                                <div class="box-body" style="display:block;">
                                     <div class="mb25 bozero">
                                         <h4 class="pagetitleh2"><?php echo $this->lang->line('student'); ?> <?php echo $this->lang->line('address'); ?> <?php echo $this->lang->line('details'); ?></h4>
+
 
                                         <div class="row around10">
                                            <?php if ($sch_setting->current_address) { ?>
                                             <div class="col-md-6">
-                                                <div class="checkbox">
+                                                <!-- <div class="checkbox">
                                                     <label>
                                                         <input type="checkbox" id="autofill_current_address" onclick="return auto_fill_guardian_address();">
-                                                        <?php echo $this->lang->line('if_guardian_address_is_current_address'); ?>
+                                                        <?php //echo $this->lang->line('if_guardian_address_is_current_address'); ?>
                                                     </label>
-                                                </div>
+                                                </div> -->
                                                 <div class="form-group">
                                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('current_address'); ?></label>
                                                     <textarea id="current_address" name="current_address" placeholder=""  class="form-control" ><?php echo set_value('current_address'); ?><?php echo set_value('current_address'); ?></textarea>
                                                     <span class="text-danger"><?php echo form_error('current_address'); ?></span>
-                                                </div>
-                                            </div>
-                                        <?php } if ($sch_setting->permanent_address) { ?>
-                                            <div class="col-md-6">
-                                                <div class="checkbox">
-                                                    <label>
-                                                        <input type="checkbox" id="autofill_address"onclick="return auto_fill_address();">
-                                                        <?php echo $this->lang->line('if_permanent_address_is_current_address'); ?>
-                                                    </label>
-                                                </div>
-                                                <div class="form-group">
-                                                    <label for="exampleInputEmail1"><?php echo $this->lang->line('permanent_address'); ?></label>
-                                                    <textarea id="permanent_address" name="permanent_address" placeholder="" class="form-control"></textarea>
-                                                    <span class="text-danger"><?php echo form_error('permanent_address'); ?></span>
                                                 </div>
                                             </div>
                                         <?php } ?>
@@ -631,26 +565,35 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <label for="exampleInputEmail1"><?php echo $this->lang->line('ifsc_code'); ?></label>
-                                                <input id="ifsc_code" name="ifsc_code" placeholder="" type="text" class="form-control"  value="<?php echo set_value('ifsc_code'); ?>" />
-                                                <span class="text-danger"><?php echo form_error('ifsc_code'); ?></span>
+                                                <label for="exampleInputEmail1">Sort Code </label>
+                                                <input id="sort_code" name="sort_code" placeholder="" type="text" class="form-control"  value="<?php echo set_value('sort_code'); ?>" />
+                                                <span class="text-danger"><?php echo form_error('sort_code'); ?></span>
                                             </div>
                                         </div>
                                     </div>
                                 <?php } ?>
                                 <div class="row around10">
-                                   <?php if ($sch_setting->national_identification_no) { ?>
+                                   <?php //if ($sch_setting->national_identification_no) { ?>
                                     <div class="col-md-4">
                                         <div class="form-group">
                                             <label for="exampleInputEmail1">
-                                                <?php echo $this->lang->line('national_identification_no'); ?>
+                                                Account Holder's Name
                                             </label>
-                                            <input id="adhar_no" name="adhar_no" placeholder="" type="text" class="form-control"  value="<?php echo set_value('adhar_no'); ?>" />
-                                            <span class="text-danger"><?php echo form_error('adhar_no'); ?></span>
+                                            <input id="bank_account_holder_name" name="bank_account_holder_name" placeholder="" type="text" class="form-control"  value="<?php echo set_value('bank_account_holder_name'); ?>" />
+                                            <span class="text-danger"><?php echo form_error('bank_account_holder_name'); ?></span>
                                         </div>
                                     </div>
-                                <?php } if ($sch_setting->local_identification_no) { ?>
                                     <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail1">
+                                                Account Holder's Address
+                                            </label>
+                                            <input id="bank_account_holder_address" name="bank_account_holder_address" placeholder="" type="text" class="form-control"  value="<?php echo set_value('bank_account_holder_address'); ?>" />
+                                            <span class="text-danger"><?php echo form_error('bank_account_holder_address'); ?></span>
+                                        </div>
+                                    </div>
+                                <?php //} if ($sch_setting->local_identification_no) { ?>
+                                    <!-- <div class="col-md-4">
                                         <div class="form-group">
                                             <label for="exampleInputEmail1">
                                                 <?php echo $this->lang->line('local_identification_no'); ?>
@@ -658,43 +601,51 @@
                                             <input id="samagra_id" name="samagra_id" placeholder="" type="text" class="form-control"  value="<?php echo set_value('samagra_id'); ?>" />
                                             <span class="text-danger"><?php echo form_error('samagra_id'); ?></span>
                                         </div>
-                                    </div>
-                                <?php } if ($sch_setting->rte) { ?>
+                                    </div> -->
+                                <!-- <?php //} if ($sch_setting->rte) { ?>
                                    <div class="col-md-4">
-                                    <label><?php echo $this->lang->line('rte'); ?></label>
+                                    <label><?php //echo $this->lang->line('rte'); ?></label>
                                     <div class="radio" style="margin-top: 2px;">
                                         <label><input class="radio-inline" type="radio" name="rte" value="Yes"  <?php
-                                        echo set_value('rte') == "yes" ? "checked" : "";
-                                        ?>  ><?php echo $this->lang->line('yes'); ?></label>
+                                        //echo set_value('rte') == "yes" ? "checked" : "";
+                                        ?>  ><?php //echo $this->lang->line('yes'); ?></label>
                                         <label><input class="radio-inline" checked="checked" type="radio" name="rte" value="No" <?php
-                                        echo set_value('rte') == "no" ? "checked" : "";
-                                        ?>  ><?php echo $this->lang->line('no'); ?></label>
+                                       // echo set_value('rte') == "no" ? "checked" : "";
+                                        ?>  ><?php //echo $this->lang->line('no'); ?></label>
                                     </div>
-                                    <span class="text-danger"><?php echo form_error('rte'); ?></span>
-                                </div>
-                            <?php } if ($sch_setting->previous_school_details) {  ?>
+                                    <span class="text-danger"><?php //echo form_error('rte'); ?></span>
+                                </div> -->
+                            <?php //} if ($sch_setting->previous_school_details) {  ?>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="exampleInputEmail1"><?php echo $this->lang->line('previous_school_details'); ?></label>
-                                        <textarea class="form-control" rows="3" placeholder="" name="previous_school"></textarea>
+                                        <input id="previous_school" name="previous_school" placeholder="" type="text" class="form-control"  value="<?php echo set_value('previous_school'); ?>" />
+                                        <!-- <textarea class="form-control" rows="3" placeholder="" name="previous_school"></textarea> -->
                                         <span class="text-danger"><?php echo form_error('previous_school'); ?></span>
                                     </div>
                                 </div>
-                            <?php } if ($sch_setting->student_note) {  ?>
+                            <?php // } if ($sch_setting->student_note) {  ?>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="exampleInputEmail1"><?php echo $this->lang->line('note'); ?></label>
-                                        <textarea class="form-control" rows="3" placeholder="" name="note"></textarea>
-                                        <span class="text-danger"><?php echo form_error('note'); ?></span>
+                                        <label for="exampleInputEmail1">Amount of time in Institute</label>
+                                        <input id="prev_amount_of_time" name="prev_amount_of_time" placeholder="" type="text" class="form-control"  value="<?php echo set_value('prev_amount_of_time'); ?>" />
+                                        <!-- <textarea class="form-control" rows="3" placeholder="" name="note"></textarea> -->
+                                        <span class="text-danger"><?php //echo form_error('note'); ?></span>
                                     </div>
                                 </div>
-                            <?php } ?>
-
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail1">Reason Left</label>
+                                        <textarea class="form-control" rows="3" placeholder="" name="reason_left"></textarea>
+                                        <span class="text-danger"><?php //echo form_error('note'); ?></span>
+                                    </div>
+                                </div>
+                            <?php //} ?>
 
                         </div>
                     </div>
-                    <div id='upload_documents_hide_show'>
-                     <?php 	if ($sch_setting->upload_documents) {  ?>
+                    <!-- <div id='upload_documents_hide_show'>
+                     <?php 	//if ($sch_setting->upload_documents) {  ?>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="tshadow bozero">
@@ -705,8 +656,8 @@
                                             <table class="table">
                                                 <tbody><tr>
                                                     <th style="width: 10px">#</th>
-                                                    <th><?php echo $this->lang->line('title'); ?></th>
-                                                    <th><?php echo $this->lang->line('documents'); ?></th>
+                                                    <th><?php //echo $this->lang->line('title'); ?></th>
+                                                    <th><?php //echo $this->lang->line('documents'); ?></th>
                                                 </tr>
                                                 <tr>
                                                     <td>1.</td>
@@ -729,8 +680,8 @@
                                             <table class="table">
                                                 <tbody><tr>
                                                     <th style="width: 10px">#</th>
-                                                    <th><?php echo $this->lang->line('title'); ?></th>
-                                                    <th><?php echo $this->lang->line('documents'); ?></th>
+                                                    <th><?php //echo $this->lang->line('title'); ?></th>
+                                                    <th><?php //echo $this->lang->line('documents'); ?></th>
                                                 </tr>
                                                 <tr>
                                                     <td>3.</td>
@@ -752,8 +703,8 @@
                                 </div>
                             </div>
                         </div>
-                    <?php } ?>
-                </div>
+                    <?php //} ?>
+                </div> -->
             </div>
         </div>
     </div>
