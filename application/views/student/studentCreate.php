@@ -24,6 +24,7 @@
                           <div class="bozero">
                              <h4 class="pagetitleh-whitebg"><?php echo $this->lang->line('student'); ?> <?php echo $this->lang->line('admission'); ?> </h4>
                              <div class="around10">
+                             <div class="row">
                                 <?php if ($this->session->flashdata('msg')) {?>
                                     <?php echo $this->session->flashdata('msg') ?>
                                 <?php }?>
@@ -51,41 +52,12 @@
                                                 <input id="roll_no" name="roll_no" placeholder="" type="text" class="form-control"  value="<?php echo set_value('roll_no'); ?>" />
                                                 <span class="text-danger"><?php echo form_error('roll_no'); ?></span>
                                             </div>
-                                        </div>
+                                        </div>-->
                                     <?php } ?>
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('class'); ?></label><small class="req"> *</small>
-                                            <select  id="class_id" name="class_id" class="form-control"  >
-                                                <option value=""><?php echo $this->lang->line('select'); ?></option>
-                                                <?php
-                                                foreach ($classlist as $class) {
-                                                    ?>
-                                                    <option value="<?php echo $class['id'] ?>"<?php if (set_value('class_id') == $class['id']) {
-                                                        echo "selected=selected";
-                                                    }
-                                                    ?>><?php echo $class['class'] ?></option>
-                                                    <?php
+                                    
 
-                                                }
-                                                ?>
-                                            </select>
-                                            <span class="text-danger"><?php echo form_error('class_id'); ?></span>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-
-                                        <div class="form-group">
-                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('section'); ?></label><small class="req"> *</small>
-                                            <select  id="section_id" name="section_id" class="form-control" >
-                                                <option value=""   ><?php echo $this->lang->line('select'); ?></option>
-                                            </select>
-                                            <span class="text-danger"><?php echo form_error('section_id'); ?></span>
-                                        </div>
-                                    </div>
-
-                                </div> -->
-                                <div class="row">
+                                
+                                
 
                                     <div class="col-md-3">
                                         <div class="form-group">
@@ -145,6 +117,35 @@
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group">
+                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('class'); ?></label><small class="req"> *</small>
+                                            <select  id="class_id" name="class_id" class="form-control"  >
+                                                <option value=""><?php echo $this->lang->line('select'); ?></option>
+                                                <?php
+                                                foreach ($classlist as $class) {
+                                                    ?>
+                                                    <option value="<?php echo $class['id'] ?>"<?php if (set_value('class_id') == $class['id']) {
+                                                        echo "selected=selected";
+                                                    }
+                                                    ?>><?php echo $class['class'] ?></option>
+                                                    <?php
+
+                                                }
+                                                ?>
+                                            </select>
+                                            <span class="text-danger"><?php echo form_error('class_id'); ?></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('section'); ?></label><small class="req"> *</small>
+                                            <select  id="section_id" name="section_id" class="form-control" >
+                                                <option value=""   ><?php echo $this->lang->line('select'); ?></option>
+                                            </select>
+                                            <span class="text-danger"><?php echo form_error('section_id'); ?></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
                                             <label for="exampleInputEmail1">Time & Fees Plans</label>
                                             <select  id="time_fees_plan" name="time_fees_plan" class="form-control" >
                                                 <option value="">Select Plans</option>
@@ -160,7 +161,18 @@
                                             <span class="text-danger"><?php echo form_error('time_fees_plan'); ?></span>
                                         </div>
                                     </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail1">Waiting Status</label><small class="req"> *</small>
+                                            <select  id="waiting_status" name="waiting_status" class="form-control" >
+                                                <option value="2">Waiting</option>
+                                                <option value="1">Confirmed</option>
+                                            </select>
+                                            <span class="text-danger"><?php echo form_error('waiting_status'); ?></span>
+                                        </div>
+                                    </div>
                                 </div>
+                                </div> 
                                 <!-- <div class="row">
                                   <?php if ($sch_setting->category) {  ?>
                                     <div class="col-md-2">

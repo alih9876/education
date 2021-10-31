@@ -180,7 +180,7 @@ $query = $this->db->query($sql);
        
     }
 
-     public function get($id = null)
+    public function get($id = null)
     {
         $this->db->select('student_session.transport_fees,students.biometric_id, students.app_key,students.parent_app_key,students.vehroute_id,vehicle_routes.route_id,vehicle_routes.vehicle_id,transport_route.route_title,vehicles.vehicle_no,hostel_rooms.room_no,vehicles.driver_name,vehicles.driver_contact,hostel.id as `hostel_id`,hostel.hostel_name,room_types.id as `room_type_id`,room_types.room_type ,students.hostel_room_id,student_session.id as `student_session_id`,student_session.fees_discount,classes.id AS `class_id`,classes.class,sections.id AS `section_id`,sections.section,students.id,students.admission_no , students.roll_no,students.admission_date,students.firstname,  students.lastname,students.image,    students.mobileno, students.email ,students.state ,   students.city , students.pincode , students.note, students.religion, students.cast, school_houses.house_name,   students.dob ,students.current_address, students.previous_school,
             students.guardian_is,students.parent_id,
@@ -212,8 +212,37 @@ $query = $this->db->query($sql);
             return $query->result_array();
         }
     }
+    public function student_incident_get($id = null)
+    {
+        $this->db->select('*')->from('student_incidents');
+        if ($id != null) {
+            $this->db->where('student_incidents.id', $id);
+        }
+        $query = $this->db->get();
+        if ($id != null) {
+            return $query->row_array();
+        } else {
+            return $query->result_array();
+        }
+    }
 
+    public function student_waiting_get($id = null)
+    {
+        $this->db->select('*')->from('students');
+    //     $this->db->select('classes.id AS `class_id`,student_session.id as student_session_id,students.id,classes.class,sections.id AS `section_id`,sections.section,students.id,students.admission_no , students.roll_no,students.biometric_id,students.admission_date,students.firstname,  students.lastname,students.image,    students.mobileno, students.email ,students.state ,   students.city , students.pincode ,     students.religion,     students.dob ,students.current_address,    students.permanent_address,IFNULL(students.category_id, 0) as `category_id`,IFNULL(categories.category, "") as `category`,students.adhar_no,students.samagra_id,students.bank_account_no,students.bank_name, students.ifsc_code , students.guardian_name , students.guardian_relation,students.guardian_phone,students.guardian_address,students.is_active ,students.created_at ,students.updated_at,students.father_name,students.app_key,students.parent_app_key,students.rte,students.gender,')->from('students');
+    //     $this->db->join('student_session', 'student_session.student_id = students.id');
+    //     $this->db->join('classes', 'student_session.class_id = classes.id');
+    //     $this->db->join('sections', 'sections.id = student_session.section_id');
+    //     $this->db->join('categories', 'students.category_id = categories.id', 'left');
+    //     //$this->db->where('student_session.session_id', $this->current_session);
+    //     $this->db->where('students.is_active', "yes");
+         $this->db->where('students.waiting_status',2);
+    //     $this->db->order_by('students.admission_no', 'asc');
 
+        $query = $this->db->get();
+
+        return $query->result_array();
+    }
     public function findByAdmission($admission_no = null)
     {
 
@@ -721,7 +750,38 @@ public function search_alumniStudent($class_id = null, $section_id = null,$sessi
             return true;
         }
     }
+    public function remove_incident($id)
+    {
+        $this->db->trans_start();
 
+
+        $this->db->where('id', $id);
+        $this->db->delete('student_incidents');
+
+        $this->db->trans_complete();
+
+        if ($this->db->trans_status() === false) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+    public function update_waiting_status($id)
+    {
+        $this->db->trans_start();
+
+        $data =  array('waiting_status'=>1);
+        $this->db->where('id', $id);
+        $this->db->update('students',$data);
+
+        $this->db->trans_complete();
+
+        if ($this->db->trans_status() === false) {
+            return false;
+        } else {
+            return true;
+        }
+    }
     public function doc_delete($id)
     {
         $this->db->where('id', $id);
@@ -759,6 +819,20 @@ public function search_alumniStudent($class_id = null, $section_id = null,$sessi
             }
         }
 				
+    }
+    public function student_incident_add($data)
+    {
+    if (!empty($data)) {
+        if (isset($data['id'])) {
+            $this->db->where('id', $data['id']);
+            $this->db->update('student_incidents', $data);
+            return $data['id'];
+        }else{
+        $this->db->insert('student_incidents', $data);
+        $insert_id = $this->db->insert_id();
+        return $insert_id;
+        }
+    }
     }
 
     public function add_student_sibling($data_sibling)

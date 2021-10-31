@@ -104,9 +104,9 @@
 								<li class="<?php echo set_Submenu('student/search'); ?>"><a href="<?php echo base_url(); ?>student/search"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('student_details'); ?></a></li>
 								
 								<?php
-							}
-							
-							if ($this->rbac->hasPrivilege('student', 'can_add')) {
+							}?>
+							<li class="<?php echo set_Submenu('student/student_waiting_list'); ?>"><a href="<?php echo base_url(); ?>student/student_waiting_list"><i class="fa fa-angle-double-right"></i> Student Waiting List </a></li>
+							<?php if ($this->rbac->hasPrivilege('student', 'can_add')) {
 								?>
 
 								<li class="<?php echo set_Submenu('student/create'); ?>"><a href="<?php echo base_url(); ?>student/create"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('student_admission'); ?></a></li>
@@ -157,7 +157,7 @@
 								<?php
 							}
 							?>
-
+							<li class="<?php echo set_Submenu('student/student_incident_list'); ?>"><a href="<?php echo base_url(); ?>student/student_incident_list"><i class="fa fa-angle-double-right"></i> Student Incident </a></li>
 
 
 						</ul>

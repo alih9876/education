@@ -277,7 +277,7 @@ class Student extends Admin_Controller
         //$this->form_validation->set_rules('guardian_is', $this->lang->line('guardian'), 'trim|required|xss_clean');
         //$this->form_validation->set_rules('gender', $this->lang->line('gender'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('dob', $this->lang->line('date_of_birth'), 'trim|required|xss_clean');
-        //$this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
         //$this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
 
         // $this->form_validation->set_rules('rte', $this->lang->line('rtl'), 'trim|required|xss_clean');
@@ -329,8 +329,8 @@ class Student extends Admin_Controller
                 }
             }
 
-            //$class_id   = $this->input->post('class_id');
-            //$section_id = $this->input->post('section_id');
+            $class_id   = $this->input->post('class_id');
+            $section_id = $this->input->post('section_id');
 
             //$fees_discount = $this->input->post('fees_discount');
 
@@ -522,13 +522,13 @@ class Student extends Admin_Controller
                 // if (!empty($custom_value_array)) {
                 //     $this->customfield_model->insertRecord($custom_value_array, $insert_id);
                 // }
-                // $data_new = array(
-                //     'student_id'    => $insert_id,
-                //     'class_id'      => $class_id,
-                //     'section_id'    => $section_id,
-                //     'session_id'    => $session,
-                //     'fees_discount' => $fees_discount,
-                // );
+                $data_new = array(
+                    'student_id'    => $insert_id,
+                    'class_id'      => $class_id,
+                    'section_id'    => $section_id,
+                    'session_id'    => $session,
+                    //'fees_discount' => $fees_discount,
+                );
                 // $generate_biometric = $this->input->post('generate_biometric');
                 // if(!empty( $generate_biometric ) ) {
                 //     $biometric_insert = array(
@@ -540,7 +540,7 @@ class Student extends Admin_Controller
                 //     $this->db->where('id',$insert_id);
                 //     $this->db->update('students',['biometric_id'=>$bi]);
                 // }
-                // $this->student_model->add_student_session($data_new);
+                $this->student_model->add_student_session($data_new);
                 // $user_password      = $this->role->get_random_password($chars_min = 6, $chars_max = 6, $use_upper_case = false, $include_numbers = true, $include_special_chars = false);
 
                 // $sibling_id         = $this->input->post('sibling_id');
@@ -1946,6 +1946,216 @@ class Student extends Admin_Controller
             $array = array('status' => 1, 'error' => '', 'message' => $this->lang->line('delete_message'));
         }
         echo json_encode($array);
+    }
+
+    public function student_incident_list()
+    {
+        //echo "<pre>"; print_r($this->session); echo "<pre>";die;
+        // if (!$this->rbac->hasPrivilege('student', 'can_view')) {
+        //     access_denied();
+        // }
+
+        $this->session->set_userdata('top_menu', 'Student Information');
+        $this->session->set_userdata('sub_menu', 'student/student_incident_list');
+        $student_incident_result      = $this->student_model->student_incident_get();
+        //print_r($student_result); exit;
+        $data['title']           = 'Student Search';
+        $data['adm_auto_insert'] = $this->sch_setting_detail->adm_auto_insert;
+        $data['sch_setting']     = $this->sch_setting_detail;
+        $data['fields']          = $this->customfield_model->get_custom_fields('students', 1);
+        $class                   = $this->class_model->get();
+        $data['classlist']       = $class;
+        $data['student_incident_result']  = $student_incident_result;
+
+        $userdata = $this->customlib->getUserData();
+        $carray   = array();
+
+            
+
+            $this->load->view('layout/header', $data);
+            $this->load->view('student/studentIncidentList', $data);
+            $this->load->view('layout/footer', $data);
+    }
+
+    public function student_incident_create()
+    {
+        //echo "hiii"; exit;
+        // if (!$this->rbac->hasPrivilege('class_timetable', 'can_view')) {
+        //     access_denied();
+        // }
+
+        $this->session->set_userdata('top_menu', 'Student Information');
+        $this->session->set_userdata('sub_menu', 'student/student_incident_list');
+
+        $session            = $this->setting_model->getCurrentSession();
+        $data['title']      = 'Exam Schedule';
+        $data['subject_id'] = "";
+        $data['class_id']   = "";
+        $data['section_id'] = "";
+        $exam               = $this->exam_model->get();
+        $class              = $this->class_model->get('', $classteacher = 'yes');
+        $data['examlist']   = $exam;
+        $data['classlist']  = $class;
+        $userdata           = $this->customlib->getUserData();
+        // echo "hiii"; exit;
+        $staff                   = $this->staff_model->getStaffbyrole(2);
+        $data['staff']           = $staff;
+        $data['subject']         = array();
+        $feecategory             = $this->feecategory_model->get();
+        $data['feecategorylist'] = $feecategory;
+        $this->form_validation->set_rules('staff_name', 'Staff Member Name', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('date_time_incident', 'Date & Time of incident', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('location_incident', 'Location of incident', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('date_recorded', 'Date Recorded', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('desc_incident', 'Description of the incident', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('people_name', 'Name', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('people_phone', 'Phone', 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('lastname', $this->lang->line('last_name'), 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('mobileno', $this->lang->line('mobile_no'), 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('time_fees_plan','Time & Fees Plans', 'trim|required|xss_clean');
+        
+            //echo "hiii";
+        if ($this->form_validation->run() == false) {
+            //echo "hiii"; exit;
+            $this->load->view('layout/header', $data);
+            $this->load->view('student/studentIncidentCreate', $data);
+            $this->load->view('layout/footer', $data);
+        } else {
+            // print_r($_POST); exit;
+            $data_insert = array(
+                'staff_name'           => $this->input->post('staff_name'),
+                'date_time_incident'                 => $this->input->post('date_time_incident'),
+                'location_incident'               => $this->input->post('location_incident'),
+                'date_recorded'                => $this->input->post('date_recorded'),
+                'desc_incident'         => $this->input->post('desc_incident'),
+                'people_name'             => $this->input->post('people_name'),
+                'people_phone'                => $this->input->post('people_phone'),
+                'people_name_2'     => $this->input->post('people_name_2'),
+                'people_phone_2'     => $this->input->post('people_phone_2'),
+                'witness_name'     => $this->input->post('witness_name'),
+                'witness_phone'     => $this->input->post('witness_phone'),
+                'witness_name_2'     => $this->input->post('witness_name_2'),
+                'witness_phone_2'     => $this->input->post('witness_phone_2'),
+            );
+            $insert_id = $this->student_model->student_incident_add($data_insert);
+            if($insert_id)
+            {
+                $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('success_message') . '</div>');
+                redirect('student/student_incident_create');
+            }
+
+            $this->load->view('layout/header', $data);
+            $this->load->view('student/studentIncidentCreate', $data);
+            $this->load->view('layout/footer', $data);
+        }
+    }
+    public function student_incident_edit($id)
+    {
+        $student_incident = $this->student_model->student_incident_get($id);
+        
+        $this->session->set_userdata('top_menu', 'Student Information');
+        $this->session->set_userdata('sub_menu', 'student/student_incident_list');
+
+        $session            = $this->setting_model->getCurrentSession();
+        $data['title']      = 'Exam Schedule';
+        $data['subject_id'] = "";
+        $data['class_id']   = "";
+        $data['section_id'] = "";
+        $exam               = $this->exam_model->get();
+        $class              = $this->class_model->get('', $classteacher = 'yes');
+        $data['examlist']   = $exam;
+        $data['classlist']  = $class;
+        $userdata           = $this->customlib->getUserData();
+        // echo "hiii"; exit;
+        $staff                   = $this->staff_model->getStaffbyrole(2);
+        $data['staff']           = $staff;
+        $data['subject']         = array();
+        $feecategory             = $this->feecategory_model->get();
+        $data['feecategorylist'] = $feecategory;
+        $data['student_incident'] = $student_incident;
+        $this->form_validation->set_rules('staff_name', 'Staff Member Name', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('date_time_incident', 'Date & Time of incident', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('location_incident', 'Location of incident', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('date_recorded', 'Date Recorded', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('desc_incident', 'Description of the incident', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('people_name', 'Name', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('people_phone', 'Phone', 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('lastname', $this->lang->line('last_name'), 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('mobileno', $this->lang->line('mobile_no'), 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('time_fees_plan','Time & Fees Plans', 'trim|required|xss_clean');
+        
+            //echo "hiii";
+        if ($this->form_validation->run() == false) {
+            //echo "hiii"; exit;
+            $this->load->view('layout/header', $data);
+            $this->load->view('student/studentIncidentEdit', $data);
+            $this->load->view('layout/footer', $data);
+        } else {
+            // print_r($_POST); exit;
+            $data_insert = array(
+                'id'                     => $this->input->post('student_incident_id'),
+                'staff_name'           => $this->input->post('staff_name'),
+                'date_time_incident'                 => $this->input->post('date_time_incident'),
+                'location_incident'               => $this->input->post('location_incident'),
+                'date_recorded'                => $this->input->post('date_recorded'),
+                'desc_incident'         => $this->input->post('desc_incident'),
+                'people_name'             => $this->input->post('people_name'),
+                'people_phone'                => $this->input->post('people_phone'),
+                'people_name_2'     => $this->input->post('people_name_2'),
+                'people_phone_2'     => $this->input->post('people_phone_2'),
+                'witness_name'     => $this->input->post('witness_name'),
+                'witness_phone'     => $this->input->post('witness_phone'),
+                'witness_name_2'     => $this->input->post('witness_name_2'),
+                'witness_phone_2'     => $this->input->post('witness_phone_2'),
+            );
+            $insert_id = $this->student_model->student_incident_add($data_insert);
+            if($insert_id)
+            {
+                $this->session->set_flashdata('msg', '<div student="alert alert-success text-left">' . $this->lang->line('update_message') . '</div>');
+                redirect('student/student_incident_list');
+            }
+
+            $this->load->view('layout/header', $data);
+            $this->load->view('student/studentIncidentEdit', $data);
+            $this->load->view('layout/footer', $data);
+            //print_r($student_incident); exit;
+        // $this->session->set_flashdata('msg', '<i class="fa fa-check-square-o" aria-hidden="true"></i> ' . $this->lang->line('delete_message') . '');
+        // redirect('student/student_incident_list');
+        }
+    }
+    public function student_waiting_list()
+    {
+        $this->session->set_userdata('top_menu', 'Student Information');
+        $this->session->set_userdata('sub_menu', 'student/student_waiting_list');
+        $student_waiting_result      = $this->student_model->student_waiting_get();
+        //print_r($student_incident_result); exit;
+        $data['title']           = 'Student Search';
+        $data['adm_auto_insert'] = $this->sch_setting_detail->adm_auto_insert;
+        $data['sch_setting']     = $this->sch_setting_detail;
+        $data['fields']          = $this->customfield_model->get_custom_fields('students', 1);
+        $class                   = $this->class_model->get();
+        $data['classlist']       = $class;
+        $data['student_waiting_result']  = $student_waiting_result;
+
+        $userdata = $this->customlib->getUserData();
+        $carray   = array();
+        $this->load->view('layout/header', $data);
+        $this->load->view('student/studentWaitingList', $data);
+        $this->load->view('layout/footer', $data);
+    }
+    public function update_waiting_status($id)
+    {
+        $this->session->set_userdata('top_menu', 'Student Information');
+        $this->session->set_userdata('sub_menu', 'student/student_waiting_list');
+        $this->student_model->update_waiting_status($id);
+        $this->session->set_flashdata('msg', '<i class="fa fa-check-square-o" aria-hidden="true"></i> Student status Confirmed !');
+        redirect('student/student_waiting_list');
+    }
+    public function delete_incident($id)
+    {
+        $this->student_model->remove_incident($id);
+        $this->session->set_flashdata('msg', '<i class="fa fa-check-square-o" aria-hidden="true"></i> ' . $this->lang->line('delete_message') . '');
+        redirect('student/student_incident_list');
     }
 
 }
