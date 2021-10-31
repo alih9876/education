@@ -2,7 +2,7 @@
 
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-$route['default_controller'] = 'welcome/index';
+$route['default_controller'] = 'site/login';
 $route['user/resetpassword/([a-z]+)/(:any)'] = 'site/resetpassword/$1/$2';
 $route['admin/resetpassword/(:any)'] = 'site/admin_resetpassword/$1';
 $route['admin/unauthorized'] = 'admin/admin/unauthorized';
