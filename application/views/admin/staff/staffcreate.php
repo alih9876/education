@@ -135,7 +135,66 @@
                                                     <span class="text-danger"><?php echo form_error('father_name'); ?></span>
                                                 </div>
                                             </div>
-                                        <?php } if ($sch_setting->staff_mother_name) { ?>
+                                        <?php } ?>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="exampleInputEmail1">National Insurance No.</label>
+                                                    <input id="national_insurance_no"  name="national_insurance_no" placeholder="" type="number" class="form-control"  value="<?php echo set_value('national_insurance_no') ?>"/>
+                                                    <span class="text-danger"><?php echo form_error('national_insurance_no'); ?></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="exampleInputEmail1">Hours of Work</label>
+                                                    <input id="hours_work"  name="hours_work" placeholder="" type="number" class="form-control"  value="<?php echo set_value('hours_work') ?>"/>
+                                                    <span class="text-danger"><?php echo form_error('hours_work'); ?></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3" style="padding-top: 28px;">
+                                                <div class="form-group">
+                                                    <label for="contract_type">Contract Type :&nbsp;&nbsp;&nbsp;</label>
+                                                    <label class="radio-inline">
+                                                    <input type="radio" name="contract_type_time" value="1" checked>Full Time
+                                                    </label>
+                                                    <label class="radio-inline">
+                                                    <input type="radio" name="contract_type_time" value="2">Part Time
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6" style="padding-top: 28px;">
+                                                <div class="form-group">
+                                                    <label for="contract_type">Teaching Days specified :&nbsp;&nbsp;&nbsp;</label>
+                                                    <label class="checkbox-inline">
+                                                    <input type="hidden" name="teach_monday" value="0">
+                                                    <input type="checkbox" name="teach_monday" value="1" checked>Monday
+                                                    </label>
+                                                    <label class="checkbox-inline">
+                                                    <input type="hidden" name="teach_tuesday" value="0">
+                                                    <input type="checkbox" name="teach_tuesday" value="1">Tuesday
+                                                    </label>
+                                                    <label class="checkbox-inline">
+                                                    <input type="hidden" name="teach_wednesday" value="0">
+                                                    <input type="checkbox" name="teach_wednesday" value="1">Wednesday
+                                                    </label>
+                                                    <label class="checkbox-inline">
+                                                    <input type="hidden" name="teach_thursday" value="0">
+                                                    <input type="checkbox" name="teach_thursday" value="1">Thursday
+                                                    </label>
+                                                    <label class="checkbox-inline">
+                                                    <input type="hidden" name="teach_friday" value="0">
+                                                    <input type="checkbox" name="teach_friday" value="1">Friday
+                                                    </label>
+                                                    <label class="checkbox-inline">
+                                                    <input type="hidden" name="teach_saturday" value="0">
+                                                    <input type="checkbox" name="teach_saturday" value="1">Saturday
+                                                    </label>
+                                                    <label class="checkbox-inline">
+                                                    <input type="hidden" name="teach_sunday" value="0">
+                                                    <input type="checkbox" name="teach_sunday" value="1">Sunday
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        <?php  if ($sch_setting->staff_mother_name) { ?>
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('mother_name'); ?></label>

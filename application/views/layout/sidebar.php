@@ -543,6 +543,15 @@
 			
 			<?php
 			if ($this->module_lib->hasActive('human_resource')) {
+				if ($this->rbac->hasPrivilege('staff_attendance', 'can_view')) {
+					?>
+					<li class="<?php echo set_Submenu('admin/staffattendance'); ?>"><a href="<?php echo base_url(); ?>admin/staffattendance"><i class="fa fa-angle-double-right"></i> Teacher Attendance</a></li>
+					<?php
+				} 
+					?>
+					<li class="<?php echo set_Submenu('admin/assigned_tasks'); ?>"><a href="<?php echo base_url(); ?>admin/taskrequest/taskmanagementuser"><i class="fa fa-angle-double-right"></i> Assigned Task</a></li>
+					<?php
+				
 				if (($this->rbac->hasPrivilege('staff', 'can_view') ||
 				
 				     $this->rbac->hasPrivilege('approve_leave_request', 'can_view') ||
@@ -563,13 +572,9 @@
 								
 								<?php
 							} ?>
-							
+							<li class="<?php echo set_Submenu('HR/taskrequest/taskmanagement'); ?>"><a href="<?php echo base_url(); ?>admin/taskrequest/taskmanagement"><i class="fa fa-angle-double-right"></i> Task Management</a></li>
 							<?php
-							if ($this->rbac->hasPrivilege('staff_attendance', 'can_view')) {
-								?>
-								<li class="<?php echo set_Submenu('admin/staffattendance'); ?>"><a href="<?php echo base_url(); ?>admin/staffattendance"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('staff_attendance'); ?></a></li>
-								<?php
-							}
+							
 							
 							if ($this->rbac->hasPrivilege('staff_payroll', 'can_view')) {
 								?>

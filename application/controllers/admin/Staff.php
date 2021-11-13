@@ -414,6 +414,8 @@ class Staff extends Admin_Controller {
         $this->form_validation->set_rules('role', $this->lang->line('role'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('gender', $this->lang->line('gender'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('dob', $this->lang->line('date_of_birth'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('national_insurance_no', 'National Insurance No.', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('hours_work', 'Hours of Work', 'trim|required|xss_clean');
 
         $this->form_validation->set_rules('file', $this->lang->line('image'), 'callback_handle_upload');
         $this->form_validation->set_rules('first_doc', $this->lang->line('image'), 'callback_handle_first_upload');
@@ -484,6 +486,16 @@ class Staff extends Admin_Controller {
             $instagram = $this->input->post("instagram");
             $permanent_address = $this->input->post("permanent_address");
             $father_name = $this->input->post("father_name");
+            $national_insurance_no = $this->input->post("national_insurance_no");
+            $contract_type_time = $this->input->post("contract_type_time");
+            $hours_work = $this->input->post("hours_work");
+            $teach_monday = $this->input->post("teach_monday");
+            $teach_tuesday = $this->input->post("teach_tuesday");
+            $teach_wednesday = $this->input->post("teach_wednesday");
+            $teach_thursday = $this->input->post("teach_thursday");
+            $teach_friday = $this->input->post("teach_friday");
+            $teach_saturday = $this->input->post("teach_saturday");
+            $teach_sunday = $this->input->post("teach_sunday");
             $surname = $this->input->post("surname");
             $mother_name = $this->input->post("mother_name");
             $note = $this->input->post("note");
@@ -524,6 +536,16 @@ class Staff extends Admin_Controller {
                 'employee_id' => $employee_id,
                 'name' => $name,
                 'email' => $email,
+                'national_insurance_no' => $national_insurance_no,
+                'contract_type_time' => $contract_type_time,
+                'hours_work' => $hours_work,
+                'teach_monday' => $teach_monday,
+                'teach_tuesday' => $teach_tuesday,
+                'teach_wednesday' => $teach_wednesday,
+                'teach_thursday' => $teach_thursday,
+                'teach_friday' => $teach_friday,
+                'teach_saturday' => $teach_saturday,
+                'teach_sunday' => $teach_sunday,
                 'dob' => date('Y-m-d', $this->customlib->datetostrtotime($dob)),
                 'date_of_leaving' => '',
                 'gender' => $gender,
@@ -1142,6 +1164,16 @@ public function edit($id) {
         $instagram = $this->input->post("instagram");
         $permanent_address = $this->input->post("permanent_address");
         $father_name = $this->input->post("father_name");
+        $national_insurance_no = $this->input->post("national_insurance_no");
+        $contract_type_time = $this->input->post("contract_type_time");
+        $hours_work = $this->input->post("hours_work");
+        $teach_monday = $this->input->post("teach_monday");
+        $teach_tuesday = $this->input->post("teach_tuesday");
+        $teach_wednesday = $this->input->post("teach_wednesday");
+        $teach_thursday = $this->input->post("teach_thursday");
+        $teach_friday = $this->input->post("teach_friday");
+        $teach_saturday = $this->input->post("teach_saturday");
+        $teach_sunday = $this->input->post("teach_sunday");
         $surname = $this->input->post("surname");
         $mother_name = $this->input->post("mother_name");
         $note = $this->input->post("note");
@@ -1195,6 +1227,15 @@ public function edit($id) {
             'surname' => $surname,
             'mother_name' => $mother_name,
             'father_name' => $father_name,
+            'contract_type_time' => $contract_type_time,
+            'hours_work' => $hours_work,
+            'teach_monday' => $teach_monday,
+            'teach_tuesday' => $teach_tuesday,
+            'teach_wednesday' => $teach_wednesday,
+            'teach_thursday' => $teach_thursday,
+            'teach_friday' => $teach_friday,
+            'teach_saturday' => $teach_saturday,
+            'teach_sunday' => $teach_sunday,
             'gender' => $gender,
             'account_title' => $account_title,
             'bank_account_no' => $bank_account_no,
@@ -1531,6 +1572,31 @@ public function leaverequest() {
 
     $this->load->view("layout/header", $data);
     $this->load->view("admin/staff/leaverequest", $data);
+    $this->load->view("layout/footer", $data);
+}
+
+public function taskmanagament() {
+    if (!$this->rbac->hasPrivilege('apply_leave', 'can_view')) {
+        access_denied();
+    }
+
+    $this->session->set_userdata('top_menu', 'HR');
+    $this->session->set_userdata('sub_menu', 'admin/staff/taskmanagament');
+
+    $userdata = $this->customlib->getUserData();
+    $leave_request = $this->leaverequest_model->user_leave_request($userdata["id"]);
+    $data["leave_request"] = $leave_request;
+    $LeaveTypes = $this->leaverequest_model->allotedLeaveType($userdata["id"]);
+
+    $data["staff_id"] = $userdata["id"];
+    $data["leavetype"] = $LeaveTypes;
+
+    $staffRole = $this->staff_model->getStaffRole();
+    $data["staffrole"] = $staffRole;
+    $data["status"] = $this->status;
+
+    $this->load->view("layout/header", $data);
+    $this->load->view("admin/staff/stafftaskmanagement", $data);
     $this->load->view("layout/footer", $data);
 }
 

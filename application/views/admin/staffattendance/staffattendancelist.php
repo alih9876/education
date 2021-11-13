@@ -103,9 +103,23 @@
                                 echo $this->session->flashdata('msg');
                             }
                             ?>
-
-                            <?php echo $this->customlib->getCSRF(); ?>
                             <div class="row">
+                            <?php echo $this->customlib->getCSRF(); 
+                            if(isset($_SESSION['admin']['roles']['Teacher'])){
+                            ?>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail1"><?php echo $this->lang->line('role'); ?></label>
+
+                                        <select autofocus="" id="class_id" name="user_id" class="form-control" >
+                                            <option value="Teacher">Teacher</option>
+                                        </select>
+                                        <span class="text-danger"><?php echo form_error('class_id'); ?></span>
+                                    </div>
+                                </div>
+                            <?php
+                            }else{
+                            ?> 
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="exampleInputEmail1"><?php echo $this->lang->line('role'); ?></label>
@@ -127,7 +141,9 @@
                                         <span class="text-danger"><?php echo form_error('class_id'); ?></span>
                                     </div>
                                 </div>
-
+                            <?php
+                            }
+                            ?>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="exampleInputEmail1">

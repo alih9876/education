@@ -613,6 +613,77 @@ class Studentfee extends Admin_Controller
         $data['feearray'] = $fees_array;
         $this->load->view('print/printFeesByGroupArray', $data);
     }
+    public function printStaff()
+    {
+        $data = json_decode($_POST['data']);
+        $staff = $this->staff_model->get($data[0]->id);
+        $teach_days_array = array();
+        $teach_days = '';
+        if($staff['teach_monday']==1)
+        {
+            $teach_days_array[] = 'Monday';
+        }
+        if($staff['teach_tuesday']==1)
+        {
+            $teach_days_array[] = 'Tuesday';
+        }
+        if($staff['teach_wednesday']==1)
+        {
+            $teach_days_array[] = 'Wednesday';
+        }
+        if($staff['teach_thursday']==1)
+        {
+            $teach_days_array[] = 'Thursday';
+        }
+        if($staff['teach_friday']==1)
+        {
+            $teach_days_array[] = 'Friday';
+        }
+        if($staff['teach_saturday']==1)
+        {
+            $teach_days_array[] = 'Saturday';
+        }
+        if($staff['teach_sunday']==1)
+        {
+            $teach_days_array[] = 'Sunday';
+        }
+        $teach_days =  implode(", ",$teach_days_array);
+        $department = $this->staff_model->getDepartment();
+        $roles = $this->role_model->get();
+        $department_name = '';
+        $role = '';
+        //print_r($staff); exit;
+        foreach ($department as $key => $value) {
+            if($value['id']==$staff['department']){
+                $department_name = $value['department_name'];
+            }
+        }
+        foreach ($roles as $key => $value) {
+            if($value['id']==$staff['role_id']){
+                $role = $value['name'];
+            }
+        }
+        $data['staff'] = $staff;
+        $data['teach_days'] = $teach_days;
+        $data['department_name'] = $department_name;
+        $data['role'] = $role;
+        //print_r($teach_days); exit;
+        // $setting_result = $this->setting_model->get();
+
+        // $data['settinglist'] = $setting_result;
+        // $record              = $this->input->post('data');
+        // $record_array        = json_decode($record);
+        // $fees_array          = array();
+        // foreach ($record_array as $key => $value) {
+        //     $fee_groups_feetype_id = $value->fee_groups_feetype_id;
+        //     $fee_master_id         = $value->fee_master_id;
+        //     $fee_session_group_id  = $value->fee_session_group_id;
+        //     $feeList               = $this->studentfeemaster_model->getDueFeeByFeeSessionGroupFeetype($fee_session_group_id, $fee_master_id, $fee_groups_feetype_id);
+        //     $fees_array[]          = $feeList;
+        // }
+        // $data['feearray'] = $fees_array;
+        $this->load->view('print/printstaff',$data);
+    }
 
     public function searchpayment()
     {

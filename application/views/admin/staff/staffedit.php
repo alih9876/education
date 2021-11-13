@@ -18,8 +18,8 @@
                         </div>
                         <div class="tshadow mb25 bozero">    
 
-                            <h4 class="pagetitleh2"><?php echo $this->lang->line('basic_information'); ?> </h4>
-
+                            <h4 style="padding-bottom: 17px;" class="pagetitleh2"><?php echo $this->lang->line('basic_information'); ?> <a style="float:right;" href="#" data-id="<?php echo $staff["id"] ?>" class="btn btn-sm btn-info printSelected"><i class="fa fa-print"></i> <?php echo $this->lang->line('print_selected'); ?> </a></h4>
+                            
 
                             <div class="around10">
                              <?php //echo validation_errors()?>
@@ -159,7 +159,66 @@
                                         <span class="text-danger"><?php echo form_error('father_name'); ?></span>
                                     </div>
                                 </div>
-                            <?php } if ($sch_setting->staff_mother_name) {  ?>
+                            <?php } ?>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="exampleInputEmail1">National Insurance No.</label>
+                                    <input id="national_insurance_no"  name="national_insurance_no" placeholder="" type="number" class="form-control"  value="<?php echo set_value('national_insurance_no',$staff["national_insurance_no"]) ?>"/>
+                                    <span class="text-danger"><?php echo form_error('national_insurance_no'); ?></span>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="exampleInputEmail1">Hours of Work</label>
+                                    <input id="hours_work"  name="hours_work" placeholder="" type="number" class="form-control"  value="<?php echo set_value('hours_work',$staff["hours_work"]) ?>"/>
+                                    <span class="text-danger"><?php echo form_error('hours_work',$staff["father_name"]); ?></span>
+                                </div>
+                            </div>
+                            <div class="col-md-3" style="padding-top: 28px;">
+                                <div class="form-group">
+                                    <label for="contract_type">Contract Type :&nbsp;&nbsp;&nbsp;</label>
+                                    <label class="radio-inline">
+                                    <input type="radio" name="contract_type_time" value="1" <?php if($staff['contract_type_time']==1){echo 'checked';} ?>>Full Time
+                                    </label>
+                                    <label class="radio-inline">
+                                    <input type="radio" name="contract_type_time" value="2" <?php if($staff['contract_type_time']==2){echo 'checked';} ?>>Part Time
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6" style="padding-top: 28px;">
+                                <div class="form-group">
+                                    <label for="contract_type">Teaching Days specified :&nbsp;&nbsp;&nbsp;</label>
+                                    <label class="checkbox-inline">
+                                    <input type="hidden" name="teach_monday" value="0">
+                                    <input type="checkbox" name="teach_monday" value="1" <?php if($staff['teach_monday']==1){echo 'checked';} ?>>Monday
+                                    </label>
+                                    <label class="checkbox-inline">
+                                    <input type="hidden" name="teach_tuesday" value="0">
+                                    <input type="checkbox" name="teach_tuesday" value="1" <?php if($staff['teach_tuesday']==1){echo 'checked';} ?>>Tuesday
+                                    </label>
+                                    <label class="checkbox-inline">
+                                    <input type="hidden" name="teach_wednesday" value="0">
+                                    <input type="checkbox" name="teach_wednesday" value="1" <?php if($staff['teach_wednesday']==1){echo 'checked';} ?>>Wednesday
+                                    </label>
+                                    <label class="checkbox-inline">
+                                    <input type="hidden" name="teach_thursday" value="0">
+                                    <input type="checkbox" name="teach_thursday" value="1" <?php if($staff['teach_thursday']==1){echo 'checked';} ?>>Thursday
+                                    </label>
+                                    <label class="checkbox-inline">
+                                    <input type="hidden" name="teach_friday" value="0">
+                                    <input type="checkbox" name="teach_friday" value="1" <?php if($staff['teach_friday']==1){echo 'checked';} ?>>Friday
+                                    </label>
+                                    <label class="checkbox-inline">
+                                    <input type="hidden" name="teach_saturday" value="0">
+                                    <input type="checkbox" name="teach_saturday" value="1" <?php if($staff['teach_saturday']==1){echo 'checked';} ?>>Saturday
+                                    </label>
+                                    <label class="checkbox-inline">
+                                    <input type="hidden" name="teach_sunday" value="0">
+                                    <input type="checkbox" name="teach_sunday" value="1" <?php if($staff['teach_sunday']==1){echo 'checked';} ?>>Sunday
+                                    </label>
+                                </div>
+                            </div>
+                            <?php if ($sch_setting->staff_mother_name) {  ?>
                                 <div class="col-md-3">
                                     <div class="form-group">
                                         <label for="exampleInputEmail1"><?php echo $this->lang->line('mother_name'); ?></label>
@@ -676,7 +735,36 @@
                 }
             });
         });
+        $(document).on('click', '.printSelected', function () {
+            var array_to_print = [];
+            // $.each($("input[name='fee_checkbox']:checked"), function () {
+                var id = $(this).data('id');
+                // var fee_session_group_id = 5;
+                // // var fee_master_id = $(this).data('fee_master_id');
+                // var fee_master_id =1848;
+                // // var fee_groups_feetype_id = $(this).data('fee_groups_feetype_id');
+                // var fee_groups_feetype_id = 5;
+                item = {};
+                item ["id"] = id;
+            //     item ["fee_master_id"] = fee_master_id;
+            //     item ["fee_groups_feetype_id"] = fee_groups_feetype_id;
 
+                array_to_print.push(item);
+            //     console.log(item);
+            // // });
+            // if (array_to_print.length === 0) {
+            //     alert("<?php //echo $this->lang->line('no_record_selected');?>");
+            // } else {
+                $.ajax({
+                    url: '<?php echo site_url("studentfee/printStaff") ?>',
+                    type: 'post',
+                    data: {'data': JSON.stringify(array_to_print)},
+                    success: function (response) {
+                        Popup(response);
+                    }
+                });
+            // }
+        });
 
 
         $("#btnreset").click(function () {
@@ -721,7 +809,46 @@
 
 
     </script>
+    <script>
+        var base_url = '<?php echo base_url() ?>';
+        function Popup(data)
+        {
+            var frame1 = $('<iframe />');
+            frame1[0].name = "frame1";
+            frame1.css({"position": "absolute", "top": "-1000000px"});
+            $("body").append(frame1);
+            var frameDoc = frame1[0].contentWindow ? frame1[0].contentWindow : frame1[0].contentDocument.document ? frame1[0].contentDocument.document : frame1[0].contentDocument;
+            frameDoc.document.open();
+            //Create a new HTML document.
+            frameDoc.document.write('<html>');
+            frameDoc.document.write('<head>');
+            frameDoc.document.write('<title></title>');
+            frameDoc.document.write('<link rel="stylesheet" href="' + base_url + 'backend/bootstrap/css/bootstrap.min.css">');
+            frameDoc.document.write('<link rel="stylesheet" href="' + base_url + 'backend/dist/css/font-awesome.min.css">');
+            frameDoc.document.write('<link rel="stylesheet" href="' + base_url + 'backend/dist/css/ionicons.min.css">');
+            frameDoc.document.write('<link rel="stylesheet" href="' + base_url + 'backend/dist/css/AdminLTE.min.css">');
+            frameDoc.document.write('<link rel="stylesheet" href="' + base_url + 'backend/dist/css/skins/_all-skins.min.css">');
+            frameDoc.document.write('<link rel="stylesheet" href="' + base_url + 'backend/plugins/iCheck/flat/blue.css">');
+            frameDoc.document.write('<link rel="stylesheet" href="' + base_url + 'backend/plugins/morris/morris.css">');
+            frameDoc.document.write('<link rel="stylesheet" href="' + base_url + 'backend/plugins/jvectormap/jquery-jvectormap-1.2.2.css">');
+            frameDoc.document.write('<link rel="stylesheet" href="' + base_url + 'backend/plugins/datepicker/datepicker3.css">');
+            frameDoc.document.write('<link rel="stylesheet" href="' + base_url + 'backend/plugins/daterangepicker/daterangepicker-bs3.css">');
+            frameDoc.document.write('</head>');
+            frameDoc.document.write('<body>');
+            frameDoc.document.write(data);
+            frameDoc.document.write('</body>');
+            frameDoc.document.write('</html>');
+            frameDoc.document.close();
+            setTimeout(function () {
+                window.frames["frame1"].focus();
+                window.frames["frame1"].print();
+                frame1.remove();
+            }, 500);
 
+
+            return true;
+        }
+    </script>
     <script type="text/javascript">
         $(".mysiblings").click(function () {
             $('.sibling_msg').html("");
