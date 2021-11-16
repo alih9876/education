@@ -129,6 +129,24 @@ class Taskrequest_model extends MY_model {
         }
     }
 
+    public function taskdelete($id) {
+		$this->db->trans_start(); # Starting Transaction
+        $this->db->trans_strict(false); # See Note 01. If you wish can remove as well
+        //=======================Code Start===========================
+        $this->db->where('id', $id);
+        $this->db->delete('staff_task');
+		//======================Code End==============================
+        $this->db->trans_complete(); # Completing transaction
+        /*Optional*/
+        if ($this->db->trans_status() === false) {
+            # Something went wrong.
+            $this->db->trans_rollback();
+            return false;
+        } else {
+        //return $return_value;
+        }
+    }
+
 }
 
 ?>

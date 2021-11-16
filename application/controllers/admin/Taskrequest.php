@@ -161,36 +161,71 @@ class Taskrequest extends Admin_Controller {
     function addTask() {
 
         //print_r($_POST); exit;
-        // $role = $this->input->post("role");
-        // $empid = $this->input->post("empname");
-        // $deadline_date = $this->input->post("deadline_date");
+        $role = $this->input->post("role");
+        $empid = $this->input->post("empname");
+        $deadline_date = $this->input->post("deadline_date");
         // $leavetype = $this->input->post("leave_type");
 
-        // $task_desc = $this->input->post("task_desc");
+        $task_desc = $this->input->post("task_desc");
         //$remark = $this->input->post("remark");
         $status = $this->input->post("addstatus");
         $task_id = $this->input->post("task_id");
 
-        // $this->form_validation->set_rules('role', $this->lang->line('role'), 'trim|required|xss_clean');
-        // $this->form_validation->set_rules('empname', $this->lang->line('name'), 'trim|required|xss_clean');
-        // $this->form_validation->set_rules('deadline_date', 'Deadline Date', 'trim|required|xss_clean');
-        // $this->form_validation->set_rules('task_desc', 'Task Description', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('role', $this->lang->line('role'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('empname', $this->lang->line('name'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('deadline_date', 'Deadline Date', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('task_desc', 'Task Description', 'trim|required|xss_clean');
         // $this->form_validation->set_rules('leavedates', $this->lang->line('leave_from_date'), 'trim|required|xss_clean');
         //  $this->form_validation->set_rules('leave_type', $this->lang->line('leave') . " " . $this->lang->line('type') , 'trim|required|xss_clean');
 
-        // if ($this->form_validation->run() == FALSE) {
+        if ($this->form_validation->run() == FALSE) {
           
 
-        //     $msg = array(
-        //         // 'role' => form_error('role'),
-        //         // 'empname' => form_error('empname'),
-        //         // 'deadline_date' => form_error('deadline_date'),
-        //         // 'task_desc' => form_error('task_desc'),
-        //         //  'leave_type' => form_error('leave_type'),
-        //     );
+            $msg = array(
+                'role' => form_error('role'),
+                'empname' => form_error('empname'),
+                'deadline_date' => form_error('deadline_date'),
+                'task_desc' => form_error('task_desc'),
+                //  'leave_type' => form_error('leave_type'),
+            );
 
-        //     $array = array('status' => 'fail', 'error' => $msg, 'message' => '');
-        // } else {
+            $array = array('status' => 'fail', 'error' => $msg, 'message' => '');
+        } else {
+
+            if (!empty($task_id)) {
+
+
+                $data = array(
+                    'id' => $task_id,
+                    'role_id' => $role,
+                    'staff_id' => $empid,
+                    'deadline_date' => date('Y-m-d', strtotime($deadline_date)),
+                    'task_desc' => $task_desc,
+                    'status' => $status
+                );
+            } else {
+
+                $data = array(
+                    'role_id' => $role,
+                    'staff_id' => $empid,
+                    'deadline_date' => date('Y-m-d', strtotime($deadline_date)),
+                    'task_desc' => $task_desc,
+                    'status' => $status
+                );
+            }
+
+
+            $this->taskrequest_model->addTaskRequest($data);
+            $array = array('status' => 'success', 'error' => '', 'message' => $this->lang->line('success_message'));
+        }
+
+        echo json_encode($array);
+    }
+
+    function updateStatus() {
+
+        $status = $this->input->post("addstatus");
+        $task_id = $this->input->post("task_id");
 
             if (!empty($task_id)) {
 
@@ -314,6 +349,12 @@ class Taskrequest extends Admin_Controller {
         );
 
         $this->db->insert("staff_leave_request", $data);
+    }
+
+    
+    function taskdelete($id) {
+        $this->taskrequest_model->taskdelete($id);
+        redirect('admin/taskrequest/taskmanagement');
     }
 
 }

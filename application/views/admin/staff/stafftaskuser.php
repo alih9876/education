@@ -107,81 +107,113 @@
             </div>
             <div class="modal-body">
 
-                <div class="row">
-                    <form role="form" id="leavedetails_form" action="">
-                        <div class="col-md-12 table-responsive">  
-                            <table class="table mb0 table-striped table-bordered examples">
-                                <tr>
-                                    <th width="15%"><?php echo $this->lang->line('name'); ?></th>
-                                    <td width="35%"><span id='name'></span></td>
-                                    <th width="15%"><?php echo $this->lang->line('staff_id'); ?></th>
-                                    <td width="35%"><span id="employee_id"></span>
-                                        <span class="text-danger"><?php echo form_error('leave_request_id'); ?></span>
-                                    </td>
+            <div class="row">
+                    <form role="form" method="post" enctype="multipart/form-data" action="">
 
-                                </tr>
-                                <tr>
-
-                                    <th><?php echo $this->lang->line('submitted_by'); ?></th>
-                                    <td><span id="appliedby"></span></td>
-                                    <th><?php echo $this->lang->line('leave_type'); ?></th>
-                                    <td><span id="leave_type"></span>
-                                        <input id="leave_request_id" name="leave_request_id" placeholder="" type="hidden" class="form-control" />
-                                        <span class="text-danger"><?php echo form_error('leave_request_id'); ?></span></td>
-                                </tr>
-                                <tr>
-                                    <th><?php echo $this->lang->line('leave'); ?></th>
-                                    <td><span id='leave_from'></span> - <label> </label><span id='leave_to'> </span> (<span id='days'></span>)
-                                        <span class="text-danger"><?php echo form_error('leave_from'); ?></span></td>
-                                    <th><?php echo $this->lang->line('apply'); ?> <?php echo $this->lang->line('date'); ?></th>
-                                    <td><span id="applied_date"></span></td>
-                                </tr>
-                                <tr>
-                                    <?php if($this->rbac->hasPrivilege('approve_leave_request','can_edit')){
-                                        ?>
-                                         <th><?php echo $this->lang->line('status'); ?></th>
-                                    <td>
-                                        <label class="radio-inline">
-                                            <input type="radio" value="<?php echo "pending"; ?>" name="status" checked ><?php echo $status["pending"]; ?>
-                                        </label>
-                                        <label class="radio-inline">
-                                            <input type="radio" value="<?php echo "approve"; ?>" name="status"><?php echo $status["approve"]; ?>
-                                        </label>
-                                        <label class="radio-inline">
-                                            <input type="radio" value="<?php echo "disapprove"; ?>" name="status"><?php echo $status["disapprove"]; ?> 
-                                        </label>
-                                        <span class="text-danger"><?php echo form_error('status'); ?></span>
-                                    </td>
-                                        <?php
-                                    }?>
-                                   
-                                    <th><?php echo $this->lang->line('reason'); ?></th>
-                                    <td><span id="remark"> </span></td>
-                                </tr> 
-                                <tr>
-
-
-                                    <th><?php echo $this->lang->line('note'); ?></th>
-                                </tr>
-                                <tr>
-                                    <td colspan=" 4">
-                                        <div id="reason">
-                                            <textarea class="form-control" style="resize: none;" rows="2" id="detailremark" name="detailremark" placeholder=""></textarea>
-                                            <span class="text-danger"><?php echo form_error('address'); ?></span>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <?php
-                                    if ($this->rbac->hasPrivilege('approve_leave_request', 'can_edit')) {
-                                        ?> 
-                                        <td colspan="4">
-                                            <button type="button" style="width: auto;"  class="btn btn-primary submit_schsetting pull-right" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Processing"> <?php echo $this->lang->line('save'); ?></button>
-                                        </td>
-                                    <?php } ?>
-                                </tr>
-                            </table>
+                        <div class="form-group  col-xs-12 col-sm-12 col-md-12 col-lg-6">
+                            <label>
+                                <?php echo $this->lang->line('role'); ?></label><small class="req"> *</small>
+                            <select name="role1" id="role1"  class="form-control" onchange="getEmployeeName(this.value)" disabled>
+                                <option value="" ><?php echo $this->lang->line('select') ?></option>
+                                <?php foreach ($staffrole as $rolekey => $rolevalue) {
+                                    ?>
+                                    <option value="<?php echo $rolevalue["id"] ?>"><?php echo $rolevalue["type"] ?></option>
+                                <?php } ?>
+                            </select>
+                            <span class="text-danger"><?php echo form_error('role'); ?></span>
                         </div>
+                        <div class="form-group col-xs-12 col-sm-12 col-md-12 col-lg-6">
+                            <label><?php echo $this->lang->line('name'); ?></label><small class="req"> *</small>
+                            <select name="empname1" id="empname1" value=""onchange="   getLeaveTypeDDL(this.value)"  class="form-control" disabled>
+                                <option value="" selected><?php echo $this->lang->line('select') ?></option>
+                            </select> 
+                            <span class="text-danger"><?php echo form_error('empname'); ?></span>
+                        </div>
+                        <div class="form-group  col-xs-12 col-sm-12 col-md-12 col-lg-6">
+                            <label>Deadline  <?php echo $this->lang->line('date'); ?></label>
+                            <input type="text" id="deadline_date1" name="deadline_date1" value="<?php echo date($this->customlib->getSchoolDateFormat()) ?>" class="form-control date" disabled>
+
+                        </div>
+
+                        <!-- <div class="form-group  col-xs-12 col-sm-12 col-md-12 col-lg-6 ">
+                            <label>
+                                <?php echo $this->lang->line('leave_type'); ?></label><small class="req"> *</small>
+                            <div id="leavetypeddl">
+                                <select name="leave_type" id="leave_type" class="form-control" >
+                                    <option value=""><?php echo $this->lang->line('select') ?></option>
+                                    <?php foreach ($leavetype as $leave_key => $leave_value) {
+                                        ?>
+                                        <option value="<?php echo $leave_value["id"] ?>"><?php echo $leave_value["type"] ?></option>
+                                    <?php }
+                                    ?>
+                                </select>
+                            </div>
+                            <span class="text-danger"><?php echo form_error('leave_type'); ?></span>
+                        </div> -->
+                        <!-- <div class="form-group col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <label><?php echo $this->lang->line('leave'); ?> <?php echo $this->lang->line('date'); ?>:</label>
+
+                            <div class="input-group">
+                                <div class="input-group-addon">
+                                    <i class="fa fa-calendar"></i>
+                                </div>
+                                <input type="text" readonly name="leavedates" class="form-control pull-right" id="reservation">
+                            </div>
+
+                            <!-- /.input group 
+                        </div> -->
+
+                        <div class="form-group  col-xs-12 col-sm-12 col-md-12 col-lg-6">
+                            <label><?php echo $this->lang->line('status'); ?> </label>
+                            <br/>
+                            <label class="radio-inline">
+
+                            <input type="radio" value="2" name="addstatus1" checked disabled><?php echo $status["pending"] ?>
+                            </label>
+                            <label class="radio-inline">
+
+                                <input type="radio" value="1"  name="addstatus1" disabled>Complete</label>
+                            <label class="radio-inline">
+
+                                <!-- <input type="radio" value="<?php echo "disapprove" ?>"  name="addstatus"><?php echo $status["disapprove"] ?></label> -->
+
+
+                            <span class="text-danger"><?php echo form_error('addstatus'); ?></span>
+                        </div>
+                        <!-- <div class="form-group col-xs-12 col-sm-12 col-md-12 col-lg-6">
+                            <label><?php echo $this->lang->line('reason'); ?></label><br/>
+                            <textarea name="reason" id="reason" style="resize: none;" rows="4" class="form-control"></textarea>
+                            
+                        </div> -->
+                        <input type="hidden" name="task_id" id="task_id">
+                        <div class="form-group col-xs-12 col-sm-12 col-md-12 col-lg-12" id="reason">
+                            <label>Task Description</label>
+
+                            <textarea class="form-control" style="resize: none;" rows="4" id="task_desc1" name="task_desc1" placeholder="" disabled></textarea>
+                            <span class="text-danger"><?php echo form_error('task_desc'); ?></span>
+
+                        </div>
+                        <!-- <div class="form-group  col-xs-12 col-sm-12 col-md-12 col-lg-6">
+                            <label><?php echo $this->lang->line('attach_document'); ?></label>
+                            <input type="file" id="file" name="userfile" class="filestyle form-control">
+                            <input type="hidden" id="filename" name="filename" > 
+                        </div> -->
+
+                        
+
+
+                        <div class="clearfix"></div>
+
+                        <!-- <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <button type="submit" class="btn btn-primary submit_addLeave pull-right" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Processing"> <?php echo $this->lang->line('save'); ?></button>
+                            <input type="reset"  name="resetbutton" id="resetbutton" style="display:none">
+                            <button type="button" style="display: none;" id="clearform" onclick="clearForm(this.form)" class="btn btn-primary submit_addLeave pull-right" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Processing"> <?php echo $this->lang->line('clear'); ?></button>
+
+                        </div> -->
+
+
+
+
                     </form>                  
                 </div>
             </div>
@@ -376,36 +408,34 @@
         $('input:radio[name=status]').attr('checked', false);
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
-            url: base_url + 'admin/leaverequest/leaveRecord',
+            url: base_url + 'admin/taskrequest/taskRecord',
             type: 'POST',
             data: {id: id},
             dataType: "json",
             success: function (result) {
                 
-                $('input[name="leave_request_id"]').val(result.id);
-                $('#employee_id').html(result.employee_id);
-               
-                $('#name').html(result.name+' '+result.surname);
-                $('#leave_from').html(new Date(result.leave_from).toString("MM/dd/yyyy"));
-                $('#leave_to').html(new Date(result.leave_to).toString("MM/dd/yyyy"));
-                $('#leave_type').html(result.type);
-                $('#days').html(result.leave_days + ' Days');
-                $('#remark').html(result.employee_remark);
-                $('#applied_date').html(new Date(result.date).toString("MM/dd/yyyy"));
-                $('#appliedby').html(result.applied_by);
-                $("#detailremark").text(result.admin_remark);
+                setEmployeeName(result[0].role_id, result[0].staff_id);
+                // getLeaveTypeDDL(result.staff_id, result.lid);
+               $('#role1').val(result[0].role_id);
+                //$('#empname').val(result[0].staff_id);
                 
-                if (result.status == 'approve') {
+                $('input[name="deadline_date1"]').val(new Date(result[0].deadline_date).toString("MM/dd/yyyy"));
+                // $('input[name="leavefrom"]').val(new Date(result.leave_from).toString("MM/dd/yyyy"));
+                // $('input[name="filename"]').val(result.document_file);
+                // $('input[name="leavedates"]').val(result.leavefrom + '-' + result.leaveto);
 
-                    $('input:radio[name=status]')[1].checked = true;
+                $('input[name="task_id1"]').val(id);
+                $('textarea[name="task_desc1"]').text(result[0].task_desc);
+                // $('textarea[name="remark"]').text(result.admin_remark);
 
-                } else if (result.status == 'pending') {
-                    $('input:radio[name=status]')[0].checked = true;
+                if (result[0].status == 1) {
 
-                } else if (result.status == 'disapprove') {
-                    $('input:radio[name=status]')[2].checked = true;
+                    $('input:radio[name=addstatus1]')[1].checked = true;
 
-                }
+                } else if (result[0].status == 2) {
+                    $('input:radio[name=addstatus1]')[0].checked = true;
+
+                } 
 
 
             }
@@ -472,7 +502,7 @@
 
             e.preventDefault();
             $.ajax({
-                url: "<?php echo site_url("admin/taskrequest/addTask") ?>",
+                url: "<?php echo site_url("admin/taskrequest/updateStatus") ?>",
                 type: "POST",
                 data: new FormData(this),
                 dataType: 'json',
@@ -537,7 +567,7 @@
             data: {'role': role},
             dataType: "json",
             success: function (data) {
-                console.log(data);
+                // console.log(data);
                 $.each(data, function (i, obj)
                 {
                     if (obj.id == id) {
