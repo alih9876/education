@@ -5,6 +5,9 @@
  */
 class Taskrequest_model extends MY_model {
 
+
+
+
     public function task_request($id = null) {
         //echo $id; exit;
         if(isset($_SESSION['admin']['roles']['Teacher']))
@@ -16,6 +19,42 @@ class Taskrequest_model extends MY_model {
         //print_r($query->result_array()); exit;
         return $query->result_array();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
     public function task_request_edit($id = null) {
         //echo $id; exit;
         if ($id != null) {
@@ -79,6 +118,57 @@ class Taskrequest_model extends MY_model {
         return $query->result_array();
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     function addTaskRequest($data) {
 		$this->db->trans_start(); # Starting Transaction
         $this->db->trans_strict(false); # See Note 01. If you wish can remove as well
@@ -128,6 +218,48 @@ class Taskrequest_model extends MY_model {
 			}
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public function taskdelete($id) {
 		$this->db->trans_start(); # Starting Transaction
