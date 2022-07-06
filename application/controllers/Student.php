@@ -147,6 +147,7 @@ class Student extends Admin_Controller
 
     public function view($id)
     {
+         redirect('student/search');
 
         if (!$this->rbac->hasPrivilege('student', 'can_view')) {
             access_denied();
@@ -1172,6 +1173,7 @@ class Student extends Admin_Controller
 
     public function edit($id)
     {
+        redirect('student/search');
         if (!$this->rbac->hasPrivilege('student', 'can_edit')) {
             access_denied();
         }
