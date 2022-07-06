@@ -20,6 +20,19 @@ class Taskrequest extends Admin_Controller {
         $this->status = $this->config->item('status');
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+    
     function taskmanagement() {
         // if (!$this->rbac->hasPrivilege('approve_leave_request', 'can_view')) {
         //     access_denied();
@@ -48,6 +61,42 @@ class Taskrequest extends Admin_Controller {
         $this->load->view("admin/staff/stafftaskmanagement", $data);
         $this->load->view("layout/footer", $data);
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     function taskmanagementuser() {
         // if (!$this->rbac->hasPrivilege('approve_leave_request', 'can_view')) {
         //     access_denied();
@@ -76,6 +125,29 @@ class Taskrequest extends Admin_Controller {
         $this->load->view("admin/staff/stafftaskuser", $data);
         $this->load->view("layout/footer", $data);
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     function countLeave($id) {
         $lid = $this->input->post("lid");
@@ -158,6 +230,67 @@ class Taskrequest extends Admin_Controller {
         return $interval->format($differenceFormat) + 1;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     function addTask() {
 
         //print_r($_POST); exit;
@@ -222,6 +355,49 @@ class Taskrequest extends Admin_Controller {
         echo json_encode($array);
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     function updateStatus() {
 
         $status = $this->input->post("addstatus");
@@ -256,6 +432,49 @@ class Taskrequest extends Admin_Controller {
 
         echo json_encode($array);
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public function add_staff_leave() {
 
