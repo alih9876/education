@@ -187,6 +187,32 @@ class CI_Lang {
 	 * @param	bool	$log_errors	Whether to log an error message if the line is not found
 	 * @return	string	Translation
 	 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	public function line($line, $log_errors = TRUE)
 	{
 		$value = isset($this->language[$line]) ? $this->language[$line] : FALSE;
@@ -194,10 +220,17 @@ class CI_Lang {
 		// Because killer robots like unicorns!
 		if ($value === FALSE && $log_errors === TRUE)
 		{
+			$value=$line;
+			return $line;
 			log_message('error', 'Could not find the language line "'.$line.'"');
+			
+			
+		} else{
+			return $value;
+			
 		}
 
-		return $value;
+		
 	}
 
 }

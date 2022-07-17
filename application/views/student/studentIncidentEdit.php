@@ -105,6 +105,41 @@
                                             </div>
                                         </div>
                                     </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">3rd Name</label>
+                                                <input id="people_name_3" name="people_name_3" placeholder="" type="text" class="form-control"  value="<?php echo set_value('people_name_3',$student_incident['people_name_3']); ?>" />
+                                                <span class="text-danger"><?php echo form_error('people_name_3'); ?></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">3rd Phone</label>
+                                                <input id="people_phone_3" name="people_phone_3" placeholder="" type="text" class="form-control"  value="<?php echo set_value('people_phone_3',$student_incident['people_phone_3']); ?>" />
+                                                <span class="text-danger"><?php echo form_error('people_phone_3'); ?></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">4th Name</label>
+                                                <input id="people_name_4" name="people_name_4" placeholder="" type="text" class="form-control"  value="<?php echo set_value('people_name_4',$student_incident['people_name_4']); ?>" />
+                                                <span class="text-danger"><?php echo form_error('people_name_4'); ?></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">4th Phone</label>
+                                                <input id="people_phone_4" name="people_phone_4" placeholder="" type="text" class="form-control"  value="<?php echo set_value('people_phone_4',$student_incident['people_phone_4']); ?>" />
+                                                <span class="text-danger"><?php echo form_error('people_phone_4'); ?></span>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -146,8 +181,107 @@
                                             </div>
                                         </div>
                                     </div>
+
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">3rd Witness Name</label>
+                                                <input id="witness_name_3" name="witness_name_3" placeholder="" type="text" class="form-control"  value="<?php echo set_value('witness_name_3',$student_incident['witness_name_3']); ?>" />
+                                                <span class="text-danger"><?php echo form_error('witness_name_3'); ?></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">3rd Witness Phone</label>
+                                                <input id="witness_phone_3" name="witness_phone_3" placeholder="" type="text" class="form-control"  value="<?php echo set_value('witness_phone_3',$student_incident['witness_phone_3']); ?>" />
+                                                <span class="text-danger"><?php echo form_error('witness_phone_3'); ?></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">4th Witness Name</label>
+                                                <input id="witness_name_4" name="witness_name_4" placeholder="" type="text" class="form-control"  value="<?php echo set_value('witness_name_4',$student_incident['witness_name_4']); ?>" />
+                                                <span class="text-danger"><?php echo form_error('witness_name_4'); ?></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">4th Witness Phone</label>
+                                                <input id="witness_phone_4" name="witness_phone_4" placeholder="" type="text" class="form-control"  value="<?php echo set_value('witness_phone_4',$student_incident['witness_phone_4']); ?>" />
+                                                <span class="text-danger"><?php echo form_error('witness_phone_4'); ?></span>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="bozero">
+                            <h4 class="pagetitleh2">Management Use</h4>
+                        <div class="around10">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Report read by</label>
+                                                <input id="read_by" name="read_by" placeholder="" type="text" class="form-control"  value="<?php echo set_value('read_by',$student_incident['read_by']); ?>" />
+                                                <span class="text-danger"><?php echo form_error('read_by'); ?></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Date Received</label>
+                                                <input id="date_received" name="date_received" placeholder="" type="date" class="form-control"  value="<?php echo set_value('date_received',$student_incident['date_received']); ?>" />
+                                                <span class="text-danger"><?php echo form_error('date_received'); ?></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Planned action</label>
+                                                <textarea class="form-control" rows="3" placeholder="" name="planned_action"><?php echo set_value('planned_action',$student_incident['planned_action']); ?></textarea>
+                                                <span class="text-danger"><?php echo form_error('planned_action'); ?></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Result after action</label>
+                                                <textarea class="form-control" rows="3" placeholder="" name="result"><?php echo set_value('result',$student_incident['result']); ?></textarea>
+                                                <span class="text-danger"><?php echo form_error('result'); ?></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Date Incident closed</label>
+                                                <input id="date_incident" name="date_incident" placeholder="" type="date" class="form-control"  value="<?php echo set_value('date_incident',$student_incident['date_incident']); ?>" />
+                                                <span class="text-danger"><?php echo form_error('date_incident'); ?></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                    
                         </div>
                     </div>
                     <div class="box-footer">

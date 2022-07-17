@@ -15,6 +15,37 @@ class Attendencetype_model extends CI_Model {
      * @param int $id
      * @return mixed
      */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function get($id = null) {
         $this->db->select()->from('attendence_type');
         if ($id != null) {
@@ -31,6 +62,41 @@ class Attendencetype_model extends CI_Model {
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     public function getAttType($id = null) {
         $this->db->select()->from('attendence_type');
         if ($id != null) {
@@ -70,6 +136,39 @@ class Attendencetype_model extends CI_Model {
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function getStaffAttendanceType($id = null) {
         $this->db->select('staff_attendance_type.*')->from('staff_attendance_type');
         if ($id != null) {
@@ -86,6 +185,27 @@ class Attendencetype_model extends CI_Model {
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     public function getStudentAttendence($date, $student_session_id) {
         $sql = "SELECT attendence_type.type FROM `student_attendences`
 INNER JOIN attendence_type ON attendence_type.id=student_attendences.attendence_type_id where  student_attendences.`student_session_id`=" . $this->db->escape($student_session_id) . " and student_attendences.date=" . $this->db->escape($date);

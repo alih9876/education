@@ -288,7 +288,7 @@
                                                                                 <input <?php if ($value['attendence_type_id'] == $type['id']) echo "checked"; ?> type="radio" id="attendencetype<?php echo $value['student_session_id'] . "-" . $count; ?>" value="<?php echo $type['id'] ?>" name="attendencetype<?php echo $value['student_session_id']; ?>" >
 																				
                                                                                 <label for="attendencetype<?php echo $value['student_session_id'] . "-" . $count; ?>">
-                                                                                    <?php echo $this->lang->line($att_type); ?> 
+                                                                                <?php echo $type['type']; ?> 
                                                                                 </label>
 																				
                                                                             </div>
@@ -311,7 +311,7 @@
 
 
                                                                                 <label for="attendencetype<?php echo $value['student_session_id'] . "-" . $count; ?>"> 
-                                                                                    <?php echo $this->lang->line($att_type); ?> 
+                                                                                <?php echo $type['type']; ?> 
                                                                                 </label>
                                                                             </div>
                                                                             <?php

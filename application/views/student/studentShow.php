@@ -11,6 +11,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
             </section>
         </div>
 
+
         <div>
             <a id="sidebarCollapse" class="studentsideopen"><i class="fa fa-navicon"></i></a>
             <aside class="studentsidebar">
@@ -225,10 +226,12 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                        
                         ?>              
                         <li class=""><a href="#documents" data-toggle="tab" aria-expanded="true"><?php echo $this->lang->line('documents'); ?></a></li>
+                        
                         <?php
                         if ($this->rbac->hasPrivilege('student_timeline', 'can_add')) {
                             ?> 
                             <li class=""><a href="#timelineh" data-toggle="tab" aria-expanded="true"><?php echo $this->lang->line('timeline') ?></a></li>
+                            <!-- <li class=""><a href="#standingform" data-toggle="tab" aria-expanded="true"><?php echo "Standing Order Form"; ?></a></li> -->
                         <?php } ?>
 
 
@@ -981,6 +984,18 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             </div>
                             </table>
                         </div>  
+
+
+
+
+
+                        <div class="tab-pane" id="standingform">
+                            <div class="timeline-header no-border">
+                              
+                            </div>
+                          
+                        </div>  
+
 
                         <div class="tab-pane" id="timelineh">
                             <div>   <?php if ($this->rbac->hasPrivilege('student_timeline', 'can_add')) { ?>

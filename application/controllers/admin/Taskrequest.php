@@ -33,6 +33,28 @@ class Taskrequest extends Admin_Controller {
 
 
     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     function taskmanagement() {
         // if (!$this->rbac->hasPrivilege('approve_leave_request', 'can_view')) {
         //     access_denied();
@@ -206,6 +228,42 @@ class Taskrequest extends Admin_Controller {
         echo json_encode($array);
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     function taskRecord() {
 
         $id = $this->input->post("id");
@@ -221,6 +279,29 @@ class Taskrequest extends Admin_Controller {
         echo json_encode($result);
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     function dateDifference($date_1, $date_2, $differenceFormat = '%a') {
         $datetime1 = date_create($date_1);
         $datetime2 = date_create($date_2);

@@ -5,6 +5,40 @@
  */
 class Leaverequest_model extends MY_model {
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function staff_leave_request($id = null) {
 
         if ($id != null) {
@@ -15,6 +49,31 @@ class Leaverequest_model extends MY_model {
 
         return $query->result_array();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
 
     public function user_leave_request($id = null) {
 
@@ -36,6 +95,55 @@ class Leaverequest_model extends MY_model {
         $query1 = $this->db->select('sum(leave_days) as approve_leave')->where(array('staff_id' => $staff_id, 'status' => 'approve', 'leave_type_id' => $leave_type_id))->get("staff_leave_request");
         return $query1->row_array();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public function changeLeaveStatus($data, $staff_id) {
 		$this->db->trans_start(); # Starting Transaction
@@ -61,12 +169,84 @@ class Leaverequest_model extends MY_model {
 			}
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
     public function getLeaveSummary() {
 
         $query = $this->db->select('*')->get("staff");
 
         return $query->result_array();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     function addLeaveRequest($data) {
 		$this->db->trans_start(); # Starting Transaction

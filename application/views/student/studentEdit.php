@@ -746,6 +746,124 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                         </div>
                                     </div>
                                 </div>
+
+
+
+                                <div class="bozero">
+                            <h4 class="pagetitleh2"><?php echo "Complaints"; ?></h4>
+                            <div class="around10">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="row around10">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label for="exampleInputEmail1"><?php echo "Is there any matter the institute should be aware of(such as special needs, allergies or dietary restrictions)?"; ?></label>
+                                                        <textarea id="issue" name="issue" placeholder=""  class="form-control" ><?php echo set_value('issue',$student['issue']); ?></textarea>
+                                                        <span class="text-danger"><?php echo form_error('issue'); ?></span>
+                                                    </div>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+
+
+                                        </div>
+                                    </div>
+
+
+                                    
+                                    <div class="row">
+                                <div class="col-md-12">
+                                  
+                                <div class="row">
+                                    
+                                <div class="col-md-3">
+                                    
+                                                <div class="form-group">
+                                                    <label for="exampleInputEmail1"><?php echo "GP name and number" ; ?></label>
+                                                    <input id="gp" name="gp" placeholder="" type="text" class="form-control"  value="<?php echo set_value('gp',$student['gp']); ?>" />
+                                                    <span class="text-danger"><?php echo form_error('gp'); ?></span>
+                                                </div>
+                                </div>
+                                </div>
+                                </div>
+                                </div>
+                            </div>
+                                </div>
+
+
+
+
+
+
+                                <div class="tshadow mb25 bozero">
+                                    <h4 class="pagetitleh2"><?php echo "Office Use Only:"; ?>
+                                </h4>
+                        <div class="row around10">
+                            <div class="col-md-6">
+                            <?php echo "I have collected:"; ?>
+                                <label  for="exampleInputEmail1"  class="checkbox-inline">
+                                    <input type="checkbox" class="checkbox" name="collect[]" value="Standing Order"  id="Standing Order"/> Standing Order<br>
+                                    <span class="text-danger"><?php echo form_error('collect[]'); ?></span>
+                                </label>
+
+                                <label  for="exampleInputEmail1"  class="checkbox-inline">
+                                    <input type="checkbox" class="checkbox" name="collect[]" value="Admission Fee"  id="Admission Fee"/> Admission Fee<br>
+                                    <span class="text-danger"><?php echo form_error('collect[]'); ?></span>
+                                </label>
+
+                                <label  for="exampleInputEmail1"  class="checkbox-inline">
+                                    <input type="checkbox" class="checkbox" name="collect[]" value="Test"  id="Test"/> Test<br>
+                                    <span class="text-danger"><?php echo form_error('collect[]'); ?></span>
+                                </label>
+
+                                <label  for="exampleInputEmail1"  class="checkbox-inline">
+                                    <input type="checkbox" class="checkbox" name="collect[]" value="Application Form"  id="Application Form"/> Application Form<br>
+                                    <span class="text-danger"><?php echo form_error('collect[]'); ?></span>
+                                </label>
+                            </div>
+                        </div>
+
+
+                        <div class="row around10">
+                            <div class="col-md-6">
+                            <h4><?php echo "Please Test"; ?></h4>
+                            </div>
+                        </div>
+
+                        
+                        <div class="row around10">
+                            <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail1"><?php echo "Reading Ability"; ?></label>
+                                        <input id="reading" name="reading" placeholder="" type="text" class="form-control"  value="<?php echo set_value('reading_ability',$student['reading_ability']); ?>" />
+                                        <!-- <textarea class="form-control" rows="3" placeholder="" name="previous_school"></textarea> -->
+                                        <span class="text-danger"><?php echo form_error('reading'); ?></span>
+                                    </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail1"><?php echo "Quran memorized"; ?></label>
+                                        <input id="memory" name="memory" placeholder="" type="text" class="form-control"  value="<?php echo set_value('quran_memorized',$student['quran_memorized']); ?>" />
+                                        <!-- <textarea class="form-control" rows="3" placeholder="" name="previous_school"></textarea> -->
+                                        <span class="text-danger"><?php echo form_error('memory'); ?></span>
+                                    </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail1"><?php echo "Notes"; ?></label>
+                                        <textarea class="form-control" rows="3" placeholder="" name="notess"><?php echo set_value('other_notes',$student['other_notes']); ?></textarea>
+                                        <!-- <textarea class="form-control" rows="3" placeholder="" name="previous_school"></textarea> -->
+                                        <span class="text-danger"><?php echo form_error('notess'); ?></span>
+                                    </div>
+                            </div>
+
+                        </div>
+
+                    </div>
                                 <div class="box-footer">
 
                                   <button type="submit" class="btn btn-info pull-right"><?php echo $this->lang->line('save'); ?></button>

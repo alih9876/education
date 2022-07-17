@@ -84,6 +84,12 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                         <a href="<?php echo base_url(); ?>student/student_incident_edit/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                             <i class="fa fa-pencil"></i>
                                         </a>
+
+
+                                        <a href="<?php echo base_url(); ?>student/student_incident_view1/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="View">
+                                            <i class="fa fa-reorder"></i>
+                                        </a>
+
                                         <!-- <?php
                                     //} ?> -->
                                     <a data-placement="left" href="<?php echo base_url(); ?>student/delete_incident/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">

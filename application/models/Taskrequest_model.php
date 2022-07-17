@@ -55,6 +55,14 @@ class Taskrequest_model extends MY_model {
 
     
 
+
+
+
+
+
+
+
+
     public function task_request_edit($id = null) {
         //echo $id; exit;
         if ($id != null) {
@@ -66,6 +74,15 @@ class Taskrequest_model extends MY_model {
         return $query->result_array();
     }
 
+
+
+
+
+
+
+
+
+    
     public function user_leave_request($id = null) {
 
 
