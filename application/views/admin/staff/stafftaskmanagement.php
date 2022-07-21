@@ -111,12 +111,12 @@
             <div class="modal-body">
 
             <div class="row">
-                    <form role="form" method="post" enctype="multipart/form-data" action="">
+                    <form role="form" id="edit2task_form" method="post" enctype="multipart/form-data" action="">
 
                         <div class="form-group  col-xs-12 col-sm-12 col-md-12 col-lg-6">
                             <label>
                                 <?php echo $this->lang->line('role'); ?></label><small class="req"> *</small>
-                            <select name="role1" id="role1"  class="form-control" onchange="getEmployeeName(this.value)" disabled>
+                            <select style="pointer-events: none;" name="role" id="role1"   class="form-control" onchange="getEmployeeName1(this.value)" >
                                 <option value="" ><?php echo $this->lang->line('select') ?></option>
                                 <?php foreach ($staffrole as $rolekey => $rolevalue) {
                                     ?>
@@ -127,14 +127,14 @@
                         </div>
                         <div class="form-group col-xs-12 col-sm-12 col-md-12 col-lg-6">
                             <label><?php echo $this->lang->line('name'); ?></label><small class="req"> *</small>
-                            <select name="empname1" id="empname1" value=""onchange="   getLeaveTypeDDL(this.value)"  class="form-control" disabled>
+                            <select style="pointer-events: none;" name="empname" id="empname1" value=""onchange="   getLeaveTypeDDL1(this.value)"  class="form-control">
                                 <option value="" selected><?php echo $this->lang->line('select') ?></option>
                             </select> 
                             <span class="text-danger"><?php echo form_error('empname'); ?></span>
                         </div>
                         <div class="form-group  col-xs-12 col-sm-12 col-md-12 col-lg-6">
                             <label>Deadline  <?php echo $this->lang->line('date'); ?></label>
-                            <input type="text" id="deadline_date1" name="deadline_date1" value="<?php echo date($this->customlib->getSchoolDateFormat()) ?>" class="form-control date" disabled>
+                            <input type="text" id="deadline_date1" name="deadline_date" value="<?php echo date($this->customlib->getSchoolDateFormat()) ?>" class="form-control date" readonly>
 
                         </div>
 
@@ -171,11 +171,11 @@
                             <br/>
                             <label class="radio-inline">
 
-                            <input type="radio" value="2" name="addstatus1" checked disabled><?php echo $status["pending"] ?>
+                            <input type="radio" value="2" name="addstatus" readonly><?php echo $status["pending"] ?>
                             </label>
                             <label class="radio-inline">
 
-                                <input type="radio" value="1"  name="addstatus1" disabled>Complete</label>
+                                <input type="radio" value="1"  name="addstatus" readonly>Complete</label>
                             <label class="radio-inline">
 
                                 <!-- <input type="radio" value="<?php echo "disapprove" ?>"  name="addstatus"><?php echo $status["disapprove"] ?></label> -->
@@ -188,14 +188,23 @@
                             <textarea name="reason" id="reason" style="resize: none;" rows="4" class="form-control"></textarea>
                             
                         </div> -->
-                        <input type="hidden" name="task_id" id="task_id">
+                        <input type="hidden" name="task_id" id="task1_id">
                         <div class="form-group col-xs-12 col-sm-12 col-md-12 col-lg-12" id="reason">
                             <label>Task Description</label>
 
-                            <textarea class="form-control" style="resize: none;" rows="4" id="task_desc1" name="task_desc1" placeholder="" disabled></textarea>
+                            <textarea class="form-control" style="resize: none;" rows="4" id="task_desc1" name="task_desc" placeholder="" readonly></textarea>
                             <span class="text-danger"><?php echo form_error('task_desc'); ?></span>
 
                         </div>
+
+                        <div class="form-group col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <label>Update</label>
+
+                            <textarea class="form-control" style="resize: none;" rows="4" id="update" name="task_update" placeholder=""></textarea>
+                            <span class="text-danger"><?php echo form_error('task_update'); ?></span>
+
+                        </div>
+
                         <!-- <div class="form-group  col-xs-12 col-sm-12 col-md-12 col-lg-6">
                             <label><?php echo $this->lang->line('attach_document'); ?></label>
                             <input type="file" id="file" name="userfile" class="filestyle form-control">
@@ -208,6 +217,12 @@
                         <div class="clearfix"></div>
 
                         
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <button type="submit" class="btn btn-primary submit_addLeave pull-right" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Processing"> <?php echo $this->lang->line('save'); ?></button>
+                            <input type="reset"  name="resetbutton" id="resetbutton" style="display:none">
+                            <button type="button" style="display: none;" id="clearform" onclick="clearForm(this.form)" class="btn btn-primary submit_addLeave pull-right" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Processing"> <?php echo $this->lang->line('clear'); ?></button>
+
+                        </div>
 
 
 
@@ -500,6 +515,8 @@
     $(document).ready(function () {
         // Basic
         $('.filestyle').dropify();
+
+        // $(':radio:not(:checked)').attr('disabled', true);
     });
     /*--end dropify--*/
 </script>
@@ -552,7 +569,7 @@
 
 
     function getRecord(id) {
-        $('input:radio[name=status]').attr('checked', false);
+        $('input:radio[name=addstatus]').attr('checked', false);
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
             url: base_url + 'admin/taskrequest/taskRecord',
@@ -561,26 +578,26 @@
             dataType: "json",
             success: function (result) {
                 
-                setEmployeeName(result[0].role_id, result[0].staff_id);
+                setEmployeeName1(result[0].role_id, result[0].staff_id);
                 // getLeaveTypeDDL(result.staff_id, result.lid);
                $('#role1').val(result[0].role_id);
-                //$('#empname').val(result[0].staff_id);
+                // $('#empname1').val(result[0].staff_id);
                 
-                $('input[name="deadline_date1"]').val(new Date(result[0].deadline_date).toString("MM/dd/yyyy"));
+                $('input[name="deadline_date"]').val(new Date(result[0].deadline_date).toString("MM/dd/yyyy"));
                 // $('input[name="leavefrom"]').val(new Date(result.leave_from).toString("MM/dd/yyyy"));
                 // $('input[name="filename"]').val(result.document_file);
                 // $('input[name="leavedates"]').val(result.leavefrom + '-' + result.leaveto);
 
-                $('input[name="task_id1"]').val(id);
-                $('textarea[name="task_desc1"]').text(result[0].task_desc);
+                $('input[name="task_id"]').val(id);
+                $('textarea[name="task_desc"]').text(result[0].task_desc);
                 // $('textarea[name="remark"]').text(result.admin_remark);
 
                 if (result[0].status == 1) {
 
-                    $('input:radio[name=addstatus1]')[1].checked = true;
+                    $('input:radio[name=addstatus]')[1].checked = true;
 
                 } else if (result[0].status == 2) {
-                    $('input:radio[name=addstatus1]')[0].checked = true;
+                    $('input:radio[name=addstatus]')[0].checked = true;
 
                 } 
 
@@ -677,6 +694,40 @@
         }));
 
 
+
+
+        $("#edit2task_form").on('submit', (function (e) {
+
+e.preventDefault();
+$.ajax({
+    url: "<?php echo site_url("admin/taskrequest/addTask") ?>",
+    type: "POST",
+    data: new FormData(this),
+    dataType: 'json',
+    contentType: false,
+    cache: false,
+    processData: false,
+    success: function (data)
+    {
+        // alert('hi');
+        if (data.status == "fail") {
+
+            var message = "";
+            $.each(data.error, function (index, value) {
+
+                message += value;
+            });
+            errorMsg(message);
+        } else {
+
+            successMsg(data.message);
+            window.location.reload(true);
+        }
+    }
+});
+}));
+
+
     });
 
 
@@ -702,6 +753,31 @@
             }
         });
     }
+
+
+    function getEmployeeName1(role) {
+        var ne = "";
+        var base_url = '<?php echo base_url() ?>';
+        $("#empname1").html('<option value=><?php echo $this->lang->line('select') ?></option>');
+        var div_data = "";
+        $.ajax({
+            type: "POST",
+            url: base_url + "admin/staff/getEmployeeByRole",
+            data: {'role': role},
+            dataType: "json",
+            success: function (data) {
+                $.each(data, function (i, obj)
+                {
+
+
+                    div_data += "<option value='" + obj.id + "' >" + obj.name + " " + obj.surname + " " + "(" + obj.employee_id + ")</option>";
+                });
+
+                $('#empname1').append(div_data);
+            }
+        });
+    }
+
 
     function setEmployeeName(role, id = '') {
         var ne = "";
@@ -733,7 +809,57 @@
 
     }
 
+
+    function setEmployeeName1(role, id = '') {
+        var ne = "";
+        var base_url = '<?php echo base_url() ?>';
+        $("#empname1").html("<option value=><?php echo $this->lang->line('select') ?></option>");
+        var div_data = "";
+        $.ajax({
+            type: "POST",
+            url: base_url + "admin/staff/getEmployeeByRole",
+            data: {'role': role},
+            dataType: "json",
+            success: function (data) {
+                console.log(data);
+                $.each(data, function (i, obj)
+                {
+                    if (obj.id == id) {
+                        ne = 'selected';
+                    } else {
+                        ne = "";
+                    }
+
+                    div_data += "<option value='" + obj.id + "' " + ne + " >" + obj.name + " " + obj.surname + " " + "(" + obj.employee_id + ")</option>";
+                });
+
+                $('#empname1').append(div_data);
+
+            }
+        });
+
+    }
+
+
     function getLeaveTypeDDL(id, lid = '') {
+        var base_url = '<?php echo base_url() ?>';
+        $.ajax({
+            url: base_url + 'admin/leaverequest/countLeave/' + id,
+            type: 'POST',
+            data: {lid: lid},
+            //dataType: "json",
+            success: function (result) {
+
+                $("#leavetypeddl").html(result);
+
+
+            }
+
+        });
+    }
+
+
+    function getLeaveTypeDDL1(id, lid = '') {
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
             url: base_url + 'admin/leaverequest/countLeave/' + id,
@@ -790,7 +916,8 @@
         $('textarea[name="edit_task_desc"]').text('');
 
         // $('textarea[name="remark"]').text('');
-        $('input:radio[name=editstatus]').attr('checked', false);
+       
+        $('input:radio[name=status]').attr('checked', false);
 
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
@@ -823,10 +950,10 @@
 
                 if (result[0].status == 1) {
 
-                    $('input:radio[name=status]')[1].checked = true;
+                    $('input:radio[name=addstatus]')[1].checked = true;
 
                 } else if (result[0].status == 2) {
-                    $('input:radio[name=status]')[0].checked = true;
+                    $('input:radio[name=addstatus]')[0].checked = true;
 
                 } 
 

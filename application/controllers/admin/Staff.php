@@ -458,6 +458,11 @@ class Staff extends Admin_Controller {
 
 
 
+
+
+
+
+
     public function create() {
         $this->session->set_userdata('top_menu', 'HR');
         $this->session->set_userdata('sub_menu', 'admin/staff');
@@ -494,19 +499,19 @@ class Staff extends Admin_Controller {
 
         $this->form_validation->set_rules('name', $this->lang->line('name'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('hour_week', "Hours Per Week", 'trim|required|xss_clean');
-        $this->form_validation->set_rules('name', $this->lang->line('name'), 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('name', $this->lang->line('name'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('job_title', "Job Title", 'trim|required|xss_clean');
         $this->form_validation->set_rules('role', $this->lang->line('role'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('gender', $this->lang->line('gender'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('dob', $this->lang->line('date_of_birth'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('national_insurance_no', 'National Insurance No.', 'trim|required|xss_clean');
-        $this->form_validation->set_rules('hours_work', 'Hours of Work', 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('hours_work', 'Hours of Work', 'trim|required|xss_clean');
 
-        $this->form_validation->set_rules('file', $this->lang->line('image'), 'callback_handle_upload');
-        $this->form_validation->set_rules('first_doc', $this->lang->line('image'), 'callback_handle_first_upload');
-        $this->form_validation->set_rules('second_doc', $this->lang->line('image'), 'callback_handle_second_upload');
-        $this->form_validation->set_rules('third_doc', $this->lang->line('image'), 'callback_handle_third_upload');
-        $this->form_validation->set_rules('fourth_doc', $this->lang->line('image'), 'callback_handle_fourth_upload');
+        // $this->form_validation->set_rules('file', $this->lang->line('image'), 'callback_handle_upload');
+        // $this->form_validation->set_rules('first_doc', $this->lang->line('image'), 'callback_handle_first_upload');
+        // $this->form_validation->set_rules('second_doc', $this->lang->line('image'), 'callback_handle_second_upload');
+        // $this->form_validation->set_rules('third_doc', $this->lang->line('image'), 'callback_handle_third_upload');
+        // $this->form_validation->set_rules('fourth_doc', $this->lang->line('image'), 'callback_handle_fourth_upload');
 
         $this->form_validation->set_rules(
             'email', $this->lang->line('email'), array('required', 'valid_email',
@@ -518,7 +523,7 @@ class Staff extends Admin_Controller {
             $this->form_validation->set_rules('employee_id', $this->lang->line('staff_id'), 'callback_username_check');
         }
 
-        $this->form_validation->set_rules('file', $this->lang->line('image'), 'callback_handle_upload');
+        // $this->form_validation->set_rules('file', $this->lang->line('image'), 'callback_handle_upload');
 
         if ($this->form_validation->run() == true) {
 
