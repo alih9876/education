@@ -98,7 +98,7 @@
     </section>
 </div>
 
-<div id="leavedetails" class="modal fade" role="dialog">
+<div id="leavedetail" class="modal fade" role="dialog">
     <div class="modal-dialog modal-dialog2 modal-lg">
         <div class="modal-content">
             <div class="modal-header">
@@ -108,7 +108,7 @@
             <div class="modal-body">
 
             <div class="row">
-                    <form role="form" method="post" enctype="multipart/form-data" action="">
+                    <form role="form" id="edit2task_form" method="post" enctype="multipart/form-data" action="">
 
                         <div class="form-group  col-xs-12 col-sm-12 col-md-12 col-lg-6">
                             <label>
@@ -203,6 +203,8 @@
 
 
                         <div class="clearfix"></div>
+
+                        
 
                         <!-- <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                             <button type="submit" class="btn btn-primary submit_addLeave pull-right" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Processing"> <?php echo $this->lang->line('save'); ?></button>
@@ -402,6 +404,8 @@
             keyboard: false
         });
     }
+
+
 
 
     function getRecord(id) {

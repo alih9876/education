@@ -180,8 +180,77 @@ $query = $this->db->query($sql);
        
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function get($id = null)
     {
+        // var_dump($id);
         $this->db->select('student_session.transport_fees,students.biometric_id, students.app_key,students.parent_app_key,students.vehroute_id,vehicle_routes.route_id,vehicle_routes.vehicle_id,transport_route.route_title,vehicles.vehicle_no,hostel_rooms.room_no,vehicles.driver_name,vehicles.driver_contact,hostel.id as `hostel_id`,hostel.hostel_name,room_types.id as `room_type_id`,room_types.room_type ,students.hostel_room_id,student_session.id as `student_session_id`,student_session.fees_discount,classes.id AS `class_id`,classes.class,sections.id AS `section_id`,sections.section,students.id,students.admission_no , students.roll_no,students.admission_date,students.firstname,  students.lastname,students.image,    students.mobileno, students.email ,students.state ,   students.city , students.pincode , students.note, students.religion, students.cast, school_houses.house_name,   students.dob ,students.current_address, students.previous_school,
             students.guardian_is,students.parent_id,
             students.permanent_address,students.category_id,students.adhar_no,students.samagra_id,students.bank_account_no,students.bank_name, students.ifsc_code , students.guardian_name , students.father_pic ,students.height ,students.weight,students.measurement_date, students.mother_pic , students.guardian_pic , students.guardian_relation,students.guardian_phone,students.guardian_address,students.is_active ,students.created_at ,students.updated_at,students.father_name,students.father_phone,students.blood_group,students.school_house_id,students.father_occupation,students.mother_name,students.mother_phone,students.mother_occupation,students.guardian_occupation,students.gender,students.guardian_is,students.rte,students.guardian_email, users.username,users.password,students.dis_reason,students.dis_note')->from('students');
@@ -198,7 +267,8 @@ $query = $this->db->query($sql);
         $this->db->join('users', 'users.user_id = students.id', 'left');
 
         $this->db->where('student_session.session_id', $this->current_session);
-        $this->db->where('users.role', 'student');
+        // var_dump($this->current_session);
+        //  $this->db->where('users.role', 'student');
         if ($id != null) {
             $this->db->where('students.id', $id);
         } else {
@@ -206,12 +276,255 @@ $query = $this->db->query($sql);
             $this->db->order_by('students.id', 'desc');
         }
         $query = $this->db->get();
+        // var_dump($query);
         if ($id != null) {
+            // var_dump( $query->row_array());
             return $query->row_array();
         } else {
             return $query->result_array();
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public function get1($id = null)
+    {
+        // var_dump($id);
+        $this->db->select('`standing_order_form`.*')->from('standing_order_form');
+      
+        $this->db->join('users', 'users.user_id = standing_order_form.student_id', 'left');
+
+        // $this->db->where('student_session.session_id', $this->current_session);
+        // var_dump($this->current_session);
+        //  $this->db->where('users.role', 'student');
+        if ($id != null) {
+            $this->db->where('standing_order_form.student_id', $id);
+        }
+            $this->db->order_by('standing_order_form.id', 'desc');
+        $query = $this->db->get();
+        // var_dump($query);
+        if ($id != null) {
+            // var_dump( $query->row_array());
+            return $query->row_array();
+        } else {
+            return $query->result_array();
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public function get2($id = null)
+    {
+        // var_dump($id);
+        $this->db->select('`student_concern_form`.*')->from('student_concern_form');
+      
+        $this->db->join('users', 'users.user_id = student_concern_form.student_id', 'left');
+
+        // $this->db->where('student_session.session_id', $this->current_session);
+        // var_dump($this->current_session);
+        //  $this->db->where('users.role', 'student');
+        if ($id != null) {
+            $this->db->where('student_concern_form.student_id', $id);
+        }
+            $this->db->order_by('student_concern_form.id', 'desc');
+        $query = $this->db->get();
+        // var_dump($query);
+        if ($id != null) {
+            // var_dump( $query->row_array());
+            return $query->row_array();
+        } else {
+            return $query->result_array();
+        }
+    }
+
+
+
+
+
+    public function get3($id = null)
+    {
+        // var_dump($id);
+        $this->db->select('`student_incidents`.*')->from('student_incidents');
+      
+        // $this->db->join('users', 'users.user_id = student_concern_form.student_id', 'left');
+
+        // $this->db->where('student_session.session_id', $this->current_session);
+        // var_dump($this->current_session);
+        //  $this->db->where('users.role', 'student');
+        if ($id != null) {
+            $this->db->where('student_incidents.id', $id);
+        }
+            $this->db->order_by('student_incidents.id', 'desc');
+        $query = $this->db->get();
+        // var_dump($query);
+        if ($id != null) {
+            // var_dump( $query->row_array());
+            return $query->row_array();
+        } else {
+            return $query->result_array();
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function student_incident_get($id = null)
     {
         $this->db->select('*')->from('student_incidents');
@@ -226,6 +539,32 @@ $query = $this->db->query($sql);
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     public function student_waiting_get($id = null)
     {
         $this->db->select('*')->from('students');
@@ -788,6 +1127,49 @@ public function search_alumniStudent($class_id = null, $section_id = null,$sessi
         $this->db->delete('student_doc');
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function add($data, $data_setting = array())
     {
        
@@ -820,6 +1202,189 @@ public function search_alumniStudent($class_id = null, $section_id = null,$sessi
         }
 				
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public function add1($data, $data_setting = array())
+    {
+       
+       
+            if (!empty($data_setting)) {
+                $this->db->insert('standing_order_form', $data);
+                $insert_id = $this->db->insert_id();
+                $message   = INSERT_RECORD_CONSTANT . " On standing_order_form id " . $insert_id;
+                $action    = "Insert";
+                $record_id = $insert_id;
+                $this->log($message, $record_id, $action);
+                
+                return $insert_id;
+            }
+        
+				
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public function add2($data, $data_setting = array())
+    {
+       
+       
+            if (!empty($data_setting)) {
+                $this->db->insert('student_concern_form', $data);
+                $insert_id = $this->db->insert_id();
+                $message   = INSERT_RECORD_CONSTANT . " On student_concern_form id " . $insert_id;
+                $action    = "Insert";
+                $record_id = $insert_id;
+                $this->log($message, $record_id, $action);
+                
+                return $insert_id;
+            }
+        
+				
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function student_incident_add($data)
     {
     if (!empty($data)) {
@@ -835,6 +1400,42 @@ public function search_alumniStudent($class_id = null, $section_id = null,$sessi
     }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     public function add_student_sibling($data_sibling)
     {
         $this->db->trans_start(); # Starting Transaction
@@ -873,6 +1474,24 @@ public function search_alumniStudent($class_id = null, $section_id = null,$sessi
                 return $insert_id;
             }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public function add_student_session($data)
     {
@@ -917,6 +1536,46 @@ public function search_alumniStudent($class_id = null, $section_id = null,$sessi
             }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     public function add_student_session_update($data)
     {
         $this->db->where('session_id', $data['session_id']);
@@ -1364,6 +2023,46 @@ public function search_alumniStudent($class_id = null, $section_id = null,$sessi
         return $query->row_array();
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function check_adm_exists($admission_no)
     {
 
@@ -1376,6 +2075,84 @@ public function search_alumniStudent($class_id = null, $section_id = null,$sessi
         }
 
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public function check_form_exists($id)
+    {
+
+        $this->db->where(array('student_id' => $id));
+        $query = $this->db->get('standing_order_form');
+        if ($query->num_rows() > 0) {
+            return true;
+        } else {
+            return false;
+        }
+
+    }
+
+
+
+
+
+    public function check_form1_exists($id)
+    {
+
+        $this->db->where(array('student_id' => $id));
+        $query = $this->db->get('student_concern_form');
+        if ($query->num_rows() > 0) {
+            return true;
+        } else {
+            return false;
+        }
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public function lastRecord()
     {

@@ -243,6 +243,48 @@ class Notification extends Admin_Controller
         redirect('admin/notification');
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function setting()
     {
         if (!$this->rbac->hasPrivilege('notification_setting', 'can_view')) {
@@ -297,6 +339,37 @@ class Notification extends Admin_Controller
         $this->load->view('layout/footer', $data);
     }
  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     public function read()
     {
         $array           = array('status' => "fail", 'msg' => $this->lang->line('somthing_wrong'));

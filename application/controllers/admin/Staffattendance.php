@@ -21,6 +21,34 @@ class Staffattendance extends Admin_Controller {
         $this->load->model("payroll_model");
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     function index() {
 
         if (!($this->rbac->hasPrivilege('staff_attendance', 'can_view') )) {
@@ -139,6 +167,69 @@ class Staffattendance extends Admin_Controller {
             $this->load->view('layout/footer', $data);
         }
     }
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     function attendancereport() {
 

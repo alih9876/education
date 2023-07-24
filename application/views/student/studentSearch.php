@@ -192,6 +192,28 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                 ?>
 
                                 <td class="pull-right">
+                                <a href="<?php echo base_url(); ?>student/create1/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo "Standing Order Form"; ?>" >
+                                        <i class="fa fa-wpforms"></i>
+                                    </a>
+
+
+
+                                    <a href="<?php echo base_url(); ?>student/create2/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo "Student Concern Form"; ?>" >
+                                        <i class="fa fa-wpforms"></i>
+                                    </a>
+
+
+                                    <!-- <a href="<?php echo base_url(); ?>student/view1/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php "View Standing Order Form"; ?>" >
+                                        <i class="fa fa-reorder"></i>
+                                    </a> -->
+
+
+
+                                      <!-- <a href="<?php echo base_url(); ?>student/view2/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php "View Student Concern Form"; ?>" >
+                                        <i class="fa fa-reorder"></i>
+                                    </a> -->
+
+
                                     <a href="<?php echo base_url(); ?>student/view/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('show'); ?>" >
                                         <i class="fa fa-reorder"></i>
                                     </a>

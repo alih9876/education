@@ -55,6 +55,14 @@ class Taskrequest_model extends MY_model {
 
     
 
+
+
+
+
+
+
+
+
     public function task_request_edit($id = null) {
         //echo $id; exit;
         if ($id != null) {
@@ -66,6 +74,15 @@ class Taskrequest_model extends MY_model {
         return $query->result_array();
     }
 
+
+
+
+
+
+
+
+
+    
     public function user_leave_request($id = null) {
 
 
@@ -169,6 +186,8 @@ class Taskrequest_model extends MY_model {
 
 
 
+
+    
     function addTaskRequest($data) {
 		$this->db->trans_start(); # Starting Transaction
         $this->db->trans_strict(false); # See Note 01. If you wish can remove as well

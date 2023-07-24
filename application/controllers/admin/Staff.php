@@ -376,6 +376,93 @@ class Staff extends Admin_Controller {
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function create() {
         $this->session->set_userdata('top_menu', 'HR');
         $this->session->set_userdata('sub_menu', 'admin/staff');
@@ -411,17 +498,20 @@ class Staff extends Admin_Controller {
         }
 
         $this->form_validation->set_rules('name', $this->lang->line('name'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('hour_week', "Hours Per Week", 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('name', $this->lang->line('name'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('job_title', "Job Title", 'trim|required|xss_clean');
         $this->form_validation->set_rules('role', $this->lang->line('role'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('gender', $this->lang->line('gender'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('dob', $this->lang->line('date_of_birth'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('national_insurance_no', 'National Insurance No.', 'trim|required|xss_clean');
-        $this->form_validation->set_rules('hours_work', 'Hours of Work', 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('hours_work', 'Hours of Work', 'trim|required|xss_clean');
 
-        $this->form_validation->set_rules('file', $this->lang->line('image'), 'callback_handle_upload');
-        $this->form_validation->set_rules('first_doc', $this->lang->line('image'), 'callback_handle_first_upload');
-        $this->form_validation->set_rules('second_doc', $this->lang->line('image'), 'callback_handle_second_upload');
-        $this->form_validation->set_rules('third_doc', $this->lang->line('image'), 'callback_handle_third_upload');
-        $this->form_validation->set_rules('fourth_doc', $this->lang->line('image'), 'callback_handle_fourth_upload');
+        // $this->form_validation->set_rules('file', $this->lang->line('image'), 'callback_handle_upload');
+        // $this->form_validation->set_rules('first_doc', $this->lang->line('image'), 'callback_handle_first_upload');
+        // $this->form_validation->set_rules('second_doc', $this->lang->line('image'), 'callback_handle_second_upload');
+        // $this->form_validation->set_rules('third_doc', $this->lang->line('image'), 'callback_handle_third_upload');
+        // $this->form_validation->set_rules('fourth_doc', $this->lang->line('image'), 'callback_handle_fourth_upload');
 
         $this->form_validation->set_rules(
             'email', $this->lang->line('email'), array('required', 'valid_email',
@@ -433,7 +523,7 @@ class Staff extends Admin_Controller {
             $this->form_validation->set_rules('employee_id', $this->lang->line('staff_id'), 'callback_username_check');
         }
 
-        $this->form_validation->set_rules('file', $this->lang->line('image'), 'callback_handle_upload');
+        // $this->form_validation->set_rules('file', $this->lang->line('image'), 'callback_handle_upload');
 
         if ($this->form_validation->run() == true) {
 
@@ -459,6 +549,8 @@ class Staff extends Admin_Controller {
             $designation = $this->input->post("designation");
             $role = $this->input->post("role");
             $name = $this->input->post("name");
+            $hour_week = $this->input->post("hour_week");
+            $job_title = $this->input->post("job_title");
             $gender = $this->input->post("gender");
             $marital_status = $this->input->post("marital_status");
             $dob = $this->input->post("dob");
@@ -537,8 +629,10 @@ class Staff extends Admin_Controller {
                 'name' => $name,
                 'email' => $email,
                 'national_insurance_no' => $national_insurance_no,
-                'contract_type_time' => $contract_type_time,
-                'hours_work' => $hours_work,
+                // 'contract_type_time' => $contract_type_time,
+                // 'hours_work' => $hours_work,
+                'hour_week' => $hour_week,
+                'job_title' => $job_title,
                 'teach_monday' => $teach_monday,
                 'teach_tuesday' => $teach_tuesday,
                 'teach_wednesday' => $teach_wednesday,
@@ -861,6 +955,91 @@ class Staff extends Admin_Controller {
         $this->load->view('layout/footer', $data);
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function handle_upload() {
         $image_validate = $this->config->item('image_validate');
         if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
@@ -1040,6 +1219,73 @@ public function username_check($str) {
     }
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public function edit($id) {
     if (!$this->rbac->hasPrivilege('staff', 'can_edit')) {
         access_denied();
@@ -1165,8 +1411,8 @@ public function edit($id) {
         $permanent_address = $this->input->post("permanent_address");
         $father_name = $this->input->post("father_name");
         $national_insurance_no = $this->input->post("national_insurance_no");
-        $contract_type_time = $this->input->post("contract_type_time");
-        $hours_work = $this->input->post("hours_work");
+        // $contract_type_time = $this->input->post("contract_type_time");
+        $hour_week = $this->input->post("hour_week");
         $teach_monday = $this->input->post("teach_monday");
         $teach_tuesday = $this->input->post("teach_tuesday");
         $teach_wednesday = $this->input->post("teach_wednesday");
@@ -1227,8 +1473,8 @@ public function edit($id) {
             'surname' => $surname,
             'mother_name' => $mother_name,
             'father_name' => $father_name,
-            'contract_type_time' => $contract_type_time,
-            'hours_work' => $hours_work,
+            // 'contract_type_time' => $contract_type_time,
+            'hour_week' => $hour_week,
             'teach_monday' => $teach_monday,
             'teach_tuesday' => $teach_tuesday,
             'teach_wednesday' => $teach_wednesday,

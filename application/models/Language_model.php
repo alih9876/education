@@ -15,6 +15,37 @@ class Language_model extends CI_Model {
      * @param int $id
      * @return mixed
      */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     function getRows($params = array()) {
         $this->db->select('*');
         $this->db->from('languages');
@@ -31,6 +62,38 @@ class Language_model extends CI_Model {
         return ($query->num_rows() > 0) ? $query->result_array() : FALSE;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     public function get($id = null) {
         $this->db->select()->from('languages');
         if ($id != null) {

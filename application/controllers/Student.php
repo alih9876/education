@@ -18,6 +18,7 @@ class Student extends Admin_Controller
         $this->load->library('encoding_lib');
         $this->load->model("classteacher_model");
         $this->load->model("timeline_model");
+        $this->load->model("staff_model");
         $this->blood_group        = $this->config->item('bloodgroup');
         $this->sch_setting_detail = $this->setting_model->getSetting();
         $this->role;
@@ -145,8 +146,48 @@ class Student extends Admin_Controller
         force_download($name, $data);
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function view($id)
     {
+         redirect('student/search');
 
         if (!$this->rbac->hasPrivilege('student', 'can_view')) {
             access_denied();
@@ -154,6 +195,7 @@ class Student extends Admin_Controller
 
         $data['title']         = 'Student Details';
         $student               = $this->student_model->get($id);
+        //  var_dump($student);
         $gradeList             = $this->grade_model->get();
         $studentSession        = $this->student_model->getStudentSession($id);
         $timeline              = $this->timeline_model->getStudentTimeline($id, $status = '');
@@ -164,10 +206,10 @@ class Student extends Admin_Controller
         $student_session         = $studentSession["session"];
         $data['sch_setting']     = $this->sch_setting_detail;
         $data['adm_auto_insert'] = $this->sch_setting_detail->adm_auto_insert;
-        $current_student_session = $this->student_model->get_studentsession($student['student_session_id']);
+        $current_student_session = $this->student_model->get_studentsession(isset($student['student_session_id']));
 
-        $data["session"]              = $current_student_session["session"];
-        $student_due_fee              = $this->studentfeemaster_model->getStudentFees($student['student_session_id']);
+        $data["session"]              = isset($current_student_session["session"]);
+        $student_due_fee              = $this->studentfeemaster_model->getStudentFees(isset($student['student_session_id']));
         $student_discount_fee         = $this->feediscount_model->getStudentFeesDiscount($student['student_session_id']);
         $data['student_discount_fee'] = $student_discount_fee;
         $data['student_due_fee']      = $student_due_fee;
@@ -203,6 +245,399 @@ class Student extends Admin_Controller
         $this->load->view('layout/footer', $data);
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public function view1($id)
+    {
+
+        if (!$this->rbac->hasPrivilege('student', 'can_view')) {
+            access_denied();
+        }
+
+        $data['title']         = 'Standing Order Form Details';
+        $form               = $this->student_model->get1($id);
+        //  var_dump($student);
+        // $gradeList             = $this->grade_model->get();
+        // $studentSession        = $this->student_model->getStudentSession($id);
+        // $timeline              = $this->timeline_model->getStudentTimeline($id, $status = '');
+        // $data["timeline_list"] = $timeline;
+
+        // $student_session_id = $studentSession["student_session_id"];
+
+        // $student_session         = $studentSession["session"];
+        // $data['sch_setting']     = $this->sch_setting_detail;
+        // $data['adm_auto_insert'] = $this->sch_setting_detail->adm_auto_insert;
+        // $current_student_session = $this->student_model->get_studentsession(isset($student['student_session_id']));
+
+        // $data["session"]              = isset($current_student_session["session"]);
+        // $student_due_fee              = $this->studentfeemaster_model->getStudentFees(isset($student['student_session_id']));
+        // $student_discount_fee         = $this->feediscount_model->getStudentFeesDiscount($student['student_session_id']);
+        // $data['student_discount_fee'] = $student_discount_fee;
+        // $data['student_due_fee']      = $student_due_fee;
+        // $siblings                     = $this->student_model->getMySiblings($student['parent_id'], $student['id']);
+
+        // $student_doc            = $this->student_model->getstudentdoc($id);
+
+        // $data['student_doc']    = $student_doc;
+        // $data['student_doc_id'] = $id;
+        // $category_list          = $this->category_model->get();
+        // $data['category_list']  = $category_list;
+        // $data['gradeList']      = $gradeList;
+        $data['form']        = $form;
+        // $data['siblings']       = $siblings;
+        // $class_section          = $this->student_model->getClassSection($student["class_id"]);
+        // $data["class_section"]  = $class_section;
+        // $session                = $this->setting_model->getCurrentSession();
+
+        // $studentlistbysection         = $this->student_model->getStudentClassSection($student["class_id"], $session);
+        // $data["studentlistbysection"] = $studentlistbysection;
+
+        // $data['guardian_credential'] = $this->student_model->guardian_credential($student['parent_id']);
+
+        // $data['reason'] = $this->disable_reason_model->get();
+        // if ($student['is_active'] = 'no') {
+        //     $data['reason_data'] = $this->disable_reason_model->get($student['dis_reason']);
+        // }
+
+        
+
+        $this->load->view('layout/header', $data);
+        $this->load->view('student/standingorderform', $data);
+        $this->load->view('layout/footer', $data);
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public function view2($id)
+    {
+
+        if (!$this->rbac->hasPrivilege('student', 'can_view')) {
+            access_denied();
+        }
+
+        $data['title']         = 'Student Concern Form Details';
+        $form               = $this->student_model->get2($id);
+        //  var_dump($student);
+        // $gradeList             = $this->grade_model->get();
+        // $studentSession        = $this->student_model->getStudentSession($id);
+        // $timeline              = $this->timeline_model->getStudentTimeline($id, $status = '');
+        // $data["timeline_list"] = $timeline;
+
+        // $student_session_id = $studentSession["student_session_id"];
+
+        // $student_session         = $studentSession["session"];
+        // $data['sch_setting']     = $this->sch_setting_detail;
+        // $data['adm_auto_insert'] = $this->sch_setting_detail->adm_auto_insert;
+        // $current_student_session = $this->student_model->get_studentsession(isset($student['student_session_id']));
+
+        // $data["session"]              = isset($current_student_session["session"]);
+        // $student_due_fee              = $this->studentfeemaster_model->getStudentFees(isset($student['student_session_id']));
+        // $student_discount_fee         = $this->feediscount_model->getStudentFeesDiscount($student['student_session_id']);
+        // $data['student_discount_fee'] = $student_discount_fee;
+        // $data['student_due_fee']      = $student_due_fee;
+        // $siblings                     = $this->student_model->getMySiblings($student['parent_id'], $student['id']);
+
+        // $student_doc            = $this->student_model->getstudentdoc($id);
+
+        // $data['student_doc']    = $student_doc;
+        // $data['student_doc_id'] = $id;
+        // $category_list          = $this->category_model->get();
+        // $data['category_list']  = $category_list;
+        // $data['gradeList']      = $gradeList;
+        $data['form']        = $form;
+        // $data['siblings']       = $siblings;
+        // $class_section          = $this->student_model->getClassSection($student["class_id"]);
+        // $data["class_section"]  = $class_section;
+        // $session                = $this->setting_model->getCurrentSession();
+
+        // $studentlistbysection         = $this->student_model->getStudentClassSection($student["class_id"], $session);
+        // $data["studentlistbysection"] = $studentlistbysection;
+
+        // $data['guardian_credential'] = $this->student_model->guardian_credential($student['parent_id']);
+
+        // $data['reason'] = $this->disable_reason_model->get();
+        // if ($student['is_active'] = 'no') {
+        //     $data['reason_data'] = $this->disable_reason_model->get($student['dis_reason']);
+        // }
+
+        
+
+        $this->load->view('layout/header', $data);
+        $this->load->view('student/studentconcernform', $data);
+        $this->load->view('layout/footer', $data);
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public function student_incident_view1($id){
+        if (!$this->rbac->hasPrivilege('student', 'can_view')) {
+            access_denied();
+        }
+
+        $data['title']         = 'Student Incident Report Details';
+        $form               = $this->student_model->get3($id);
+        //  var_dump($student);
+        // $gradeList             = $this->grade_model->get();
+        // $studentSession        = $this->student_model->getStudentSession($id);
+        // $timeline              = $this->timeline_model->getStudentTimeline($id, $status = '');
+        // $data["timeline_list"] = $timeline;
+
+        // $student_session_id = $studentSession["student_session_id"];
+
+        // $student_session         = $studentSession["session"];
+        // $data['sch_setting']     = $this->sch_setting_detail;
+        // $data['adm_auto_insert'] = $this->sch_setting_detail->adm_auto_insert;
+        // $current_student_session = $this->student_model->get_studentsession(isset($student['student_session_id']));
+
+        // $data["session"]              = isset($current_student_session["session"]);
+        // $student_due_fee              = $this->studentfeemaster_model->getStudentFees(isset($student['student_session_id']));
+        // $student_discount_fee         = $this->feediscount_model->getStudentFeesDiscount($student['student_session_id']);
+        // $data['student_discount_fee'] = $student_discount_fee;
+        // $data['student_due_fee']      = $student_due_fee;
+        // $siblings                     = $this->student_model->getMySiblings($student['parent_id'], $student['id']);
+
+        // $student_doc            = $this->student_model->getstudentdoc($id);
+
+        // $data['student_doc']    = $student_doc;
+        // $data['student_doc_id'] = $id;
+        // $category_list          = $this->category_model->get();
+        // $data['category_list']  = $category_list;
+        // $data['gradeList']      = $gradeList;
+        $data['form']        = $form;
+        // $data['siblings']       = $siblings;
+        // $class_section          = $this->student_model->getClassSection($student["class_id"]);
+        // $data["class_section"]  = $class_section;
+        // $session                = $this->setting_model->getCurrentSession();
+
+        // $studentlistbysection         = $this->student_model->getStudentClassSection($student["class_id"], $session);
+        // $data["studentlistbysection"] = $studentlistbysection;
+
+        // $data['guardian_credential'] = $this->student_model->guardian_credential($student['parent_id']);
+
+        // $data['reason'] = $this->disable_reason_model->get();
+        // if ($student['is_active'] = 'no') {
+        //     $data['reason_data'] = $this->disable_reason_model->get($student['dis_reason']);
+        // }
+
+        
+
+        $this->load->view('layout/header', $data);
+        $this->load->view('student/studentincidentform', $data);
+        $this->load->view('layout/footer', $data);
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function exportformat()
     {
         $this->load->helper('download');
@@ -230,471 +665,911 @@ class Student extends Admin_Controller
         redirect('student/view/' . $student_id);
     }
 
-    public function create()
-    {
-        if (!$this->rbac->hasPrivilege('student', 'can_add')) {
-            access_denied();
-        }
 
-        $this->session->set_userdata('top_menu', 'Student Information');
-        $this->session->set_userdata('sub_menu', 'student/create');
-        $genderList                 = $this->customlib->getGender();
-        $data['genderList']         = $genderList;
-        $data['sch_setting']        = $this->sch_setting_detail;
-        $data['title']              = 'Add Student';
-        $data['title_list']         = 'Recently Added Student';
-        $data['adm_auto_insert']    = $this->sch_setting_detail->adm_auto_insert;
-        $data["student_categorize"] = 'class';
-        $session                    = $this->setting_model->getCurrentSession();
-        $student_result             = $this->student_model->getRecentRecord();
-        $data['studentlist']        = $student_result;
-        $class                      = $this->class_model->get('', $classteacher = 'yes');
-        $data['classlist']          = $class;
-        $userdata                   = $this->customlib->getUserData();
-        $category                   = $this->category_model->get();
-        $data['categorylist']       = $category;
-        $houses                     = $this->student_model->gethouselist();
-        $data['houses']             = $houses;
-        $data["bloodgroup"]         = $this->blood_group;
-        $hostelList                 = $this->hostel_model->get();
-        $data['hostelList']         = $hostelList;
-        $vehroute_result            = $this->vehroute_model->get();
-        $data['vehroutelist']       = $vehroute_result;
-        $custom_fields              = $this->customfield_model->getByBelong('students');
 
-        foreach ($custom_fields as $custom_fields_key => $custom_fields_value) {
-            if ($custom_fields_value['validation']) {
-                $custom_fields_id   = $custom_fields_value['id'];
-                $custom_fields_name = $custom_fields_value['name'];
-                $this->form_validation->set_rules("custom_fields[students][" . $custom_fields_id . "]", $custom_fields_name, 'trim|required');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+public function create1($id){
+    if (!$this->rbac->hasPrivilege('student', 'can_add')) {
+        access_denied();
+    }
+
+   
+
+    $this->session->set_userdata('top_menu', 'Student Information');
+    $this->session->set_userdata('sub_menu', 'student/create');
+    // $genderList                 = $this->customlib->getGender();
+    $data['id']      = $id;
+    // $data['genderList']         = $genderList;
+    $data['sch_setting']        = $this->sch_setting_detail;
+    $data['title']              = 'Add Standing Order Form';
+    $data['title_list']         = 'Recently Added Standing Order Form';
+    $data['adm_auto_insert']    = $this->sch_setting_detail->adm_auto_insert;
+    $data["student_categorize"] = 'class';
+    $session                    = $this->setting_model->getCurrentSession();
+    $student_result             = $this->student_model->getRecentRecord();
+    $data['studentlist']        = $student_result;
+    // $class                      = $this->class_model->get('', $classteacher = 'yes');
+    // $data['classlist']          = $class;
+    $userdata                   = $this->customlib->getUserData();
+    // $category                   = $this->category_model->get();
+    // $data['categorylist']       = $category;
+    // $houses                     = $this->student_model->gethouselist();
+    // $data['houses']             = $houses;
+    // $data["bloodgroup"]         = $this->blood_group;
+    // $hostelList                 = $this->hostel_model->get();
+    // $data['hostelList']         = $hostelList;
+    // $vehroute_result            = $this->vehroute_model->get();
+    // $data['vehroutelist']       = $vehroute_result;
+    // $custom_fields              = $this->customfield_model->getByBelong('students');
+
+    // foreach ($custom_fields as $custom_fields_key => $custom_fields_value) {
+    //     if ($custom_fields_value['validation']) {
+    //         $custom_fields_id   = $custom_fields_value['id'];
+    //         $custom_fields_name = $custom_fields_value['name'];
+    //         $this->form_validation->set_rules("custom_fields[students][" . $custom_fields_id . "]", $custom_fields_name, 'trim|required');
+    //     }
+    // }
+
+    $this->form_validation->set_rules('ref_no', "Reference No", 'trim|required|xss_clean');
+    $this->form_validation->set_rules('bank_name', "Bank Name", 'trim|required|xss_clean');
+    $this->form_validation->set_rules('account_no', "Account No", 'trim|required|xss_clean');
+   
+    $this->form_validation->set_rules('sort_code', "Sort Code", 'trim|required|xss_clean');
+    //$this->form_validation->set_rules('guardian_is', $this->lang->line('guardian'), 'trim|required|xss_clean');
+    //$this->form_validation->set_rules('gender', $this->lang->line('gender'), 'trim|required|xss_clean');
+    $this->form_validation->set_rules('deducted_amount', "Deducted Amount", 'trim|required|xss_clean');
+    $this->form_validation->set_rules('name', "Name", 'trim|required|xss_clean');
+    //$this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
+
+    // $this->form_validation->set_rules('rte', $this->lang->line('rtl'), 'trim|required|xss_clean');
+    $this->form_validation->set_rules('address', "Address", 'trim|required|xss_clean');
+    $this->form_validation->set_rules('date', "Date", 'trim|required|xss_clean');
+
+    if ($this->form_validation->run() == false) {
+
+        $this->load->view('layout/header', $data);
+        $this->load->view('student/studentCreate1', $data);
+        $this->load->view('layout/footer', $data);
+    } else {
+
+        // $custom_field_post  = $this->input->post("custom_fields[students]");
+        $custom_value_array = array();
+        // if (!empty($custom_field_post)) {
+
+        //     foreach ($custom_field_post as $key => $value) {
+        //         $check_field_type = $this->input->post("custom_fields[students][" . $key . "]");
+        //         $field_value      = is_array($check_field_type) ? implode(",", $check_field_type) : $check_field_type;
+        //         $array_custom     = array(
+        //             'belong_table_id' => 0,
+        //             'custom_field_id' => $key,
+        //             'field_value'     => $field_value,
+        //         );
+        //         $custom_value_array[] = $array_custom;
+        //     }
+        // }
+
+        // $class_id   = $this->input->post('class_id');
+        // $section_id = $this->input->post('section_id');
+
+        //$fees_discount = $this->input->post('fees_discount');
+
+        //$vehroute_id    = $this->input->post('vehroute_id');
+        //$hostel_room_id = $this->input->post('hostel_room_id');
+        // if (empty($vehroute_id)) {
+        //     $vehroute_id = 0;
+        // }
+        // if (empty($hostel_room_id)) {
+        //     $hostel_room_id = 0;
+        // }
+
+        // $date=date('Y-m-d', $this->customlib->datetostrtotime($this->input->post('date')));
+        // print_r($date);
+        // exit($date);
+
+        $data_insert = array(
+            'student_id'           => $id,
+            'ref_no'           => $this->input->post('ref_no'),
+            'bank_name'           => $this->input->post('bank_name'),
+            'account_no'           => $this->input->post('account_no'),
+            'sort_code'           => $this->input->post('sort_code'),
+            'deducted_amount'           => $this->input->post('deducted_amount'),
+            'name'           => $this->input->post('name'),
+            'address'           => $this->input->post('address'),
+            'date'           => date('Y-m-d', strtotime($this->input->post('date'))),
+        );
+        /////
+
+    
+        // print_r($this->input->post('gp'));
+
+        $insert                            = true;
+        $data_setting                      = array();
+        $data_setting['id']                = $this->sch_setting_detail->id;
+        $data_setting['adm_auto_insert']   = $this->sch_setting_detail->adm_auto_insert;
+        $data_setting['adm_update_status'] = $this->sch_setting_detail->adm_update_status;
+        $admission_no                      = 0;
+
+        // if ($this->sch_setting_detail->adm_auto_insert) {
+        //     if ($this->sch_setting_detail->adm_update_status) {
+
+        //         $admission_no = $this->sch_setting_detail->adm_prefix . $this->sch_setting_detail->adm_start_from;
+
+        //         $last_student         = $this->student_model->lastRecord();
+        //         $last_admission_digit = str_replace($this->sch_setting_detail->adm_prefix, "", $last_student->admission_no);
+
+        //         $admission_no         = $this->sch_setting_detail->adm_prefix . sprintf("%0" . $this->sch_setting_detail->adm_no_digit . "d", $last_admission_digit + 1);
+        //         $data_insert['admission_no'] = $admission_no;
+        //     } else {
+        //         $admission_no         = $this->sch_setting_detail->adm_prefix . $this->sch_setting_detail->adm_start_from;
+        //         $data_insert['admission_no'] = $admission_no;
+        //     }
+
+            $student_id = $this->student_model->check_form_exists($id);
+            if ($student_id) {
+               $insert = false;
             }
-        }
+        // } else {
+        //     $data_insert['admission_no'] = $this->input->post('admission_no');
+        // }
+        // var_dump("Ali");
+        if ($insert) {
+            $insert_id = $this->student_model->add1($data_insert, $data_setting);
+            // if (!empty($custom_value_array)) {
+            //     $this->customfield_model->insertRecord($custom_value_array, $insert_id);
+            // }
+            // $data_new = array(
+            //     'student_id'    => $insert_id,
+            //     'class_id'      => $class_id,
+            //     'section_id'    => $section_id,
+            //     'session_id'    => $session,
+            //     //'fees_discount' => $fees_discount,
+            // );
+            // $generate_biometric = $this->input->post('generate_biometric');
+            // if(!empty( $generate_biometric ) ) {
+            //     $biometric_insert = array(
+            //         'utype' => 1,
+            //         'user_id' => $insert_id
+            //     );
+            //     $this->db->insert('biometric_master', $biometric_insert);
+            //     $bi = $this->db->insert_id();
+            //     $this->db->where('id',$insert_id);
+            //     $this->db->update('students',['biometric_id'=>$bi]);
+            // }
+            // $this->student_model->add_student_session($data_new);
+            // $user_password      = $this->role->get_random_password($chars_min = 6, $chars_max = 6, $use_upper_case = false, $include_numbers = true, $include_special_chars = false);
 
-        $this->form_validation->set_rules('firstname', $this->lang->line('first_name'), 'trim|required|xss_clean');
-        $this->form_validation->set_rules('lastname', $this->lang->line('last_name'), 'trim|required|xss_clean');
-        $this->form_validation->set_rules('mobileno', $this->lang->line('mobile_no'), 'trim|required|xss_clean');
-        $this->form_validation->set_rules('time_fees_plan','Time & Fees Plans', 'trim|required|xss_clean');
-        //$this->form_validation->set_rules('guardian_is', $this->lang->line('guardian'), 'trim|required|xss_clean');
-        //$this->form_validation->set_rules('gender', $this->lang->line('gender'), 'trim|required|xss_clean');
-        $this->form_validation->set_rules('dob', $this->lang->line('date_of_birth'), 'trim|required|xss_clean');
-        $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
-        //$this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
+            // $sibling_id         = $this->input->post('sibling_id');
+            // $data_student_login = array(
+            //     'username' => $this->student_login_prefix . $insert_id,
+            //     'password' => $user_password,
+            //     'user_id'  => $insert_id,
+            //     'role'     => 'student',
+            // );
 
-        // $this->form_validation->set_rules('rte', $this->lang->line('rtl'), 'trim|required|xss_clean');
-        $this->form_validation->set_rules('guardian_name', $this->lang->line('guardian_name'), 'trim|required|xss_clean');
-        $this->form_validation->set_rules('guardian_relation', $this->lang->line('guardian_relation'), 'trim|required|xss_clean');
-        $this->form_validation->set_rules('guardian_phone', $this->lang->line('guardian_phone'), 'trim|required|xss_clean');
-        $this->form_validation->set_rules('guardian_email', $this->lang->line('guardian_email'), 'trim|required|xss_clean');
-        /////2nd
-        $this->form_validation->set_rules('guardian_name_2', $this->lang->line('guardian_name'), 'trim|required|xss_clean');
-        $this->form_validation->set_rules('guardian_relation_2', $this->lang->line('guardian_relation'), 'trim|required|xss_clean');
-        $this->form_validation->set_rules('guardian_phone_2', $this->lang->line('guardian_phone'), 'trim|required|xss_clean');
-        $this->form_validation->set_rules('guardian_email_2', $this->lang->line('guardian_email'), 'trim|required|xss_clean');
+            // $this->user_model->add($data_student_login);
 
-        $this->form_validation->set_rules('current_address', $this->lang->line('current_address'), 'trim|required|xss_clean');
+            // if ($sibling_id > 0) {
+            //     $student_sibling = $this->student_model->get($sibling_id);
+            //     $update_student  = array(
+            //         'id'        => $insert_id,
+            //         'parent_id' => $student_sibling['parent_id'],
+            //     );
+            //     $student_sibling = $this->student_model->add($update_student);
+            // } else {
+            //     $parent_password   = $this->role->get_random_password($chars_min = 6, $chars_max = 6, $use_upper_case = false, $include_numbers = true, $include_special_chars = false);
+            //     $temp              = $insert_id;
+            //     $data_parent_login = array(
+            //         'username' => $this->parent_login_prefix . $insert_id,
+            //         'password' => $parent_password,
+            //         'user_id'  => 0,
+            //         'role'     => 'parent',
+            //         'childs'   => $temp,
+            //     );
+            //     $ins_parent_id  = $this->user_model->add($data_parent_login);
+            //     $update_student = array(
+            //         'id'        => $insert_id,
+            //         'parent_id' => $ins_parent_id,
+            //     );
+            //     $this->student_model->add($update_student);
+            // }
 
+            // if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+            //     $fileInfo = pathinfo($_FILES["file"]["name"]);
+            //     $img_name = $insert_id . '.' . $fileInfo['extension'];
+            //     move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/student_images/" . $img_name);
+            //     $data_img = array('id' => $insert_id, 'image' => 'uploads/student_images/' . $img_name);
+            //     $this->student_model->add($data_img);
+            // }
 
+            // if (isset($_FILES["father_pic"]) && !empty($_FILES['father_pic']['name'])) {
+            //     $fileInfo = pathinfo($_FILES["father_pic"]["name"]);
+            //     $img_name = $insert_id . "father" . '.' . $fileInfo['extension'];
+            //     move_uploaded_file($_FILES["father_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
+            //     $data_img = array('id' => $insert_id, 'father_pic' => 'uploads/student_images/' . $img_name);
+            //     $this->student_model->add($data_img);
+            // }
+            // if (isset($_FILES["mother_pic"]) && !empty($_FILES['mother_pic']['name'])) {
+            //     $fileInfo = pathinfo($_FILES["mother_pic"]["name"]);
+            //     $img_name = $insert_id . "mother" . '.' . $fileInfo['extension'];
+            //     move_uploaded_file($_FILES["mother_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
+            //     $data_img = array('id' => $insert_id, 'mother_pic' => 'uploads/student_images/' . $img_name);
+            //     $this->student_model->add($data_img);
+            // }
 
-        if (!$this->sch_setting_detail->adm_auto_insert) {
+            // if (isset($_FILES["guardian_pic"]) && !empty($_FILES['guardian_pic']['name'])) {
+            //     $fileInfo = pathinfo($_FILES["guardian_pic"]["name"]);
+            //     $img_name = $insert_id . "guardian" . '.' . $fileInfo['extension'];
+            //     move_uploaded_file($_FILES["guardian_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
+            //     $data_img = array('id' => $insert_id, 'guardian_pic' => 'uploads/student_images/' . $img_name);
+            //     $this->student_model->add($data_img);
+            // }
 
-            //$this->form_validation->set_rules('admission_no', $this->lang->line('admission_no'), 'trim|required|xss_clean|is_unique[students.admission_no]');
-        }
-        //$this->form_validation->set_rules('file', $this->lang->line('image'), 'callback_handle_upload');
-        //$this->form_validation->set_rules(
-          //  'roll_no', $this->lang->line('roll_no'), array('trim',
-            //    array('check_exists', array($this->student_model, 'valid_student_roll')),
-           // )
-        //);
+            // if (isset($_FILES["first_doc"]) && !empty($_FILES['first_doc']['name'])) {
+            //     $uploaddir = './uploads/student_documents/' . $insert_id . '/';
+            //     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
+            //         die("Error creating folder $uploaddir");
+            //     }
+            //     $fileInfo    = pathinfo($_FILES["first_doc"]["name"]);
+            //     $first_title = $this->input->post('first_title');
+            //     $file_name   = $_FILES['first_doc']['name'];
+            //     $exp         = explode(' ', $file_name);
+            //     $imp         = implode('_', $exp);
+            //     $img_name    = $uploaddir . $imp;
+            //     move_uploaded_file($_FILES["first_doc"]["tmp_name"], $img_name);
+            //     $data_img = array('student_id' => $insert_id, 'title' => $first_title, 'doc' => $imp);
+            //     $this->student_model->adddoc($data_img);
+            // }
+            // if (isset($_FILES["second_doc"]) && !empty($_FILES['second_doc']['name'])) {
+            //     $uploaddir = './uploads/student_documents/' . $insert_id . '/';
+            //     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
+            //         die("Error creating folder $uploaddir");
+            //     }
+            //     $fileInfo     = pathinfo($_FILES["second_doc"]["name"]);
+            //     $second_title = $this->input->post('second_title');
+            //     $file_name    = $_FILES['second_doc']['name'];
+            //     $exp          = explode(' ', $file_name);
+            //     $imp          = implode('_', $exp);
+            //     $img_name     = $uploaddir . $imp;
+            //     move_uploaded_file($_FILES["second_doc"]["tmp_name"], $img_name);
+            //     $data_img = array('student_id' => $insert_id, 'title' => $second_title, 'doc' => $imp);
+            //     $this->student_model->adddoc($data_img);
+            // }
 
-        if ($this->form_validation->run() == false) {
+            // if (isset($_FILES["fourth_doc"]) && !empty($_FILES['fourth_doc']['name'])) {
+            //     $uploaddir = './uploads/student_documents/' . $insert_id . '/';
+            //     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
+            //         die("Error creating folder $uploaddir");
+            //     }
+            //     $fileInfo     = pathinfo($_FILES["fourth_doc"]["name"]);
+            //     $fourth_title = $this->input->post('fourth_title');
+            //     $file_name    = $_FILES['fourth_doc']['name'];
+            //     $exp          = explode(' ', $file_name);
+            //     $imp          = implode('_', $exp);
+            //     $img_name     = $uploaddir . $imp;
+            //     move_uploaded_file($_FILES["fourth_doc"]["tmp_name"], $img_name);
+            //     $data_img = array('student_id' => $insert_id, 'title' => $fourth_title, 'doc' => $imp);
+            //     $this->student_model->adddoc($data_img);
+            // }
+            // if (isset($_FILES["fifth_doc"]) && !empty($_FILES['fifth_doc']['name'])) {
+            //     $uploaddir = './uploads/student_documents/' . $insert_id . '/';
+            //     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
+            //         die("Error creating folder $uploaddir");
+            //     }
+            //     $fileInfo    = pathinfo($_FILES["fifth_doc"]["name"]);
+            //     $fifth_title = $this->input->post('fifth_title');
+            //     $file_name   = $_FILES['fifth_doc']['name'];
+            //     $exp         = explode(' ', $file_name);
+            //     $imp         = implode('_', $exp);
+            //     $img_name    = $uploaddir . $imp;
 
-            $this->load->view('layout/header', $data);
-            $this->load->view('student/studentCreate', $data);
-            $this->load->view('layout/footer', $data);
+            //     move_uploaded_file($_FILES["fifth_doc"]["tmp_name"], $img_name);
+            //     $data_img = array('student_id' => $insert_id, 'title' => $fifth_title, 'doc' => $imp);
+            //     $this->student_model->adddoc($data_img);
+            // }
+            // $sender_details = array('student_id' => $insert_id, 'contact_no' => $this->input->post('guardian_phone'), 'email' => $this->input->post('guardian_email'));
+            // $this->mailsmsconf->mailsms('student_admission', $sender_details);
+
+            // $student_login_detail = array('id' => $insert_id, 'credential_for' => 'student', 'username' => $this->student_login_prefix . $insert_id, 'password' => $user_password, 'contact_no' => $this->input->post('mobileno'), 'email' => $this->input->post('email'));
+            // $this->mailsmsconf->mailsms('login_credential', $student_login_detail);
+
+            // if ($sibling_id > 0) {
+
+            // } else {
+            //     $parent_login_detail = array('id' => $insert_id, 'credential_for' => 'parent', 'username' => $this->parent_login_prefix . $insert_id, 'password' => $parent_password, 'contact_no' => $this->input->post('guardian_phone'), 'email' => $this->input->post('guardian_email'));
+            //     $this->mailsmsconf->mailsms('login_credential', $parent_login_detail);
+            // }
+
+            $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('success_message') . '</div>');
+            redirect('student/search');
         } else {
 
-            $custom_field_post  = $this->input->post("custom_fields[students]");
-            $custom_value_array = array();
-            if (!empty($custom_field_post)) {
-
-                foreach ($custom_field_post as $key => $value) {
-                    $check_field_type = $this->input->post("custom_fields[students][" . $key . "]");
-                    $field_value      = is_array($check_field_type) ? implode(",", $check_field_type) : $check_field_type;
-                    $array_custom     = array(
-                        'belong_table_id' => 0,
-                        'custom_field_id' => $key,
-                        'field_value'     => $field_value,
-                    );
-                    $custom_value_array[] = $array_custom;
-                }
-            }
-
-            $class_id   = $this->input->post('class_id');
-            $section_id = $this->input->post('section_id');
-
-            //$fees_discount = $this->input->post('fees_discount');
-
-            //$vehroute_id    = $this->input->post('vehroute_id');
-            //$hostel_room_id = $this->input->post('hostel_room_id');
-            if (empty($vehroute_id)) {
-                $vehroute_id = 0;
-            }
-            if (empty($hostel_room_id)) {
-                $hostel_room_id = 0;
-            }
-
-            $data_insert = array(
-                'firstname'           => $this->input->post('firstname'),
-                'rte'                 => $this->input->post('rte'),
-                'state'               => $this->input->post('state'),
-                'city'                => $this->input->post('city'),
-                'guardian_is'         => $this->input->post('guardian_is'),
-                'pincode'             => $this->input->post('pincode'),
-                'cast'                => $this->input->post('cast'),
-                'previous_school'     => $this->input->post('previous_school'),
-                'dob'                 => date('Y-m-d', $this->customlib->datetostrtotime($this->input->post('dob'))),
-                'current_address'     => $this->input->post('current_address'),
-                'permanent_address'   => $this->input->post('permanent_address'),
-                'image'               => 'uploads/student_images/no_image.png',
-                'adhar_no'            => $this->input->post('adhar_no'),
-                'samagra_id'          => $this->input->post('samagra_id'),
-                'bank_account_no'     => $this->input->post('bank_account_no'),
-                'bank_name'           => $this->input->post('bank_name'),
-                'ifsc_code'           => $this->input->post('ifsc_code'),
-                'guardian_occupation' => $this->input->post('guardian_occupation'),
-                'guardian_email'      => $this->input->post('guardian_email'),
-                'gender'              => $this->input->post('gender'),
-                'guardian_name'       => $this->input->post('guardian_name'),
-                'guardian_relation'   => $this->input->post('guardian_relation'),
-                'guardian_phone'      => $this->input->post('guardian_phone'),
-                'guardian_address'    => $this->input->post('guardian_address'),
-                'time_fees_plan'      => $this->input->post('time_fees_plan'),
-                'guardian_name_2'    => $this->input->post('guardian_name_2'),
-                'guardian_relation_2'    => $this->input->post('guardian_relation_2'),
-                'guardian_email_2'    => $this->input->post('guardian_email_2'),
-                'sort_code'    => $this->input->post('sort_code'),
-                'prev_amount_of_time'    => $this->input->post('prev_amount_of_time'),
-                'reason_left'    => $this->input->post('reason_left'),
-                'vehroute_id'         => $vehroute_id,
-                'hostel_room_id'      => $hostel_room_id,
-                'note'                => $this->input->post('note'),
-                'is_active'           => 'yes',
-            );
-            $house            = $this->input->post('house');
-            $blood_group      = $this->input->post('blood_group');
-            $measurement_date = $this->input->post('measure_date');
-
-            $roll_no           = $this->input->post('roll_no');
-            $lastname          = $this->input->post('lastname');
-            $category_id       = $this->input->post('category_id');
-            $religion          = $this->input->post('religion');
-            $mobileno          = $this->input->post('mobileno');
-            $email             = $this->input->post('email');
-            $admission_date    = $this->input->post('admission_date');
-            $height            = $this->input->post('height');
-            $weight            = $this->input->post('weight');
-            $father_name       = $this->input->post('father_name');
-            $father_phone      = $this->input->post('father_phone');
-            $father_occupation = $this->input->post('father_occupation');
-            $mother_name       = $this->input->post('mother_name');
-            $mother_phone      = $this->input->post('mother_phone');
-            $mother_occupation = $this->input->post('mother_occupation');
-            /////
-
-            if (isset($measurement_date)) {
-                $data_insert['measurement_date'] = date('Y-m-d', $this->customlib->datetostrtotime($this->input->post('measure_date')));
-            }
-
-            if (isset($house)) {
-                $data_insert['school_house_id'] = $this->input->post('house');
-            }
-            if (isset($blood_group)) {
-
-                $data_insert['blood_group'] = $this->input->post('blood_group');
-            }
-
-            if (isset($roll_no)) {
-
-                $data_insert['roll_no'] = $this->input->post('roll_no');
-            }
-
-            if (isset($lastname)) {
-
-                $data_insert['lastname'] = $this->input->post('lastname');
-            }
-
-            if (isset($category_id)) {
-
-                $data_insert['category_id'] = $this->input->post('category_id');
-            }
-
-            if (isset($religion)) {
-
-                $data_insert['religion'] = $this->input->post('religion');
-            }
-
-            if (isset($mobileno)) {
-
-                $data_insert['mobileno'] = $this->input->post('mobileno');
-            }
-
-            if (isset($email)) {
-
-                $data_insert['email'] = $this->input->post('email');
-            }
-
-            if (isset($admission_date)) {
-
-                $data_insert['admission_date'] = date('Y-m-d', $this->customlib->datetostrtotime($this->input->post('admission_date')));
-            }
-
-            if (isset($height)) {
-
-                $data_insert['height'] = $this->input->post('height');
-            }
-
-            if (isset($weight)) {
-
-                $data_insert['weight'] = $this->input->post('weight');
-            }
-
-            if (isset($father_name)) {
-
-                $data_insert['father_name'] = $this->input->post('father_name');
-            }
-
-            if (isset($father_phone)) {
-
-                $data_insert['father_phone'] = $this->input->post('father_phone');
-            }
-
-            if (isset($father_occupation)) {
-
-                $data_insert['father_occupation'] = $this->input->post('father_occupation');
-            }
-
-            if (isset($mother_name)) {
-
-                $data_insert['mother_name'] = $this->input->post('mother_name');
-            }
-
-            if (isset($mother_phone)) {
-
-                $data_insert['mother_phone'] = $this->input->post('mother_phone');
-            }
-
-            if (isset($mother_occupation)) {
-
-                $data_insert['mother_occupation'] = $this->input->post('mother_occupation');
-            }
-
-            $insert                            = true;
-            $data_setting                      = array();
-            $data_setting['id']                = $this->sch_setting_detail->id;
-            $data_setting['adm_auto_insert']   = $this->sch_setting_detail->adm_auto_insert;
-            $data_setting['adm_update_status'] = $this->sch_setting_detail->adm_update_status;
-            $admission_no                      = 0;
-
-            if ($this->sch_setting_detail->adm_auto_insert) {
-                if ($this->sch_setting_detail->adm_update_status) {
-
-                    $admission_no = $this->sch_setting_detail->adm_prefix . $this->sch_setting_detail->adm_start_from;
-
-                    $last_student         = $this->student_model->lastRecord();
-                    $last_admission_digit = str_replace($this->sch_setting_detail->adm_prefix, "", $last_student->admission_no);
-
-                    $admission_no         = $this->sch_setting_detail->adm_prefix . sprintf("%0" . $this->sch_setting_detail->adm_no_digit . "d", $last_admission_digit + 1);
-                    $data_insert['admission_no'] = $admission_no;
-                } else {
-                    $admission_no         = $this->sch_setting_detail->adm_prefix . $this->sch_setting_detail->adm_start_from;
-                    $data_insert['admission_no'] = $admission_no;
-                }
-
-                $admission_no_exists = $this->student_model->check_adm_exists($admission_no);
-                if ($admission_no_exists) {
-                    $insert = false;
-                }
-            } else {
-                $data_insert['admission_no'] = $this->input->post('admission_no');
-            }
-            if ($insert) {
-                $insert_id = $this->student_model->add($data_insert, $data_setting);
-                // if (!empty($custom_value_array)) {
-                //     $this->customfield_model->insertRecord($custom_value_array, $insert_id);
-                // }
-                $data_new = array(
-                    'student_id'    => $insert_id,
-                    'class_id'      => $class_id,
-                    'section_id'    => $section_id,
-                    'session_id'    => $session,
-                    //'fees_discount' => $fees_discount,
-                );
-                // $generate_biometric = $this->input->post('generate_biometric');
-                // if(!empty( $generate_biometric ) ) {
-                //     $biometric_insert = array(
-                //         'utype' => 1,
-                //         'user_id' => $insert_id
-                //     );
-                //     $this->db->insert('biometric_master', $biometric_insert);
-                //     $bi = $this->db->insert_id();
-                //     $this->db->where('id',$insert_id);
-                //     $this->db->update('students',['biometric_id'=>$bi]);
-                // }
-                $this->student_model->add_student_session($data_new);
-                // $user_password      = $this->role->get_random_password($chars_min = 6, $chars_max = 6, $use_upper_case = false, $include_numbers = true, $include_special_chars = false);
-
-                // $sibling_id         = $this->input->post('sibling_id');
-                // $data_student_login = array(
-                //     'username' => $this->student_login_prefix . $insert_id,
-                //     'password' => $user_password,
-                //     'user_id'  => $insert_id,
-                //     'role'     => 'student',
-                // );
-
-                // $this->user_model->add($data_student_login);
-
-                // if ($sibling_id > 0) {
-                //     $student_sibling = $this->student_model->get($sibling_id);
-                //     $update_student  = array(
-                //         'id'        => $insert_id,
-                //         'parent_id' => $student_sibling['parent_id'],
-                //     );
-                //     $student_sibling = $this->student_model->add($update_student);
-                // } else {
-                //     $parent_password   = $this->role->get_random_password($chars_min = 6, $chars_max = 6, $use_upper_case = false, $include_numbers = true, $include_special_chars = false);
-                //     $temp              = $insert_id;
-                //     $data_parent_login = array(
-                //         'username' => $this->parent_login_prefix . $insert_id,
-                //         'password' => $parent_password,
-                //         'user_id'  => 0,
-                //         'role'     => 'parent',
-                //         'childs'   => $temp,
-                //     );
-                //     $ins_parent_id  = $this->user_model->add($data_parent_login);
-                //     $update_student = array(
-                //         'id'        => $insert_id,
-                //         'parent_id' => $ins_parent_id,
-                //     );
-                //     $this->student_model->add($update_student);
-                // }
-
-                // if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
-                //     $fileInfo = pathinfo($_FILES["file"]["name"]);
-                //     $img_name = $insert_id . '.' . $fileInfo['extension'];
-                //     move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/student_images/" . $img_name);
-                //     $data_img = array('id' => $insert_id, 'image' => 'uploads/student_images/' . $img_name);
-                //     $this->student_model->add($data_img);
-                // }
-
-                // if (isset($_FILES["father_pic"]) && !empty($_FILES['father_pic']['name'])) {
-                //     $fileInfo = pathinfo($_FILES["father_pic"]["name"]);
-                //     $img_name = $insert_id . "father" . '.' . $fileInfo['extension'];
-                //     move_uploaded_file($_FILES["father_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
-                //     $data_img = array('id' => $insert_id, 'father_pic' => 'uploads/student_images/' . $img_name);
-                //     $this->student_model->add($data_img);
-                // }
-                // if (isset($_FILES["mother_pic"]) && !empty($_FILES['mother_pic']['name'])) {
-                //     $fileInfo = pathinfo($_FILES["mother_pic"]["name"]);
-                //     $img_name = $insert_id . "mother" . '.' . $fileInfo['extension'];
-                //     move_uploaded_file($_FILES["mother_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
-                //     $data_img = array('id' => $insert_id, 'mother_pic' => 'uploads/student_images/' . $img_name);
-                //     $this->student_model->add($data_img);
-                // }
-
-                // if (isset($_FILES["guardian_pic"]) && !empty($_FILES['guardian_pic']['name'])) {
-                //     $fileInfo = pathinfo($_FILES["guardian_pic"]["name"]);
-                //     $img_name = $insert_id . "guardian" . '.' . $fileInfo['extension'];
-                //     move_uploaded_file($_FILES["guardian_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
-                //     $data_img = array('id' => $insert_id, 'guardian_pic' => 'uploads/student_images/' . $img_name);
-                //     $this->student_model->add($data_img);
-                // }
-
-                // if (isset($_FILES["first_doc"]) && !empty($_FILES['first_doc']['name'])) {
-                //     $uploaddir = './uploads/student_documents/' . $insert_id . '/';
-                //     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
-                //         die("Error creating folder $uploaddir");
-                //     }
-                //     $fileInfo    = pathinfo($_FILES["first_doc"]["name"]);
-                //     $first_title = $this->input->post('first_title');
-                //     $file_name   = $_FILES['first_doc']['name'];
-                //     $exp         = explode(' ', $file_name);
-                //     $imp         = implode('_', $exp);
-                //     $img_name    = $uploaddir . $imp;
-                //     move_uploaded_file($_FILES["first_doc"]["tmp_name"], $img_name);
-                //     $data_img = array('student_id' => $insert_id, 'title' => $first_title, 'doc' => $imp);
-                //     $this->student_model->adddoc($data_img);
-                // }
-                // if (isset($_FILES["second_doc"]) && !empty($_FILES['second_doc']['name'])) {
-                //     $uploaddir = './uploads/student_documents/' . $insert_id . '/';
-                //     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
-                //         die("Error creating folder $uploaddir");
-                //     }
-                //     $fileInfo     = pathinfo($_FILES["second_doc"]["name"]);
-                //     $second_title = $this->input->post('second_title');
-                //     $file_name    = $_FILES['second_doc']['name'];
-                //     $exp          = explode(' ', $file_name);
-                //     $imp          = implode('_', $exp);
-                //     $img_name     = $uploaddir . $imp;
-                //     move_uploaded_file($_FILES["second_doc"]["tmp_name"], $img_name);
-                //     $data_img = array('student_id' => $insert_id, 'title' => $second_title, 'doc' => $imp);
-                //     $this->student_model->adddoc($data_img);
-                // }
-
-                // if (isset($_FILES["fourth_doc"]) && !empty($_FILES['fourth_doc']['name'])) {
-                //     $uploaddir = './uploads/student_documents/' . $insert_id . '/';
-                //     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
-                //         die("Error creating folder $uploaddir");
-                //     }
-                //     $fileInfo     = pathinfo($_FILES["fourth_doc"]["name"]);
-                //     $fourth_title = $this->input->post('fourth_title');
-                //     $file_name    = $_FILES['fourth_doc']['name'];
-                //     $exp          = explode(' ', $file_name);
-                //     $imp          = implode('_', $exp);
-                //     $img_name     = $uploaddir . $imp;
-                //     move_uploaded_file($_FILES["fourth_doc"]["tmp_name"], $img_name);
-                //     $data_img = array('student_id' => $insert_id, 'title' => $fourth_title, 'doc' => $imp);
-                //     $this->student_model->adddoc($data_img);
-                // }
-                // if (isset($_FILES["fifth_doc"]) && !empty($_FILES['fifth_doc']['name'])) {
-                //     $uploaddir = './uploads/student_documents/' . $insert_id . '/';
-                //     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
-                //         die("Error creating folder $uploaddir");
-                //     }
-                //     $fileInfo    = pathinfo($_FILES["fifth_doc"]["name"]);
-                //     $fifth_title = $this->input->post('fifth_title');
-                //     $file_name   = $_FILES['fifth_doc']['name'];
-                //     $exp         = explode(' ', $file_name);
-                //     $imp         = implode('_', $exp);
-                //     $img_name    = $uploaddir . $imp;
-
-                //     move_uploaded_file($_FILES["fifth_doc"]["tmp_name"], $img_name);
-                //     $data_img = array('student_id' => $insert_id, 'title' => $fifth_title, 'doc' => $imp);
-                //     $this->student_model->adddoc($data_img);
-                // }
-                // $sender_details = array('student_id' => $insert_id, 'contact_no' => $this->input->post('guardian_phone'), 'email' => $this->input->post('guardian_email'));
-                // $this->mailsmsconf->mailsms('student_admission', $sender_details);
-
-                // $student_login_detail = array('id' => $insert_id, 'credential_for' => 'student', 'username' => $this->student_login_prefix . $insert_id, 'password' => $user_password, 'contact_no' => $this->input->post('mobileno'), 'email' => $this->input->post('email'));
-                // $this->mailsmsconf->mailsms('login_credential', $student_login_detail);
-
-                // if ($sibling_id > 0) {
-
-                // } else {
-                //     $parent_login_detail = array('id' => $insert_id, 'credential_for' => 'parent', 'username' => $this->parent_login_prefix . $insert_id, 'password' => $parent_password, 'contact_no' => $this->input->post('guardian_phone'), 'email' => $this->input->post('guardian_email'));
-                //     $this->mailsmsconf->mailsms('login_credential', $parent_login_detail);
-                // }
-
-                $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('success_message') . '</div>');
-                redirect('student/create');
-            } else {
-
-                $data['error_message'] = $this->lang->line('admission_no') . ' ' . $admission_no . ' ' . $this->lang->line('already_exists');
-                $this->load->view('layout/header', $data);
-                $this->load->view('student/studentCreate', $data);
-                $this->load->view('layout/footer', $data);
-            }
+            $data['error_message'] = "Standing-Order-Form of this students already exists!!!";
+            // $this->session->set_flashdata('msg', '<div class="alert alert-success">' . "Standing-Order-Form of this students already exists!!!" . '</div>');
+            $this->load->view('layout/header', $data);
+            $this->load->view('student/studentCreate1', $data);
+            $this->load->view('layout/footer', $data);
         }
     }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+public function create2($id){
+    if (!$this->rbac->hasPrivilege('student', 'can_add')) {
+        access_denied();
+    }
+
+   
+
+    $this->session->set_userdata('top_menu', 'Student Information');
+    $this->session->set_userdata('sub_menu', 'student/create');
+    // $genderList                 = $this->customlib->getGender();
+    $data['id']      = $id;
+    $student               = $this->student_model->get($id);
+    $data['student']      = $student;
+
+    $teacher               = $this->staff_model->get();
+    $data['teachers']      = $teacher;
+    // $data['genderList']         = $genderList;
+    $data['sch_setting']        = $this->sch_setting_detail;
+    $data['title']              = 'Add Student Concern Form';
+    $data['title_list']         = 'Recently Added Student Concern Form';
+    $data['adm_auto_insert']    = $this->sch_setting_detail->adm_auto_insert;
+    $data["student_categorize"] = 'class';
+    $session                    = $this->setting_model->getCurrentSession();
+    $student_result             = $this->student_model->getRecentRecord();
+    $data['studentlist']        = $student_result;
+    // $class                      = $this->class_model->get('', $classteacher = 'yes');
+    // $data['classlist']          = $class;
+    $userdata                   = $this->customlib->getUserData();
+    // $category                   = $this->category_model->get();
+    // $data['categorylist']       = $category;
+    // $houses                     = $this->student_model->gethouselist();
+    // $data['houses']             = $houses;
+    // $data["bloodgroup"]         = $this->blood_group;
+    // $hostelList                 = $this->hostel_model->get();
+    // $data['hostelList']         = $hostelList;
+    // $vehroute_result            = $this->vehroute_model->get();
+    // $data['vehroutelist']       = $vehroute_result;
+    // $custom_fields              = $this->customfield_model->getByBelong('students');
+
+    // foreach ($custom_fields as $custom_fields_key => $custom_fields_value) {
+    //     if ($custom_fields_value['validation']) {
+    //         $custom_fields_id   = $custom_fields_value['id'];
+    //         $custom_fields_name = $custom_fields_value['name'];
+    //         $this->form_validation->set_rules("custom_fields[students][" . $custom_fields_id . "]", $custom_fields_name, 'trim|required');
+    //     }
+    // }
+
+    $this->form_validation->set_rules('teacher_id', "Teacher", 'trim|required|xss_clean');
+    $this->form_validation->set_rules('concern_info', "Concern", 'trim|required|xss_clean');
+    $this->form_validation->set_rules('date', "Date", 'trim|required|xss_clean');
+   
+    $this->form_validation->set_rules('agreed_action', "Agreed Action", 'trim|required|xss_clean');
+    //$this->form_validation->set_rules('guardian_is', $this->lang->line('guardian'), 'trim|required|xss_clean');
+    //$this->form_validation->set_rules('gender', $this->lang->line('gender'), 'trim|required|xss_clean');
+
+    if ($this->form_validation->run() == false) {
+
+        $this->load->view('layout/header', $data);
+        $this->load->view('student/studentCreate2', $data);
+        $this->load->view('layout/footer', $data);
+    } else {
+
+        // $custom_field_post  = $this->input->post("custom_fields[students]");
+        $custom_value_array = array();
+        // if (!empty($custom_field_post)) {
+
+        //     foreach ($custom_field_post as $key => $value) {
+        //         $check_field_type = $this->input->post("custom_fields[students][" . $key . "]");
+        //         $field_value      = is_array($check_field_type) ? implode(",", $check_field_type) : $check_field_type;
+        //         $array_custom     = array(
+        //             'belong_table_id' => 0,
+        //             'custom_field_id' => $key,
+        //             'field_value'     => $field_value,
+        //         );
+        //         $custom_value_array[] = $array_custom;
+        //     }
+        // }
+
+        // $class_id   = $this->input->post('class_id');
+        // $section_id = $this->input->post('section_id');
+
+        //$fees_discount = $this->input->post('fees_discount');
+
+        //$vehroute_id    = $this->input->post('vehroute_id');
+        //$hostel_room_id = $this->input->post('hostel_room_id');
+        // if (empty($vehroute_id)) {
+        //     $vehroute_id = 0;
+        // }
+        // if (empty($hostel_room_id)) {
+        //     $hostel_room_id = 0;
+        // }
+
+        // $date=date('Y-m-d', $this->customlib->datetostrtotime($this->input->post('date')));
+        // print_r($date);
+        // exit($date);
+
+        $data_insert = array(
+            'student_id'           => $id,
+            'student_name'           => $this->input->post('student_name'),
+            'guardian_name'           => $this->input->post('guardian_name'),
+            'teacher_id'           => $this->input->post('teacher_id'),
+            'concern_info'           => $this->input->post('concern_info'),
+            'agreed_action'           => $this->input->post('agreed_action'),
+            'date'           => date('Y-m-d', strtotime($this->input->post('date'))),
+        );
+        /////
+
+      
+
+        $teacher_id=$this->input->post('teacher_id');
+        if(isset($teacher_id)){
+
+          
+
+            $teacher = $this->staff_model->get($teacher_id);
+          
+            $teacher_name=$teacher['name'];
+            $data_insert['teacher_name']=$teacher_name;
+            // var_dump($teacher_name);
+            // exit($teacher_name);
+        }
+
+        // print_r($this->input->post('gp'));
+
+        $insert                            = true;
+        $data_setting                      = array();
+        $data_setting['id']                = $this->sch_setting_detail->id;
+        $data_setting['adm_auto_insert']   = $this->sch_setting_detail->adm_auto_insert;
+        $data_setting['adm_update_status'] = $this->sch_setting_detail->adm_update_status;
+        $admission_no                      = 0;
+
+        // if ($this->sch_setting_detail->adm_auto_insert) {
+        //     if ($this->sch_setting_detail->adm_update_status) {
+
+        //         $admission_no = $this->sch_setting_detail->adm_prefix . $this->sch_setting_detail->adm_start_from;
+
+        //         $last_student         = $this->student_model->lastRecord();
+        //         $last_admission_digit = str_replace($this->sch_setting_detail->adm_prefix, "", $last_student->admission_no);
+
+        //         $admission_no         = $this->sch_setting_detail->adm_prefix . sprintf("%0" . $this->sch_setting_detail->adm_no_digit . "d", $last_admission_digit + 1);
+        //         $data_insert['admission_no'] = $admission_no;
+        //     } else {
+        //         $admission_no         = $this->sch_setting_detail->adm_prefix . $this->sch_setting_detail->adm_start_from;
+        //         $data_insert['admission_no'] = $admission_no;
+        //     }
+
+            $student_id = $this->student_model->check_form1_exists($id);
+            if ($student_id) {
+               $insert = false;
+            }
+        // } else {
+        //     $data_insert['admission_no'] = $this->input->post('admission_no');
+        // }
+        // var_dump("Ali");
+        if ($insert) {
+            $insert_id = $this->student_model->add2($data_insert, $data_setting);
+            // if (!empty($custom_value_array)) {
+            //     $this->customfield_model->insertRecord($custom_value_array, $insert_id);
+            // }
+            // $data_new = array(
+            //     'student_id'    => $insert_id,
+            //     'class_id'      => $class_id,
+            //     'section_id'    => $section_id,
+            //     'session_id'    => $session,
+            //     //'fees_discount' => $fees_discount,
+            // );
+            // $generate_biometric = $this->input->post('generate_biometric');
+            // if(!empty( $generate_biometric ) ) {
+            //     $biometric_insert = array(
+            //         'utype' => 1,
+            //         'user_id' => $insert_id
+            //     );
+            //     $this->db->insert('biometric_master', $biometric_insert);
+            //     $bi = $this->db->insert_id();
+            //     $this->db->where('id',$insert_id);
+            //     $this->db->update('students',['biometric_id'=>$bi]);
+            // }
+            // $this->student_model->add_student_session($data_new);
+            // $user_password      = $this->role->get_random_password($chars_min = 6, $chars_max = 6, $use_upper_case = false, $include_numbers = true, $include_special_chars = false);
+
+            // $sibling_id         = $this->input->post('sibling_id');
+            // $data_student_login = array(
+            //     'username' => $this->student_login_prefix . $insert_id,
+            //     'password' => $user_password,
+            //     'user_id'  => $insert_id,
+            //     'role'     => 'student',
+            // );
+
+            // $this->user_model->add($data_student_login);
+
+            // if ($sibling_id > 0) {
+            //     $student_sibling = $this->student_model->get($sibling_id);
+            //     $update_student  = array(
+            //         'id'        => $insert_id,
+            //         'parent_id' => $student_sibling['parent_id'],
+            //     );
+            //     $student_sibling = $this->student_model->add($update_student);
+            // } else {
+            //     $parent_password   = $this->role->get_random_password($chars_min = 6, $chars_max = 6, $use_upper_case = false, $include_numbers = true, $include_special_chars = false);
+            //     $temp              = $insert_id;
+            //     $data_parent_login = array(
+            //         'username' => $this->parent_login_prefix . $insert_id,
+            //         'password' => $parent_password,
+            //         'user_id'  => 0,
+            //         'role'     => 'parent',
+            //         'childs'   => $temp,
+            //     );
+            //     $ins_parent_id  = $this->user_model->add($data_parent_login);
+            //     $update_student = array(
+            //         'id'        => $insert_id,
+            //         'parent_id' => $ins_parent_id,
+            //     );
+            //     $this->student_model->add($update_student);
+            // }
+
+            // if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+            //     $fileInfo = pathinfo($_FILES["file"]["name"]);
+            //     $img_name = $insert_id . '.' . $fileInfo['extension'];
+            //     move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/student_images/" . $img_name);
+            //     $data_img = array('id' => $insert_id, 'image' => 'uploads/student_images/' . $img_name);
+            //     $this->student_model->add($data_img);
+            // }
+
+            // if (isset($_FILES["father_pic"]) && !empty($_FILES['father_pic']['name'])) {
+            //     $fileInfo = pathinfo($_FILES["father_pic"]["name"]);
+            //     $img_name = $insert_id . "father" . '.' . $fileInfo['extension'];
+            //     move_uploaded_file($_FILES["father_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
+            //     $data_img = array('id' => $insert_id, 'father_pic' => 'uploads/student_images/' . $img_name);
+            //     $this->student_model->add($data_img);
+            // }
+            // if (isset($_FILES["mother_pic"]) && !empty($_FILES['mother_pic']['name'])) {
+            //     $fileInfo = pathinfo($_FILES["mother_pic"]["name"]);
+            //     $img_name = $insert_id . "mother" . '.' . $fileInfo['extension'];
+            //     move_uploaded_file($_FILES["mother_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
+            //     $data_img = array('id' => $insert_id, 'mother_pic' => 'uploads/student_images/' . $img_name);
+            //     $this->student_model->add($data_img);
+            // }
+
+            // if (isset($_FILES["guardian_pic"]) && !empty($_FILES['guardian_pic']['name'])) {
+            //     $fileInfo = pathinfo($_FILES["guardian_pic"]["name"]);
+            //     $img_name = $insert_id . "guardian" . '.' . $fileInfo['extension'];
+            //     move_uploaded_file($_FILES["guardian_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
+            //     $data_img = array('id' => $insert_id, 'guardian_pic' => 'uploads/student_images/' . $img_name);
+            //     $this->student_model->add($data_img);
+            // }
+
+            // if (isset($_FILES["first_doc"]) && !empty($_FILES['first_doc']['name'])) {
+            //     $uploaddir = './uploads/student_documents/' . $insert_id . '/';
+            //     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
+            //         die("Error creating folder $uploaddir");
+            //     }
+            //     $fileInfo    = pathinfo($_FILES["first_doc"]["name"]);
+            //     $first_title = $this->input->post('first_title');
+            //     $file_name   = $_FILES['first_doc']['name'];
+            //     $exp         = explode(' ', $file_name);
+            //     $imp         = implode('_', $exp);
+            //     $img_name    = $uploaddir . $imp;
+            //     move_uploaded_file($_FILES["first_doc"]["tmp_name"], $img_name);
+            //     $data_img = array('student_id' => $insert_id, 'title' => $first_title, 'doc' => $imp);
+            //     $this->student_model->adddoc($data_img);
+            // }
+            // if (isset($_FILES["second_doc"]) && !empty($_FILES['second_doc']['name'])) {
+            //     $uploaddir = './uploads/student_documents/' . $insert_id . '/';
+            //     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
+            //         die("Error creating folder $uploaddir");
+            //     }
+            //     $fileInfo     = pathinfo($_FILES["second_doc"]["name"]);
+            //     $second_title = $this->input->post('second_title');
+            //     $file_name    = $_FILES['second_doc']['name'];
+            //     $exp          = explode(' ', $file_name);
+            //     $imp          = implode('_', $exp);
+            //     $img_name     = $uploaddir . $imp;
+            //     move_uploaded_file($_FILES["second_doc"]["tmp_name"], $img_name);
+            //     $data_img = array('student_id' => $insert_id, 'title' => $second_title, 'doc' => $imp);
+            //     $this->student_model->adddoc($data_img);
+            // }
+
+            // if (isset($_FILES["fourth_doc"]) && !empty($_FILES['fourth_doc']['name'])) {
+            //     $uploaddir = './uploads/student_documents/' . $insert_id . '/';
+            //     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
+            //         die("Error creating folder $uploaddir");
+            //     }
+            //     $fileInfo     = pathinfo($_FILES["fourth_doc"]["name"]);
+            //     $fourth_title = $this->input->post('fourth_title');
+            //     $file_name    = $_FILES['fourth_doc']['name'];
+            //     $exp          = explode(' ', $file_name);
+            //     $imp          = implode('_', $exp);
+            //     $img_name     = $uploaddir . $imp;
+            //     move_uploaded_file($_FILES["fourth_doc"]["tmp_name"], $img_name);
+            //     $data_img = array('student_id' => $insert_id, 'title' => $fourth_title, 'doc' => $imp);
+            //     $this->student_model->adddoc($data_img);
+            // }
+            // if (isset($_FILES["fifth_doc"]) && !empty($_FILES['fifth_doc']['name'])) {
+            //     $uploaddir = './uploads/student_documents/' . $insert_id . '/';
+            //     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
+            //         die("Error creating folder $uploaddir");
+            //     }
+            //     $fileInfo    = pathinfo($_FILES["fifth_doc"]["name"]);
+            //     $fifth_title = $this->input->post('fifth_title');
+            //     $file_name   = $_FILES['fifth_doc']['name'];
+            //     $exp         = explode(' ', $file_name);
+            //     $imp         = implode('_', $exp);
+            //     $img_name    = $uploaddir . $imp;
+
+            //     move_uploaded_file($_FILES["fifth_doc"]["tmp_name"], $img_name);
+            //     $data_img = array('student_id' => $insert_id, 'title' => $fifth_title, 'doc' => $imp);
+            //     $this->student_model->adddoc($data_img);
+            // }
+            // $sender_details = array('student_id' => $insert_id, 'contact_no' => $this->input->post('guardian_phone'), 'email' => $this->input->post('guardian_email'));
+            // $this->mailsmsconf->mailsms('student_admission', $sender_details);
+
+            // $student_login_detail = array('id' => $insert_id, 'credential_for' => 'student', 'username' => $this->student_login_prefix . $insert_id, 'password' => $user_password, 'contact_no' => $this->input->post('mobileno'), 'email' => $this->input->post('email'));
+            // $this->mailsmsconf->mailsms('login_credential', $student_login_detail);
+
+            // if ($sibling_id > 0) {
+
+            // } else {
+            //     $parent_login_detail = array('id' => $insert_id, 'credential_for' => 'parent', 'username' => $this->parent_login_prefix . $insert_id, 'password' => $parent_password, 'contact_no' => $this->input->post('guardian_phone'), 'email' => $this->input->post('guardian_email'));
+            //     $this->mailsmsconf->mailsms('login_credential', $parent_login_detail);
+            // }
+
+            $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('success_message') . '</div>');
+            redirect('student/search');
+        } else {
+
+            $data['error_message'] = "Student-Concern-Form of this student already exists!!!";
+            // $this->session->set_flashdata('msg', '<div class="alert alert-success">' . "Standing-Order-Form of this students already exists!!!" . '</div>');
+            $this->load->view('layout/header', $data);
+            $this->load->view('student/studentCreate2', $data);
+            $this->load->view('layout/footer', $data);
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public function create_doc()
     {
@@ -1170,11 +2045,628 @@ class Student extends Admin_Controller
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public function create()
+    {
+        if (!$this->rbac->hasPrivilege('student', 'can_add')) {
+            access_denied();
+        }
+
+       
+
+        $this->session->set_userdata('top_menu', 'Student Information');
+        $this->session->set_userdata('sub_menu', 'student/create');
+        $genderList                 = $this->customlib->getGender();
+        $data['genderList']         = $genderList;
+        $data['sch_setting']        = $this->sch_setting_detail;
+        $data['title']              = 'Add Student';
+        $data['title_list']         = 'Recently Added Student';
+        $data['adm_auto_insert']    = $this->sch_setting_detail->adm_auto_insert;
+        $data["student_categorize"] = 'class';
+        $session                    = $this->setting_model->getCurrentSession();
+        $student_result             = $this->student_model->getRecentRecord();
+        $data['studentlist']        = $student_result;
+        $class                      = $this->class_model->get('', $classteacher = 'yes');
+        $data['classlist']          = $class;
+        $userdata                   = $this->customlib->getUserData();
+        $category                   = $this->category_model->get();
+        $data['categorylist']       = $category;
+        $houses                     = $this->student_model->gethouselist();
+        $data['houses']             = $houses;
+        $data["bloodgroup"]         = $this->blood_group;
+        $hostelList                 = $this->hostel_model->get();
+        $data['hostelList']         = $hostelList;
+        $vehroute_result            = $this->vehroute_model->get();
+        $data['vehroutelist']       = $vehroute_result;
+        $custom_fields              = $this->customfield_model->getByBelong('students');
+
+        foreach ($custom_fields as $custom_fields_key => $custom_fields_value) {
+            if ($custom_fields_value['validation']) {
+                $custom_fields_id   = $custom_fields_value['id'];
+                $custom_fields_name = $custom_fields_value['name'];
+                $this->form_validation->set_rules("custom_fields[students][" . $custom_fields_id . "]", $custom_fields_name, 'trim|required');
+            }
+        }
+
+        $this->form_validation->set_rules('firstname', $this->lang->line('first_name'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('lastname', $this->lang->line('last_name'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('mobileno', $this->lang->line('mobile_no'), 'trim|required|xss_clean');
+       
+        $this->form_validation->set_rules('time_fees_plan','Time & Fees Plans', 'trim|required|xss_clean');
+        //$this->form_validation->set_rules('guardian_is', $this->lang->line('guardian'), 'trim|required|xss_clean');
+        //$this->form_validation->set_rules('gender', $this->lang->line('gender'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('dob', $this->lang->line('date_of_birth'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
+        //$this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
+
+        // $this->form_validation->set_rules('rte', $this->lang->line('rtl'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('guardian_name', $this->lang->line('guardian_name'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('guardian_relation', $this->lang->line('guardian_relation'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('guardian_phone', $this->lang->line('guardian_phone'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('guardian_email', $this->lang->line('guardian_email'), 'trim|required|xss_clean');
+        /////2nd
+        $this->form_validation->set_rules('guardian_name_2', $this->lang->line('guardian_name'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('guardian_relation_2', $this->lang->line('guardian_relation'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('guardian_phone_2', $this->lang->line('guardian_phone'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('guardian_email_2', $this->lang->line('guardian_email'), 'trim|required|xss_clean');
+
+        $this->form_validation->set_rules('current_address', $this->lang->line('current_address'), 'trim|required|xss_clean');
+
+
+
+        if (!$this->sch_setting_detail->adm_auto_insert) {
+
+            //$this->form_validation->set_rules('admission_no', $this->lang->line('admission_no'), 'trim|required|xss_clean|is_unique[students.admission_no]');
+        }
+        //$this->form_validation->set_rules('file', $this->lang->line('image'), 'callback_handle_upload');
+        //$this->form_validation->set_rules(
+          //  'roll_no', $this->lang->line('roll_no'), array('trim',
+            //    array('check_exists', array($this->student_model, 'valid_student_roll')),
+           // )
+        //);
+
+        if ($this->form_validation->run() == false) {
+
+            $this->load->view('layout/header', $data);
+            $this->load->view('student/studentCreate', $data);
+            $this->load->view('layout/footer', $data);
+        } else {
+
+            $custom_field_post  = $this->input->post("custom_fields[students]");
+            $custom_value_array = array();
+            if (!empty($custom_field_post)) {
+
+                foreach ($custom_field_post as $key => $value) {
+                    $check_field_type = $this->input->post("custom_fields[students][" . $key . "]");
+                    $field_value      = is_array($check_field_type) ? implode(",", $check_field_type) : $check_field_type;
+                    $array_custom     = array(
+                        'belong_table_id' => 0,
+                        'custom_field_id' => $key,
+                        'field_value'     => $field_value,
+                    );
+                    $custom_value_array[] = $array_custom;
+                }
+            }
+
+            $class_id   = $this->input->post('class_id');
+            $section_id = $this->input->post('section_id');
+
+            //$fees_discount = $this->input->post('fees_discount');
+
+            //$vehroute_id    = $this->input->post('vehroute_id');
+            //$hostel_room_id = $this->input->post('hostel_room_id');
+            if (empty($vehroute_id)) {
+                $vehroute_id = 0;
+            }
+            if (empty($hostel_room_id)) {
+                $hostel_room_id = 0;
+            }
+
+            $data_insert = array(
+                'firstname'           => $this->input->post('firstname'),
+                'rte'                 => $this->input->post('rte'),
+                'state'               => $this->input->post('state'),
+                'reading_ability'             => $this->input->post('reading'),
+                'quran_memorized'              => $this->input->post('memory'),
+                'other_notes'              => $this->input->post('notess'),
+                'issue'              => $this->input->post('issue'),
+                'gp'              => $this->input->post('gp'),
+                'city'                => $this->input->post('city'),
+                'guardian_is'         => $this->input->post('guardian_is'),
+                'pincode'             => $this->input->post('pincode'),
+                'cast'                => $this->input->post('cast'),
+                'previous_school'     => $this->input->post('previous_school'),
+                'dob'                 => date('Y-m-d', $this->customlib->datetostrtotime($this->input->post('dob'))),
+                'current_address'     => $this->input->post('current_address'),
+                'permanent_address'   => $this->input->post('permanent_address'),
+                'image'               => 'uploads/student_images/no_image.png',
+                'adhar_no'            => $this->input->post('adhar_no'),
+                'samagra_id'          => $this->input->post('samagra_id'),
+                'bank_account_no'     => $this->input->post('bank_account_no'),
+                'bank_name'           => $this->input->post('bank_name'),
+                'ifsc_code'           => $this->input->post('ifsc_code'),
+                'guardian_occupation' => $this->input->post('guardian_occupation'),
+                'guardian_email'      => $this->input->post('guardian_email'),
+                'gender'              => $this->input->post('gender'),
+                'guardian_name'       => $this->input->post('guardian_name'),
+                'guardian_relation'   => $this->input->post('guardian_relation'),
+                'guardian_phone'      => $this->input->post('guardian_phone'),
+                'guardian_address'    => $this->input->post('guardian_address'),
+
+                'time_fees_plan'      => $this->input->post('time_fees_plan'),
+                'guardian_name_2'    => $this->input->post('guardian_name_2'),
+                'guardian_relation_2'    => $this->input->post('guardian_relation_2'),
+                'guardian_email_2'    => $this->input->post('guardian_email_2'),
+                'sort_code'    => $this->input->post('sort_code'),
+                'prev_amount_of_time'    => $this->input->post('prev_amount_of_time'),
+                'reason_left'    => $this->input->post('reason_left'),
+                'vehroute_id'         => $vehroute_id,
+                'hostel_room_id'      => $hostel_room_id,
+                'note'                => $this->input->post('note'),
+                'is_active'           => 'yes',
+            );
+            $house            = $this->input->post('house');
+            $blood_group      = $this->input->post('blood_group');
+            $measurement_date = $this->input->post('measure_date');
+            $roll_no           = $this->input->post('roll_no');
+            $collects          = $this->input->post('collect');
+            $lastname          = $this->input->post('lastname');
+            $category_id       = $this->input->post('category_id');
+            $religion          = $this->input->post('religion');
+            $mobileno          = $this->input->post('mobileno');
+            $email             = $this->input->post('email');
+            $admission_date    = $this->input->post('admission_date');
+            $height            = $this->input->post('height');
+            $weight            = $this->input->post('weight');
+            $father_name       = $this->input->post('father_name');
+            $father_phone      = $this->input->post('father_phone');
+            $father_occupation = $this->input->post('father_occupation');
+            $mother_name       = $this->input->post('mother_name');
+            $mother_phone      = $this->input->post('mother_phone');
+            $mother_occupation = $this->input->post('mother_occupation');
+            /////
+
+        
+            // print_r($this->input->post('gp'));
+         
+            
+            if (isset($measurement_date)) {
+                $data_insert['measurement_date'] = date('Y-m-d', $this->customlib->datetostrtotime($this->input->post('measure_date')));
+            }
+
+           $aa=implode(",",$collects);
+        
+       
+            if ((isset($aa))) {
+
+                $data_insert['documents'] = $aa;
+                // var_dump($data_insert['documents']);
+               
+            }
+
+            if (isset($house)) {
+                $data_insert['school_house_id'] = $this->input->post('house');
+            }
+            if (isset($blood_group)) {
+
+                $data_insert['blood_group'] = $this->input->post('blood_group');
+            }
+
+            if (isset($roll_no)) {
+
+                $data_insert['roll_no'] = $this->input->post('roll_no');
+            }
+
+            if (isset($lastname)) {
+
+                $data_insert['lastname'] = $this->input->post('lastname');
+            }
+
+            if (isset($category_id)) {
+
+                $data_insert['category_id'] = $this->input->post('category_id');
+            }
+
+            if (isset($religion)) {
+
+                $data_insert['religion'] = $this->input->post('religion');
+            }
+
+            if (isset($mobileno)) {
+
+                $data_insert['mobileno'] = $this->input->post('mobileno');
+            }
+
+            if (isset($email)) {
+
+                $data_insert['email'] = $this->input->post('email');
+            }
+
+            if (isset($admission_date)) {
+
+                $data_insert['admission_date'] = date('Y-m-d', $this->customlib->datetostrtotime($this->input->post('admission_date')));
+            }
+
+            if (isset($height)) {
+
+                $data_insert['height'] = $this->input->post('height');
+            }
+
+            if (isset($weight)) {
+
+                $data_insert['weight'] = $this->input->post('weight');
+            }
+
+            if (isset($father_name)) {
+
+                $data_insert['father_name'] = $this->input->post('father_name');
+            }
+
+            if (isset($father_phone)) {
+
+                $data_insert['father_phone'] = $this->input->post('father_phone');
+            }
+
+            if (isset($father_occupation)) {
+
+                $data_insert['father_occupation'] = $this->input->post('father_occupation');
+            }
+
+            if (isset($mother_name)) {
+
+                $data_insert['mother_name'] = $this->input->post('mother_name');
+            }
+
+            if (isset($mother_phone)) {
+
+                $data_insert['mother_phone'] = $this->input->post('mother_phone');
+            }
+
+            if (isset($mother_occupation)) {
+
+                $data_insert['mother_occupation'] = $this->input->post('mother_occupation');
+            }
+
+            $insert                            = true;
+            $data_setting                      = array();
+            $data_setting['id']                = $this->sch_setting_detail->id;
+            $data_setting['adm_auto_insert']   = $this->sch_setting_detail->adm_auto_insert;
+            $data_setting['adm_update_status'] = $this->sch_setting_detail->adm_update_status;
+            $admission_no                      = 0;
+
+            if ($this->sch_setting_detail->adm_auto_insert) {
+                if ($this->sch_setting_detail->adm_update_status) {
+
+                    $admission_no = $this->sch_setting_detail->adm_prefix . $this->sch_setting_detail->adm_start_from;
+
+                    $last_student         = $this->student_model->lastRecord();
+                    $last_admission_digit = str_replace($this->sch_setting_detail->adm_prefix, "", $last_student->admission_no);
+
+                    $admission_no         = $this->sch_setting_detail->adm_prefix . sprintf("%0" . $this->sch_setting_detail->adm_no_digit . "d", $last_admission_digit + 1);
+                    $data_insert['admission_no'] = $admission_no;
+                } else {
+                    $admission_no         = $this->sch_setting_detail->adm_prefix . $this->sch_setting_detail->adm_start_from;
+                    $data_insert['admission_no'] = $admission_no;
+                }
+
+                $admission_no_exists = $this->student_model->check_adm_exists($admission_no);
+                if ($admission_no_exists) {
+                    $insert = false;
+                }
+            } else {
+                $data_insert['admission_no'] = $this->input->post('admission_no');
+            }
+            // var_dump("Ali");
+            if ($insert) {
+                $insert_id = $this->student_model->add($data_insert, $data_setting);
+                // if (!empty($custom_value_array)) {
+                //     $this->customfield_model->insertRecord($custom_value_array, $insert_id);
+                // }
+                $data_new = array(
+                    'student_id'    => $insert_id,
+                    'class_id'      => $class_id,
+                    'section_id'    => $section_id,
+                    'session_id'    => $session,
+                    //'fees_discount' => $fees_discount,
+                );
+                // $generate_biometric = $this->input->post('generate_biometric');
+                // if(!empty( $generate_biometric ) ) {
+                //     $biometric_insert = array(
+                //         'utype' => 1,
+                //         'user_id' => $insert_id
+                //     );
+                //     $this->db->insert('biometric_master', $biometric_insert);
+                //     $bi = $this->db->insert_id();
+                //     $this->db->where('id',$insert_id);
+                //     $this->db->update('students',['biometric_id'=>$bi]);
+                // }
+                $this->student_model->add_student_session($data_new);
+                // $user_password      = $this->role->get_random_password($chars_min = 6, $chars_max = 6, $use_upper_case = false, $include_numbers = true, $include_special_chars = false);
+
+                // $sibling_id         = $this->input->post('sibling_id');
+                // $data_student_login = array(
+                //     'username' => $this->student_login_prefix . $insert_id,
+                //     'password' => $user_password,
+                //     'user_id'  => $insert_id,
+                //     'role'     => 'student',
+                // );
+
+                // $this->user_model->add($data_student_login);
+
+                // if ($sibling_id > 0) {
+                //     $student_sibling = $this->student_model->get($sibling_id);
+                //     $update_student  = array(
+                //         'id'        => $insert_id,
+                //         'parent_id' => $student_sibling['parent_id'],
+                //     );
+                //     $student_sibling = $this->student_model->add($update_student);
+                // } else {
+                //     $parent_password   = $this->role->get_random_password($chars_min = 6, $chars_max = 6, $use_upper_case = false, $include_numbers = true, $include_special_chars = false);
+                //     $temp              = $insert_id;
+                //     $data_parent_login = array(
+                //         'username' => $this->parent_login_prefix . $insert_id,
+                //         'password' => $parent_password,
+                //         'user_id'  => 0,
+                //         'role'     => 'parent',
+                //         'childs'   => $temp,
+                //     );
+                //     $ins_parent_id  = $this->user_model->add($data_parent_login);
+                //     $update_student = array(
+                //         'id'        => $insert_id,
+                //         'parent_id' => $ins_parent_id,
+                //     );
+                //     $this->student_model->add($update_student);
+                // }
+
+                // if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
+                //     $fileInfo = pathinfo($_FILES["file"]["name"]);
+                //     $img_name = $insert_id . '.' . $fileInfo['extension'];
+                //     move_uploaded_file($_FILES["file"]["tmp_name"], "./uploads/student_images/" . $img_name);
+                //     $data_img = array('id' => $insert_id, 'image' => 'uploads/student_images/' . $img_name);
+                //     $this->student_model->add($data_img);
+                // }
+
+                // if (isset($_FILES["father_pic"]) && !empty($_FILES['father_pic']['name'])) {
+                //     $fileInfo = pathinfo($_FILES["father_pic"]["name"]);
+                //     $img_name = $insert_id . "father" . '.' . $fileInfo['extension'];
+                //     move_uploaded_file($_FILES["father_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
+                //     $data_img = array('id' => $insert_id, 'father_pic' => 'uploads/student_images/' . $img_name);
+                //     $this->student_model->add($data_img);
+                // }
+                // if (isset($_FILES["mother_pic"]) && !empty($_FILES['mother_pic']['name'])) {
+                //     $fileInfo = pathinfo($_FILES["mother_pic"]["name"]);
+                //     $img_name = $insert_id . "mother" . '.' . $fileInfo['extension'];
+                //     move_uploaded_file($_FILES["mother_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
+                //     $data_img = array('id' => $insert_id, 'mother_pic' => 'uploads/student_images/' . $img_name);
+                //     $this->student_model->add($data_img);
+                // }
+
+                // if (isset($_FILES["guardian_pic"]) && !empty($_FILES['guardian_pic']['name'])) {
+                //     $fileInfo = pathinfo($_FILES["guardian_pic"]["name"]);
+                //     $img_name = $insert_id . "guardian" . '.' . $fileInfo['extension'];
+                //     move_uploaded_file($_FILES["guardian_pic"]["tmp_name"], "./uploads/student_images/" . $img_name);
+                //     $data_img = array('id' => $insert_id, 'guardian_pic' => 'uploads/student_images/' . $img_name);
+                //     $this->student_model->add($data_img);
+                // }
+
+                // if (isset($_FILES["first_doc"]) && !empty($_FILES['first_doc']['name'])) {
+                //     $uploaddir = './uploads/student_documents/' . $insert_id . '/';
+                //     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
+                //         die("Error creating folder $uploaddir");
+                //     }
+                //     $fileInfo    = pathinfo($_FILES["first_doc"]["name"]);
+                //     $first_title = $this->input->post('first_title');
+                //     $file_name   = $_FILES['first_doc']['name'];
+                //     $exp         = explode(' ', $file_name);
+                //     $imp         = implode('_', $exp);
+                //     $img_name    = $uploaddir . $imp;
+                //     move_uploaded_file($_FILES["first_doc"]["tmp_name"], $img_name);
+                //     $data_img = array('student_id' => $insert_id, 'title' => $first_title, 'doc' => $imp);
+                //     $this->student_model->adddoc($data_img);
+                // }
+                // if (isset($_FILES["second_doc"]) && !empty($_FILES['second_doc']['name'])) {
+                //     $uploaddir = './uploads/student_documents/' . $insert_id . '/';
+                //     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
+                //         die("Error creating folder $uploaddir");
+                //     }
+                //     $fileInfo     = pathinfo($_FILES["second_doc"]["name"]);
+                //     $second_title = $this->input->post('second_title');
+                //     $file_name    = $_FILES['second_doc']['name'];
+                //     $exp          = explode(' ', $file_name);
+                //     $imp          = implode('_', $exp);
+                //     $img_name     = $uploaddir . $imp;
+                //     move_uploaded_file($_FILES["second_doc"]["tmp_name"], $img_name);
+                //     $data_img = array('student_id' => $insert_id, 'title' => $second_title, 'doc' => $imp);
+                //     $this->student_model->adddoc($data_img);
+                // }
+
+                // if (isset($_FILES["fourth_doc"]) && !empty($_FILES['fourth_doc']['name'])) {
+                //     $uploaddir = './uploads/student_documents/' . $insert_id . '/';
+                //     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
+                //         die("Error creating folder $uploaddir");
+                //     }
+                //     $fileInfo     = pathinfo($_FILES["fourth_doc"]["name"]);
+                //     $fourth_title = $this->input->post('fourth_title');
+                //     $file_name    = $_FILES['fourth_doc']['name'];
+                //     $exp          = explode(' ', $file_name);
+                //     $imp          = implode('_', $exp);
+                //     $img_name     = $uploaddir . $imp;
+                //     move_uploaded_file($_FILES["fourth_doc"]["tmp_name"], $img_name);
+                //     $data_img = array('student_id' => $insert_id, 'title' => $fourth_title, 'doc' => $imp);
+                //     $this->student_model->adddoc($data_img);
+                // }
+                // if (isset($_FILES["fifth_doc"]) && !empty($_FILES['fifth_doc']['name'])) {
+                //     $uploaddir = './uploads/student_documents/' . $insert_id . '/';
+                //     if (!is_dir($uploaddir) && !mkdir($uploaddir)) {
+                //         die("Error creating folder $uploaddir");
+                //     }
+                //     $fileInfo    = pathinfo($_FILES["fifth_doc"]["name"]);
+                //     $fifth_title = $this->input->post('fifth_title');
+                //     $file_name   = $_FILES['fifth_doc']['name'];
+                //     $exp         = explode(' ', $file_name);
+                //     $imp         = implode('_', $exp);
+                //     $img_name    = $uploaddir . $imp;
+
+                //     move_uploaded_file($_FILES["fifth_doc"]["tmp_name"], $img_name);
+                //     $data_img = array('student_id' => $insert_id, 'title' => $fifth_title, 'doc' => $imp);
+                //     $this->student_model->adddoc($data_img);
+                // }
+                // $sender_details = array('student_id' => $insert_id, 'contact_no' => $this->input->post('guardian_phone'), 'email' => $this->input->post('guardian_email'));
+                // $this->mailsmsconf->mailsms('student_admission', $sender_details);
+
+                // $student_login_detail = array('id' => $insert_id, 'credential_for' => 'student', 'username' => $this->student_login_prefix . $insert_id, 'password' => $user_password, 'contact_no' => $this->input->post('mobileno'), 'email' => $this->input->post('email'));
+                // $this->mailsmsconf->mailsms('login_credential', $student_login_detail);
+
+                // if ($sibling_id > 0) {
+
+                // } else {
+                //     $parent_login_detail = array('id' => $insert_id, 'credential_for' => 'parent', 'username' => $this->parent_login_prefix . $insert_id, 'password' => $parent_password, 'contact_no' => $this->input->post('guardian_phone'), 'email' => $this->input->post('guardian_email'));
+                //     $this->mailsmsconf->mailsms('login_credential', $parent_login_detail);
+                // }
+
+                $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('success_message') . '</div>');
+                redirect('student/create');
+            } else {
+
+                $data['error_message'] = $this->lang->line('admission_no') . ' ' . $admission_no . ' ' . $this->lang->line('already_exists');
+                $this->load->view('layout/header', $data);
+                $this->load->view('student/studentCreate', $data);
+                $this->load->view('layout/footer', $data);
+            }
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function edit($id)
     {
+        redirect('student/search');
         if (!$this->rbac->hasPrivilege('student', 'can_edit')) {
             access_denied();
         }
+        // var_dump( $this->input->post('gender'));
         $data['title']   = 'Edit Student';
         $data['id']      = $id;
         $student         = $this->student_model->get($id);
@@ -1280,6 +2772,11 @@ class Student extends Admin_Controller
             $data = array(
                 'id'                  => $id,
                 'firstname'           => $this->input->post('firstname'),
+                'issue'           => $this->input->post('issue'),
+                'gp'           => $this->input->post('gp'),
+                'reading_ability'           => $this->input->post('reading'),
+                'quran_memorized'           => $this->input->post('memory'),
+                'other_notes'           => $this->input->post('notess'),
                 'rte'                 => $this->input->post('rte'),
                 'state'               => $this->input->post('state'),
                 'city'                => $this->input->post('city'),
@@ -1308,6 +2805,7 @@ class Student extends Admin_Controller
                 'note'                => $this->input->post('note'),
                 'is_active'           => 'yes',
             );
+         
 
             $generate_biometric = $this->input->post('generate_biometric');
             if(!empty( $generate_biometric ) ) {
@@ -1323,6 +2821,7 @@ class Student extends Admin_Controller
 
             $house             = $this->input->post('house');
             $blood_group       = $this->input->post('blood_group');
+            $collects       = $this->input->post('collect');
             $measurement_date  = $this->input->post('measure_date');
             $roll_no           = $this->input->post('roll_no');
             $lastname          = $this->input->post('lastname');
@@ -1347,6 +2846,23 @@ class Student extends Admin_Controller
             if (isset($house)) {
                 $data['school_house_id'] = $this->input->post('house');
             }
+
+
+            $aa=implode(",",$collects);
+        
+       
+            if ((isset($aa))) {
+
+                $data['documents'] = $aa;
+                // var_dump($data_insert['documents']);
+               
+            }
+
+
+            // if (isset($collects)) {
+            //     $data['documents'] = $this->input->post('collect');
+            // }
+
             if (isset($blood_group)) {
 
                 $data['blood_group'] = $this->input->post('blood_group');
@@ -1440,6 +2956,7 @@ class Student extends Admin_Controller
                 'fees_discount' => $fees_discount,
             );
             $insert_id = $this->student_model->add_student_session($data_new);
+
             if (isset($_FILES["file"]) && !empty($_FILES['file']['name'])) {
                 $fileInfo = pathinfo($_FILES["file"]["name"]);
                 $img_name = $id . '.' . $fileInfo['extension'];
@@ -1507,6 +3024,40 @@ class Student extends Admin_Controller
         }
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function bulkdelete()
     {
 
@@ -1534,6 +3085,65 @@ class Student extends Admin_Controller
         $this->load->view('student/bulkdelete', $data);
         $this->load->view('layout/footer', $data);
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public function search()
     {
@@ -1601,6 +3211,72 @@ class Student extends Admin_Controller
             $this->load->view('layout/footer', $data);
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public function getByClassAndSection()
     {
@@ -1948,6 +3624,65 @@ class Student extends Admin_Controller
         echo json_encode($array);
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function student_incident_list()
     {
         //echo "<pre>"; print_r($this->session); echo "<pre>";die;
@@ -1976,6 +3711,128 @@ class Student extends Admin_Controller
             $this->load->view('student/studentIncidentList', $data);
             $this->load->view('layout/footer', $data);
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public function student_incident_create()
     {
@@ -2010,6 +3867,12 @@ class Student extends Admin_Controller
         $this->form_validation->set_rules('desc_incident', 'Description of the incident', 'trim|required|xss_clean');
         $this->form_validation->set_rules('people_name', 'Name', 'trim|required|xss_clean');
         $this->form_validation->set_rules('people_phone', 'Phone', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('read_by', 'Read By', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('date_received', 'Date Received', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('planned_action', 'Action Planned', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('result', 'Result', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('date_incident', 'Date Incident', 'trim|required|xss_clean');
+
         // $this->form_validation->set_rules('lastname', $this->lang->line('last_name'), 'trim|required|xss_clean');
         // $this->form_validation->set_rules('mobileno', $this->lang->line('mobile_no'), 'trim|required|xss_clean');
         // $this->form_validation->set_rules('time_fees_plan','Time & Fees Plans', 'trim|required|xss_clean');
@@ -2036,6 +3899,23 @@ class Student extends Admin_Controller
                 'witness_phone'     => $this->input->post('witness_phone'),
                 'witness_name_2'     => $this->input->post('witness_name_2'),
                 'witness_phone_2'     => $this->input->post('witness_phone_2'),
+                'witness_phone_3'     => $this->input->post('witness_phone_3'),
+                'witness_phone_4'     => $this->input->post('witness_phone_4'),
+                'witness_name_3'     => $this->input->post('witness_name_3'),
+                'witness_name_4'     => $this->input->post('witness_name_4'),
+                'people_name_3'     => $this->input->post('people_name_3'),
+                'people_name_4'     => $this->input->post('people_name_4'),
+                'people_phone_3'     => $this->input->post('people_phone_3'),
+                'people_phone_4'     => $this->input->post('people_phone_4'),
+                'read_by'     => $this->input->post('read_by'),
+                'planned_action'     => $this->input->post('planned_action'),
+                'date_received'     => $this->input->post('date_received'),
+                'result'     => $this->input->post('result'),
+                'date_incident'     => $this->input->post('date_incident'),
+
+                
+
+
             );
             $insert_id = $this->student_model->student_incident_add($data_insert);
             if($insert_id)
@@ -2049,6 +3929,127 @@ class Student extends Admin_Controller
             $this->load->view('layout/footer', $data);
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function student_incident_edit($id)
     {
         $student_incident = $this->student_model->student_incident_get($id);
@@ -2080,6 +4081,11 @@ class Student extends Admin_Controller
         $this->form_validation->set_rules('desc_incident', 'Description of the incident', 'trim|required|xss_clean');
         $this->form_validation->set_rules('people_name', 'Name', 'trim|required|xss_clean');
         $this->form_validation->set_rules('people_phone', 'Phone', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('read_by', 'Read By', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('date_received', 'Date Received', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('planned_action', 'Action Planned', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('result', 'Result', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('date_incident', 'Date Incident', 'trim|required|xss_clean');
         // $this->form_validation->set_rules('lastname', $this->lang->line('last_name'), 'trim|required|xss_clean');
         // $this->form_validation->set_rules('mobileno', $this->lang->line('mobile_no'), 'trim|required|xss_clean');
         // $this->form_validation->set_rules('time_fees_plan','Time & Fees Plans', 'trim|required|xss_clean');
@@ -2107,6 +4113,19 @@ class Student extends Admin_Controller
                 'witness_phone'     => $this->input->post('witness_phone'),
                 'witness_name_2'     => $this->input->post('witness_name_2'),
                 'witness_phone_2'     => $this->input->post('witness_phone_2'),
+                'witness_phone_3'     => $this->input->post('witness_phone_3'),
+                'witness_phone_4'     => $this->input->post('witness_phone_4'),
+                'witness_name_3'     => $this->input->post('witness_name_3'),
+                'witness_name_4'     => $this->input->post('witness_name_4'),
+                'people_name_3'     => $this->input->post('people_name_3'),
+                'people_name_4'     => $this->input->post('people_name_4'),
+                'people_phone_3'     => $this->input->post('people_phone_3'),
+                'people_phone_4'     => $this->input->post('people_phone_4'),
+                'read_by'     => $this->input->post('read_by'),
+                'planned_action'     => $this->input->post('planned_action'),
+                'date_received'     => $this->input->post('date_received'),
+                'result'     => $this->input->post('result'),
+                'date_incident'     => $this->input->post('date_incident'),
             );
             $insert_id = $this->student_model->student_incident_add($data_insert);
             if($insert_id)
@@ -2123,6 +4142,66 @@ class Student extends Admin_Controller
         // redirect('student/student_incident_list');
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public function student_waiting_list()
     {
         $this->session->set_userdata('top_menu', 'Student Information');

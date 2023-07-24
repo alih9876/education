@@ -20,6 +20,86 @@ class Leaverequest extends Admin_Controller {
         $this->status = $this->config->item('status');
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     function leaverequest() {
         if (!$this->rbac->hasPrivilege('approve_leave_request', 'can_view')) {
             access_denied();
@@ -39,10 +119,70 @@ class Leaverequest extends Admin_Controller {
         $data["staffrole"] = $staffRole;
         $data["status"] = $this->status;
 
+        $teacher               = $this->staff_model->get();
+        $data['teachers']      = $teacher;
+
         $this->load->view("layout/header", $data);
         $this->load->view("admin/staff/staffleaverequest", $data);
         $this->load->view("layout/footer", $data);
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     function countLeave($id) {
         $lid = $this->input->post("lid");
@@ -88,18 +228,118 @@ class Leaverequest extends Admin_Controller {
         echo $html;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     function leaveStatus() {
         if ((!$this->rbac->hasPrivilege('approve_leave_request', 'can_edit'))) {
             access_denied();
         }
         $leave_request_id = $this->input->post("leave_request_id");
         $status = $this->input->post("status");
+        
         $adminRemark = $this->input->post("detailremark");
         $data = array('status' => $status, 'admin_remark' => $adminRemark);
         $this->leaverequest_model->changeLeaveStatus($data, $leave_request_id);
         $array = array('status' => 'success', 'error' => '', 'message' => $this->lang->line('success_message'));
         echo json_encode($array);
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
 
     function leaveRecord() {
 
@@ -116,6 +356,46 @@ class Leaverequest extends Admin_Controller {
         echo json_encode($result);
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     function dateDifference($date_1, $date_2, $differenceFormat = '%a') {
         $datetime1 = date_create($date_1);
         $datetime2 = date_create($date_2);
@@ -125,20 +405,137 @@ class Leaverequest extends Admin_Controller {
         return $interval->format($differenceFormat) + 1;
     }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     function addLeave() {
 
 
-        $role = $this->input->post("role");
+        $role_id = $this->input->post("role");
         $empid = $this->input->post("empname");
         $applied_date = $this->input->post("applieddate");
         $leavetype = $this->input->post("leave_type");
+        $teacher_id = $this->input->post("teacher");
 
+        if(isset($teacher_id)){
+
+          
+
+            $teacher = $this->staff_model->get($teacher_id);
+          
+            $teacher_name=$teacher['name'];
+            // $data_insert['teacher_name']=$teacher_name;
+            // var_dump($teacher_name);
+            // exit($teacher_name);
+        }
+
+
+        if(isset($role_id)){
+
+          
+            $role = $this->staff_model->getStaffRole($role_id);
+            // $role = $this->staff_model->get($teacher_id);
+          
+            $role_name=$role['type'];
+            // $data_insert['teacher_name']=$teacher_name;
+            // var_dump($teacher_name);
+            // exit($teacher_name);
+        }
+
+
+        $phone = $this->input->post("phone");
         $reason = $this->input->post("reason");
         $remark = $this->input->post("remark");
         $status = $this->input->post("addstatus");
         $request_id = $this->input->post("leaverequestid");
 
         $this->form_validation->set_rules('role', $this->lang->line('role'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('teacher', "Teacher", 'trim|required|xss_clean');
+        $this->form_validation->set_rules('phone', "Phone No.", 'trim|required|xss_clean');
         $this->form_validation->set_rules('empname', $this->lang->line('name'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('applieddate', $this->lang->line('applied_date'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('leavedates', $this->lang->line('leave_from_date'), 'trim|required|xss_clean');
@@ -153,6 +550,8 @@ class Leaverequest extends Admin_Controller {
                 'applieddate' => form_error('applieddate'),
                 'leavedates' => form_error('leavedates'),
                  'leave_type' => form_error('leave_type'),
+                 'teacher' => form_error('teacher'),
+                 'phone' => form_error('phone'),
             );
 
             $array = array('status' => 'fail', 'error' => $msg, 'message' => '');
@@ -190,11 +589,16 @@ class Leaverequest extends Admin_Controller {
                     'date' => date('Y-m-d', strtotime($applied_date)),
                     'leave_type_id' => $leavetype,
                     'leave_days' => $leave_days,
+                    'teacher_id'=> $teacher_id,
+                    'teacher_name'=> $teacher_name,
+                    'role_id'=> $role_id,
+                    'role_name'=> $role_name,
+                    'phone'=> $phone,
                     'leave_from' => $leavefrom,
                     'leave_to' => $leaveto, 'employee_remark' => $reason, 'status' => $status, 'admin_remark' => $remark, 'applied_by' => $applied_by, 'document_file' => $document);
             } else {
 
-                $data = array('staff_id' => $staff_id, 'date' => date("Y-m-d", strtotime($applied_date)), 'leave_days' => $leave_days, 'leave_type_id' => $leavetype, 'leave_from' => $leavefrom, 'leave_to' => $leaveto, 'employee_remark' => $reason, 'status' => $status, 'admin_remark' => $remark, 'applied_by' => $applied_by, 'document_file' => $document);
+                $data = array('role_name'=> $role_name,'role_id'=> $role_id,'teacher_id'=> $teacher_id,'teacher_name'=> $teacher_name,'phone'=> $phone,'staff_id' => $staff_id, 'date' => date("Y-m-d", strtotime($applied_date)), 'leave_days' => $leave_days, 'leave_type_id' => $leavetype, 'leave_from' => $leavefrom, 'leave_to' => $leaveto, 'employee_remark' => $reason, 'status' => $status, 'admin_remark' => $remark, 'applied_by' => $applied_by, 'document_file' => $document);
             }
 
 
@@ -204,6 +608,57 @@ class Leaverequest extends Admin_Controller {
 
         echo json_encode($array);
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public function add_staff_leave() {
 
