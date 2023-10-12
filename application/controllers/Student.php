@@ -187,7 +187,7 @@ class Student extends Admin_Controller
 
     public function view($id)
     {
-         redirect('student/search');
+        //  redirect('student/search');
 
         if (!$this->rbac->hasPrivilege('student', 'can_view')) {
             access_denied();
@@ -2260,6 +2260,7 @@ public function create2($id){
                 'guardian_occupation' => $this->input->post('guardian_occupation'),
                 'guardian_email'      => $this->input->post('guardian_email'),
                 'gender'              => $this->input->post('gender'),
+                'family_number'       => $this->input->post('family_number'),
                 'guardian_name'       => $this->input->post('guardian_name'),
                 'guardian_relation'   => $this->input->post('guardian_relation'),
                 'guardian_phone'      => $this->input->post('guardian_phone'),
@@ -2268,6 +2269,7 @@ public function create2($id){
                 'time_fees_plan'      => $this->input->post('time_fees_plan'),
                 'guardian_name_2'    => $this->input->post('guardian_name_2'),
                 'guardian_relation_2'    => $this->input->post('guardian_relation_2'),
+                'guardian_phone_2'    => $this->input->post('guardian_phone_2'),
                 'guardian_email_2'    => $this->input->post('guardian_email_2'),
                 'sort_code'    => $this->input->post('sort_code'),
                 'prev_amount_of_time'    => $this->input->post('prev_amount_of_time'),
@@ -2662,7 +2664,7 @@ public function create2($id){
 
     public function edit($id)
     {
-        redirect('student/search');
+        // redirect('student/search');
         if (!$this->rbac->hasPrivilege('student', 'can_edit')) {
             access_denied();
         }
@@ -2706,7 +2708,7 @@ public function create2($id){
 
         $this->form_validation->set_rules('firstname', $this->lang->line('first_name'), 'trim|required|xss_clean');
 
-        $this->form_validation->set_rules('guardian_is', $this->lang->line('guardian'), 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('guardian_is', $this->lang->line('guardian'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('dob', $this->lang->line('date_of_birth'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
@@ -2822,6 +2824,7 @@ public function create2($id){
             $house             = $this->input->post('house');
             $blood_group       = $this->input->post('blood_group');
             $collects       = $this->input->post('collect');
+         
             $measurement_date  = $this->input->post('measure_date');
             $roll_no           = $this->input->post('roll_no');
             $lastname          = $this->input->post('lastname');
@@ -2847,8 +2850,12 @@ public function create2($id){
                 $data['school_house_id'] = $this->input->post('house');
             }
 
-
+                if(isset($collects)){
             $aa=implode(",",$collects);
+                }
+                else{
+                    $aa= null;   
+                }
         
        
             if ((isset($aa))) {
@@ -4235,6 +4242,40 @@ public function create2($id){
         $this->student_model->remove_incident($id);
         $this->session->set_flashdata('msg', '<i class="fa fa-check-square-o" aria-hidden="true"></i> ' . $this->lang->line('delete_message') . '');
         redirect('student/student_incident_list');
+    }
+
+
+    public function getFamilyData(){
+        $family_number = $this->input->get('family_no');
+        $student_data      = $this->student_model->get_student_family_data($family_number);
+        $output_array = array();
+        if($student_data){
+            $output_array = [
+                'guardian_name' => $student_data['guardian_name'],
+                'guardian_relation' => $student_data['guardian_relation'],
+                'guardian_phone' => $student_data['guardian_phone'],
+                'guardian_email' => $student_data['guardian_email'],
+                'guardian_name_2' => $student_data['guardian_name_2'],
+                'guardian_relation_2' => $student_data['guardian_relation_2'],
+                'guardian_phone_2' => $student_data['guardian_phone_2'],
+                'guardian_email_2' => $student_data['guardian_email_2'],
+            ];
+        }
+        else{
+            $output_array = [
+                'guardian_name' => null,
+                'guardian_relation' => null,
+                'guardian_phone' =>null,
+                'guardian_email' => null,
+                'guardian_name_2' => null,
+                'guardian_relation_2' => null,
+                'guardian_phone_2' => null,
+                'guardian_email_2' =>null,
+            ];
+        }
+        echo json_encode($output_array);
+        // print_r($student_data);
+        // exit;
     }
 
 }

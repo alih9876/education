@@ -539,9 +539,9 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 </div>
                                             <?php }?>
                                         </div>
-                                        <div class="row">
+                                        <!-- <div class="row">
                                             <div class="form-group col-md-12">
-                                                <label><?php echo $this->lang->line('if_guardian_is'); ?></label><small class="req"> *</small>&nbsp;&nbsp;&nbsp;
+                                                <label><?php echo $this->lang->line('if_guardian_is'); ?></label><small class="req"> *</small>
                                                 <label class="radio-inline">
                                                     <input type="radio" name="guardian_is"  <?php if ($student['guardian_is'] == "father") {
                                                         echo "checked";
@@ -562,7 +562,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 </label>
                                                 <span class="text-danger"><?php echo form_error('guardian_is'); ?></span>
                                             </div>
-                                        </div>
+                                        </div> -->
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <div class="row">

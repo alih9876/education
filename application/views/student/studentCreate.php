@@ -105,7 +105,7 @@
                                             </div>
                                         </div>
                                     <?php } ?>
-                                    <!-- <div class="col-md-3">
+                                    <div class="col-md-3">
                                         <div class="form-group">
                                             <label for="exampleInputFile"> <?php echo $this->lang->line('gender'); ?></label><small class="req"> *</small>
                                             <select class="form-control" name="gender">
@@ -123,7 +123,7 @@
                                             </select>
                                             <span class="text-danger"><?php echo form_error('gender'); ?></span>
                                         </div>
-                                    </div>-->
+                                    </div>
                                     <!-- <div class="col-md-3">
                                         <div class="form-group">
                                             <label for="exampleInputEmail1"><?php //echo $this->lang->line('address'); ?></label><small class="req"> *</small>
@@ -389,6 +389,17 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="row">
+                                    <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="exampleInputEmail1"><?php echo $this->lang->line('Family Number'); ?></label><small class="req">*</small>
+                                                    <input id="family_number" name="family_number" placeholder="" type="number" class="form-control"  value="<?php echo set_value('family_number'); ?>" required />
+                                                    <span class="text-danger"><?php echo form_error('family_number'); ?></span>
+                                                </div>
+                                            </div>
+                                            </div>
+                                        <div class="row">
+                                       
+
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('guardian_name'); ?></label><small class="req"> *</small>
@@ -956,6 +967,39 @@
 
 
     $(document).ready(function () {
+
+        $(document).on('change keyup', '#family_number', function (e) {
+            var family_no = $(this).val();
+            $.ajax({
+                    type: "GET",
+                    url: base_url + "student/getFamilyData",
+                    data: {'family_no': family_no},
+                    dataType: "json",
+                //     beforeSend: function(){
+                //        $('#section_id').addClass('dropdownloading');
+                //    },
+                   success: function (data) {
+                    console.log(data.guardian_name)
+                    $('#guardian_name').val(data.guardian_name);
+                    $('#guardian_relation').val(data.guardian_relation);
+                    $('#guardian_phone').val(data.guardian_phone);
+                    $('#guardian_email').val(data.guardian_email);
+                    $('#guardian_name_2').val(data.guardian_name_2);
+                    $('#guardian_relation_2').val(data.guardian_relation_2);
+                    $('#guardian_phone_2').val(data.guardian_phone_2);
+                    $('#guardian_email_2').val(data.guardian_email_2);
+                  
+                  
+                },
+            //     complete: function(){
+            //       $('#section_id').removeClass('dropdownloading');
+            //   }
+          });
+           
+
+        });
+
+
         var date_format = '<?php echo $result = strtr($this->customlib->getSchoolDateFormat(), ['d' => 'dd', 'm' => 'mm', 'Y' => 'yyyy']) ?>';
         var class_id = $('#class_id').val();
         var section_id = '<?php echo set_value('section_id', 0) ?>';
