@@ -2715,6 +2715,7 @@ public function create2($id){
 
         $this->form_validation->set_rules('gender', $this->lang->line('gender'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('guardian_name', $this->lang->line('guardian_name'), 'trim|required|xss_clean');
+        
         // $this->form_validation->set_rules('rte', $this->lang->line('rtl'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('guardian_phone', $this->lang->line('guardian_phone'), 'trim|required|xss_clean');
         $this->form_validation->set_rules(
@@ -2797,11 +2798,19 @@ public function create2($id){
                 'ifsc_code'           => $this->input->post('ifsc_code'),
                 'guardian_occupation' => $this->input->post('guardian_occupation'),
                 'guardian_email'      => $this->input->post('guardian_email'),
+           
+                'guardian_email_2'      => $this->input->post('guardian_email_2'),
                 'gender'              => $this->input->post('gender'),
                 'guardian_name'       => $this->input->post('guardian_name'),
                 'guardian_relation'   => $this->input->post('guardian_relation'),
                 'guardian_phone'      => $this->input->post('guardian_phone'),
                 'guardian_address'    => $this->input->post('guardian_address'),
+
+                'guardian_name_2'       => $this->input->post('guardian_name_2'),
+                'guardian_relation_2'   => $this->input->post('guardian_relation_2'),
+                'guardian_phone_2'      => $this->input->post('guardian_phone_2'),
+         
+
                 'vehroute_id'         => $vehroute_id,
                 'hostel_room_id'      => $hostel_room_id,
                 'note'                => $this->input->post('note'),

@@ -626,8 +626,63 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 </div>
                                             <?php }?>
                                         </div>
+
+
+                                        <div class="row">
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('Guardian Name 2'); ?></label><small class="req"> *</small>
+                                                            <input id="guardian_name_2" name="guardian_name_2" placeholder="" type="text" class="form-control"  value="<?php echo set_value('guardian_name_2', $student['guardian_name_2']); ?>" />
+                                                            <span class="text-danger"><?php echo form_error('guardian_name_2'); ?></span>
+                                                        </div>
+                                                    </div>
+                                                 
+                                                        <div class="col-md-3">
+                                                            <div class="form-group">
+                                                                <label for="exampleInputEmail1"><?php echo $this->lang->line('Guardian Relation 2'); ?></label>
+                                                                <input id="guardian_relation_2" name="guardian_relation_2" placeholder="" type="text" class="form-control"  value="<?php echo set_value('guardian_relation_2', $student['guardian_relation_2']); ?>" />
+                                                                <span class="text-danger"><?php echo form_error('guardian_relation_2'); ?></span>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label for="exampleInputEmail1"><?php echo $this->lang->line('Guardian Email 2'); ?></label>
+                                                        <input id="guardian_email_2" name="guardian_email_2" placeholder="" type="text" class="form-control"  value="<?php echo set_value('guardian_email_2', $student['guardian_email_2']); ?>" />
+                                                        <span class="text-danger"><?php echo form_error('guardian_email_2'); ?></span>
+                                                    </div>
+                                                </div>
+
+                                                 <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('Guardian Phone 2'); ?></label><small class="req"> *</small>
+                                                            <input id="guardian_phone_2" name="guardian_phone_2" placeholder="" type="text" class="form-control"  value="<?php echo set_value('guardian_phone_2', $student['guardian_phone_2']); ?>" />
+                                                            <span class="text-danger"><?php echo form_error('guardian_phone_2'); ?></span>
+                                                        </div>
+                                                    </div>
+                                                
+                                                </div>
+
+
+                                               
+
+                                               
+
+                                                
                                     </div>
+
+
+                                 
+
+
+
+                                    
                                 </div>
+
+
+                         
+
+
                                 <div class="tshadow mb25 bozero">
                                     <h3 class="pagetitleh2"><?php echo $this->lang->line('address_details'); ?></h3>
                                     <div class="around10">
