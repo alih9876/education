@@ -80,6 +80,27 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             </div>
                                         </div>
 
+                                        <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail1">Time & Fees Plans</label>
+                                            <select  id="time_fees_plan" name="time_fees_plan" class="form-control" >
+                                                <option value="">Select Plans</option>
+                                                <option value="1" <?php if($student['time_fees_plan'] == 1) echo "selected"; ?>>2 Days Madrassah (Tue & Thurs) - £20</option>
+                                                <option value="2"<?php if($student['time_fees_plan'] == 2) echo "selected"; ?>>3 Days Madrassah (Mon, Wed & Fri) - £25</option>
+                                                <option value="3"<?php if($student['time_fees_plan'] == 3) echo "selected"; ?>>5 Days Madrassah (Mon to Fri) - £40</option>
+                                                <option value="4"<?php if($student['time_fees_plan'] == 4) echo "selected"; ?>>Nursery Class (Tue & Thurs) - £10</option>
+                                                <option value="5"<?php if($student['time_fees_plan'] == 5) echo "selected"; ?>>Urdu Class (Sat & Sun) - £20</option>
+                                                <option value="6"<?php if($student['time_fees_plan'] == 6) echo "selected"; ?>>Weekend Madrassah (Sat & Sun) - TBC</option>
+                                                <option value="7"<?php if($student['time_fees_plan'] == 7) echo "selected"; ?>>Arabic Class (Sat & Sun) - £20</option>
+                                                <option value="8"<?php if($student['time_fees_plan'] == 8) echo "selected"; ?>>Arabic & Islamic Studies (Tue, Wed & Thursday) - £45</option>
+                                            </select>
+                                            <span class="text-danger"><?php echo form_error('time_fees_plan'); ?></span>
+                                        </div>
+                                    </div>
+
+                                  
+
+
                                     </div>
 
                                     <div class="row">
@@ -190,6 +211,18 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             </div>
                                         </div>
                                     <?php }?>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail1">Waiting Status</label><small class="req"> *</small>
+                                            <select  id="waiting_status" name="waiting_status" class="form-control" >
+                                                <option value="2" <?php if($student['waiting_status'] == 2) echo "selected"; ?>>Waiting</option>
+                                                <option value="1" <?php if($student['waiting_status'] == 1) echo "selected"; ?>>Confirmed</option>
+                                            </select>
+                                            <span class="text-danger"><?php echo form_error('waiting_status'); ?></span>
+                                        </div>
+                                    </div>
+
                                 </div>
                                 <div class="row">
                                     <?php if ($sch_setting->admission_date) {?>
@@ -467,6 +500,19 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             <h4 class="pagetitleh2"><?php echo $this->lang->line('parent_guardian_detail'); ?></h4>
 
                             <div class="around10">
+
+                            <div class="row">
+                                    <div class="col-md-12">
+                                        <!-- <div class="row">
+                                    <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="exampleInputEmail1"><?php echo $this->lang->line('Family Number'); ?></label><small class="req">*</small>
+                                                    <input id="family_number" name="family_number" placeholder="" type="number" class="form-control"  value="<?php echo set_value('family_number', $student['family_number']); ?>" required />
+                                                    <span class="text-danger"><?php echo form_error('family_number'); ?></span>
+                                                </div>
+                                            </div>
+                                            </div> -->
+
                                 <div class="row">
                                     <?php if ($sch_setting->father_name) {?>
                                         <div class="col-md-3">
@@ -564,6 +610,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             </div>
                                         </div> -->
                                         <div class="row">
+                                            
                                             <div class="col-md-6">
                                                 <div class="row">
                                                     <div class="col-md-6">
@@ -798,6 +845,15 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 </div>
                                             <?php }?>
 
+
+                                            <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Sort Code </label>
+                                                <input id="sort_code" name="sort_code" placeholder="" type="text" class="form-control"  value="<?php echo set_value('sort_code', $student['sort_code']); ?>" />
+                                                <span class="text-danger"><?php echo form_error('sort_code'); ?></span>
+                                            </div>
+                                        </div>
+
                                         </div>
                                     </div>
                                 </div>
@@ -814,7 +870,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label for="exampleInputEmail1"><?php echo "Is there any matter the institute should be aware of(such as special needs, allergies or dietary restrictions)?"; ?></label>
-                                                        <textarea id="issue" name="issue" placeholder=""  class="form-control" ><?php echo set_value('issue',$student['issue']); ?></textarea>
+                                                        <textarea id="issue" name="issue" placeholder=""  class="form-control" ><?php echo $student['issue']; ?></textarea>
                                                         <span class="text-danger"><?php echo form_error('issue'); ?></span>
                                                     </div>
                                                 </div>
@@ -859,22 +915,22 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             <div class="col-md-6">
                             <?php echo "I have collected:"; ?>
                                 <label  for="exampleInputEmail1"  class="checkbox-inline">
-                                    <input type="checkbox" class="checkbox" name="collect[]" value="Standing Order"  id="Standing Order"/> Standing Order<br>
+                                    <input type="checkbox" class="checkbox" name="collect[]" value="Standing Order"  id="Standing Order" <?php echo in_array('Standing Order', $collection_array) ? 'checked' : ''; ?>/> Standing Order<br>
                                     <span class="text-danger"><?php echo form_error('collect[]'); ?></span>
                                 </label>
 
                                 <label  for="exampleInputEmail1"  class="checkbox-inline">
-                                    <input type="checkbox" class="checkbox" name="collect[]" value="Admission Fee"  id="Admission Fee"/> Admission Fee<br>
+                                    <input type="checkbox" class="checkbox" name="collect[]" value="Admission Fee"  id="Admission Fee" <?php echo in_array('Admission Fee', $collection_array) ? 'checked' : ''; ?>/> Admission Fee<br>
                                     <span class="text-danger"><?php echo form_error('collect[]'); ?></span>
                                 </label>
 
                                 <label  for="exampleInputEmail1"  class="checkbox-inline">
-                                    <input type="checkbox" class="checkbox" name="collect[]" value="Test"  id="Test"/> Test<br>
+                                    <input type="checkbox" class="checkbox" name="collect[]" value="Test"  id="Test" <?php echo in_array('Test', $collection_array) ? 'checked' : ''; ?>/> Test<br>
                                     <span class="text-danger"><?php echo form_error('collect[]'); ?></span>
                                 </label>
 
                                 <label  for="exampleInputEmail1"  class="checkbox-inline">
-                                    <input type="checkbox" class="checkbox" name="collect[]" value="Application Form"  id="Application Form"/> Application Form<br>
+                                    <input type="checkbox" class="checkbox" name="collect[]" value="Application Form"  id="Application Form" <?php echo in_array('Application Form', $collection_array) ? 'checked' : ''; ?>/> Application Form<br>
                                     <span class="text-danger"><?php echo form_error('collect[]'); ?></span>
                                 </label>
                             </div>
@@ -933,6 +989,39 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
   <script type="text/javascript">
     $(document).ready(function () {
+
+        $(document).on('change keyup', '#family_number', function (e) {
+            var family_no = $(this).val();
+            $.ajax({
+                    type: "GET",
+                    url: base_url + "student/getFamilyData",
+                    data: {'family_no': family_no},
+                    dataType: "json",
+                //     beforeSend: function(){
+                //        $('#section_id').addClass('dropdownloading');
+                //    },
+                   success: function (data) {
+                    console.log(data.guardian_name)
+                    $('#guardian_name').val(data.guardian_name);
+                    $('#guardian_relation').val(data.guardian_relation);
+                    $('#guardian_phone').val(data.guardian_phone);
+                    $('#guardian_email').val(data.guardian_email);
+                    $('#guardian_name_2').val(data.guardian_name_2);
+                    $('#guardian_relation_2').val(data.guardian_relation_2);
+                    $('#guardian_phone_2').val(data.guardian_phone_2);
+                    $('#guardian_email_2').val(data.guardian_email_2);
+                  
+                  
+                },
+            //     complete: function(){
+            //       $('#section_id').removeClass('dropdownloading');
+            //   }
+          });
+           
+
+        });
+
+
         var date_format = '<?php echo $result = strtr($this->customlib->getSchoolDateFormat(), ['d' => 'dd', 'm' => 'mm', 'Y' => 'yyyy']) ?>';
         var class_id = $('#class_id').val();
         var section_id = '<?php echo set_value('section_id', $student['section_id']) ?>';

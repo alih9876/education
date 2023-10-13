@@ -42,7 +42,7 @@ class User_model extends MY_Model {
 				return false;
 
 			} else {
-				return $insert_id;
+				return $record_id;
 			}
     }
 
@@ -439,6 +439,17 @@ class User_model extends MY_Model {
         
         $sql = "SELECT users.* FROM `users` join students on students.parent_id = users.id WHERE students.id = " . $student_id;
         $query = $this->db->query($sql);
+        return $query->row_array();
+    }
+
+
+    public function getParentWithFamilyNumber($family_no = null)
+    {
+        $this->db->select('*')->from('users');
+        $this->db->where('users.family_number', $family_no);
+        $this->db->where('users.role', 'parent');
+        $this->db->order_by('users.id','desc');
+        $query = $this->db->get();
         return $query->row_array();
     }
 

@@ -2280,6 +2280,7 @@ public function create2($id){
                 'is_active'           => 'yes',
             );
             $house            = $this->input->post('house');
+            $family_number            = $this->input->post('family_number');
             $blood_group      = $this->input->post('blood_group');
             $measurement_date = $this->input->post('measure_date');
             $roll_no           = $this->input->post('roll_no');
@@ -2355,11 +2356,13 @@ public function create2($id){
 
                 $data_insert['email'] = $this->input->post('email');
             }
+            $data_insert['admission_date'] = date('Y-m-d');
+       
 
-            if (isset($admission_date)) {
+            // if (isset($admission_date)) {
 
-                $data_insert['admission_date'] = date('Y-m-d', $this->customlib->datetostrtotime($this->input->post('admission_date')));
-            }
+            //     $data_insert['admission_date'] = date('Y-m-d', $this->customlib->datetostrtotime($this->input->post('admission_date')));
+            // }
 
             if (isset($height)) {
 
@@ -2401,6 +2404,8 @@ public function create2($id){
                 $data_insert['mother_occupation'] = $this->input->post('mother_occupation');
             }
 
+         
+          
             $insert                            = true;
             $data_setting                      = array();
             $data_setting['id']                = $this->sch_setting_detail->id;
@@ -2436,6 +2441,50 @@ public function create2($id){
                 // if (!empty($custom_value_array)) {
                 //     $this->customfield_model->insertRecord($custom_value_array, $insert_id);
                 // }
+            
+                $check_parent_exists = $this->user_model->getParentWithFamilyNumber($family_number);
+                if($check_parent_exists == null){
+                 
+                    $parent_password = $this->role->get_random_password($chars_min = 6, $chars_max = 6, $use_upper_case = false, $include_numbers = true, $include_special_chars = false);
+                    $check_child_count=$this->student_model->getChildCountOfParent($family_number);
+                    $temp              = $insert_id;
+                    $data_parent_login = array(
+                        'username' => $this->parent_login_prefix . $insert_id,
+                        'name' => $this->input->post('guardian_name'),
+                        'password' => $parent_password,
+                        'user_id'  => $insert_id,
+                        'family_no'  => $family_number,
+                        'role'     => 'parent',
+                        'is_active'     => 'yes',
+                        'childs'   => $check_child_count,
+                    );
+                    // print_r($data_parent_login);
+                    // exit;
+                    $ins_id         = $this->user_model->add($data_parent_login);
+                   
+                }
+                else{
+                   
+                    $parent_id = $check_parent_exists['id'];
+                    $check_child_count=$this->student_model->getChildCountOfParent($family_number);
+                    $data_parent_login = array(
+                        'id' => $parent_id,
+                        'name' => $this->input->post('guardian_name'),
+                        'childs'   => $check_child_count,
+                    );
+                    $ins_id         = $this->user_model->add($data_parent_login);
+                }
+          
+                $update_student = array(
+                    'id'        => $insert_id,
+                    'parent_id' => $ins_id,
+                );
+
+                // print_r($update_student);
+                // exit;
+
+                $this->student_model->add($update_student);
+
                 $data_new = array(
                     'student_id'    => $insert_id,
                     'class_id'      => $class_id,
@@ -2672,6 +2721,16 @@ public function create2($id){
         $data['title']   = 'Edit Student';
         $data['id']      = $id;
         $student         = $this->student_model->get($id);
+        $student_collections = $student['documents'];
+        if($student_collections){
+            $collection_array = explode(',',$student_collections);
+        }
+        else{
+            $collection_array = [];  
+        }
+        $data['collection_array'] = $collection_array;
+        // print_r($collection_array);
+        // exit;
         $genderList      = $this->customlib->getGender();
         $data['student'] = $student;
 
@@ -2733,6 +2792,7 @@ public function create2($id){
         $this->form_validation->set_rules('father_pic', $this->lang->line('image'), 'callback_handle_father_upload');
         $this->form_validation->set_rules('mother_pic', $this->lang->line('image'), 'callback_handle_mother_upload');
         $this->form_validation->set_rules('guardian_pic', $this->lang->line('image'), 'callback_handle_guardian_upload');
+
         if ($this->form_validation->run() == false) {
             $this->load->view('layout/header', $data);
             $this->load->view('student/studentEdit', $data);
@@ -2798,19 +2858,20 @@ public function create2($id){
                 'ifsc_code'           => $this->input->post('ifsc_code'),
                 'guardian_occupation' => $this->input->post('guardian_occupation'),
                 'guardian_email'      => $this->input->post('guardian_email'),
-           
+                'time_fees_plan'      => $this->input->post('time_fees_plan'),
+                'waiting_status'      => $this->input->post('waiting_status'),
                 'guardian_email_2'      => $this->input->post('guardian_email_2'),
                 'gender'              => $this->input->post('gender'),
                 'guardian_name'       => $this->input->post('guardian_name'),
                 'guardian_relation'   => $this->input->post('guardian_relation'),
                 'guardian_phone'      => $this->input->post('guardian_phone'),
                 'guardian_address'    => $this->input->post('guardian_address'),
-
+                'sort_code'    => $this->input->post('sort_code'),
                 'guardian_name_2'       => $this->input->post('guardian_name_2'),
                 'guardian_relation_2'   => $this->input->post('guardian_relation_2'),
                 'guardian_phone_2'      => $this->input->post('guardian_phone_2'),
          
-
+                // 'family_number'       => $this->input->post('family_number'),
                 'vehroute_id'         => $vehroute_id,
                 'hostel_room_id'      => $hostel_room_id,
                 'note'                => $this->input->post('note'),
