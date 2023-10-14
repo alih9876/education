@@ -172,20 +172,20 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 </div>
                                             </div>
                                         <?php }if ($sch_setting->religion) {?>
-                                            <div class="col-md-2">
+                                            <!-- <div class="col-md-2">
                                                 <div class="form-group">
                                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('religion'); ?></label>
                                                     <input id="religion" name="religion" placeholder="" type="text" class="form-control"  value="<?php echo set_value('religion', $student['religion']); ?>" />
                                                     <span class="text-danger"><?php echo form_error('religion'); ?></span>
                                                 </div>
-                                            </div>
+                                            </div> -->
                                         <?php } if(empty($student['biometric_id'])):?>
-                                        <div class="col-md-2">
+                                        <!-- <div class="col-md-2">
                                             <div class="form-group">
                                                 <label for="generate_biometric">Generate Biometric ID</label>
                                                 <input id="generate_biometric" name="generate_biometric" placeholder="" type="checkbox" value="1" />
                                             </div>
-                                        </div>
+                                        </div> -->
                                     <?php endif; if ($sch_setting->cast) {?>
                                         <div class="col-md-2">
                                             <div class="form-group">

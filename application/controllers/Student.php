@@ -2899,7 +2899,7 @@ public function create2($id){
             $roll_no           = $this->input->post('roll_no');
             $lastname          = $this->input->post('lastname');
             $category_id       = $this->input->post('category_id');
-            $religion          = $this->input->post('religion');
+            // $religion          = $this->input->post('religion');
             $mobileno          = $this->input->post('mobileno');
             $email             = $this->input->post('email');
             $admission_date    = $this->input->post('admission_date');

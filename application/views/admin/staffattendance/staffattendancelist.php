@@ -183,7 +183,7 @@
                                     if ($resultlist[0]['staff_attendance_type_id'] != "") {
                                         if ($resultlist[0]['staff_attendance_type_id'] != 5) {
                                             ?>
-                                            <div class="alert alert-success"><?php echo $this->lang->line('attendance_already_submitted_you_can_edit_record'); ?></div>
+                                            <!-- <div class="alert alert-success"><?php echo $this->lang->line('attendance_already_submitted_you_can_edit_record'); ?></div> -->
                                             <?php
                                         } else {
                                             $checked = "checked='checked'";
@@ -202,13 +202,23 @@
                                     <?php echo $this->customlib->getCSRF(); ?>
                                     <div class="mailbox-controls">
                                         <span class="button-checkbox">
-                                            <button type="button" class="btn btn-sm btn-primary" data-color="primary"><?php echo $this->lang->line('mark_as_holiday'); ?></button>
+                                            <!-- <button type="button" class="btn btn-sm btn-primary" data-color="primary"><?php echo $this->lang->line('mark_as_holiday'); ?></button> -->
                                             <input type="checkbox" id="checkbox1" class="hidden" name="holiday" value="checked" <?php echo $checked; ?>/>
                                         </span>
                                         <div class="pull-right">
                                             <?php if ($this->rbac->hasPrivilege('staff_attendance', 'can_add')) { ?>
-                                                <button type="submit" name="search" value="saveattendence" class="btn btn-primary btn-sm pull-right checkbox-toggle"><i class="fa fa-save"></i> <?php echo $this->lang->line('save_attendance'); ?> </button>
-                                            <?php } ?>
+                                                <?php  if (!empty($resultlist)) { 
+                                                    if (!isset($msg)) {
+                                                        if ($resultlist[0]['staff_attendance_type_id'] != "") {
+                                                            if ($resultlist[0]['staff_attendance_type_id'] != 5) {
+                                                        ?>
+                                                <button disabled type="submit" name="search" value="saveattendence" class="btn btn-primary btn-sm pull-right checkbox-toggle"><i class="fa fa-save"></i> <?php echo $this->lang->line('save_attendance'); ?> </button>
+                                            <?php }
+                                            else{  ?>
+                                                <button type="submit" name="search" value="saveattendence" class="btn btn-primary btn-sm pull-right checkbox-toggle"><i class="fa fa-save"></i> <?php echo $this->lang->line('save_attendance'); ?> </button>   
+                                            
+                                        
+                                       <?php }}}}} ?>
                                         </div>
                                     </div>
                                     <input type="hidden" name="user_id" value="<?php echo $user_type_id; ?>">

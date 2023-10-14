@@ -828,7 +828,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                     <div class="staffprofile">
 
                                         <h5><?php echo $this->lang->line('total'); ?> <?php echo $this->lang->line('half_day'); ?></h5>
-                                     <h4><?php echo count($countAttendance['Half Day']); ?></h4>  
+                                     <h4><?php echo isset($countAttendance['Half Day'])? count($countAttendance['Half Day']) : 0; ?></h4>  
                                         <div class="icon">
                                             <i class="fa  fa-check-square-o"></i>
                                         </div>
