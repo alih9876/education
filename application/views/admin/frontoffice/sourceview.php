@@ -26,7 +26,11 @@
 
                         <form id="form1" action="<?php echo site_url('admin/source') ?>"   method="post" accept-charset="utf-8" enctype="multipart/form-data" >
                             <div class="box-body">                        
-                                <?php echo $this->session->flashdata('msg') ?>
+                            <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                                 <div class="form-group">
                                     <label for="pwd"><?php echo $this->lang->line('source'); ?></label> <small class="req"> *</small> 
                                     <input class="form-control" id="description" name="source"  value="<?php echo set_value('source'); ?>"/>

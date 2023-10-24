@@ -96,9 +96,11 @@
                         <div class="box-body">
                             <input type="hidden" name="id" value="<?php echo $result['id'] ?>">
                             <input type="hidden" name="top_menu" value="<?php echo $top_menu ?>">
-                            <?php if ($this->session->flashdata('msg')) { ?>
-                                <?php echo $this->session->flashdata('msg') ?>
-                            <?php } ?>
+                            <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                             <?php
                             if (isset($error_message)) {
                                 echo "<div class='alert alert-danger'>" . $error_message . "</div>";

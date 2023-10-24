@@ -116,8 +116,20 @@ if ($language_name != 'en') {
     <script src="<?php echo base_url() ?>backend/fullcalendar/dist/locale/<?php echo $language_name ?>.js"></script>
 <?php } ?>
 <script type="text/javascript">
+ $('.flash_message').delay(3000).fadeOut(300);
 
+//  $('.box-body').delay(3000).fadeOut(300);
     $(document).ready(function () {
+        $.ajax({
+        type: 'POST',
+        url: "<?php echo site_url("admin/admin/unsetFlashData/") ?>",
+        success: function(response) {
+          
+            // Flash data has been unset
+            // You can perform additional actions here if needed
+        }
+    });
+
 
 <?php
 if ($this->session->flashdata('success_msg')) {
@@ -140,6 +152,8 @@ if ($this->session->flashdata('success_msg')) {
 ?>
     });
 
+
+   
 
     function complete_event(id, status) {
 

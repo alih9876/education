@@ -24,7 +24,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         <div class="box-header with-border">
                             <h3 class="box-title"><i class="fa fa-search"></i>Student Waiting List</h3>
                         </div>
-                        <div class="box-body">
+                        <div class="box-body flash_message">
                             <?php if ($this->session->flashdata('msg')) { ?> <div class="alert alert-success">  <?php echo $this->session->flashdata('msg') ?> </div> <?php } ?>
                         </div>
                         

@@ -21,9 +21,11 @@
                     <div class="tab-content">
                         <div class="tab-pane active" id="tab_1-1">
                             <form action="<?php echo site_url('parent/parents/changepass') ?>"  id="passwordform" name="passwordform" method="post" data-parsley-validate="" class="form-horizontal form-label-left" novalidate="">
-                                <?php if ($this->session->flashdata('msg')) { ?>
-                                    <?php echo $this->session->flashdata('msg') ?>
-                                <?php } ?>                       
+                            <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>                  
                                 <?php
                                 if (isset($error_message)) {
                                     echo $error_message;

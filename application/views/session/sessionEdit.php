@@ -14,9 +14,11 @@
                         </div> 
                         <form action="<?php echo site_url("sessions/edit/" . $id) ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                             <div class="box-body">                          
-                                <?php if ($this->session->flashdata('msg')) { ?>
-                                    <?php echo $this->session->flashdata('msg') ?>
-                                <?php } ?>
+                            <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                                 <?php echo $this->customlib->getCSRF(); ?>
                                 <div class="form-group">
                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('session'); ?></label><small class="req"> *</small>
@@ -43,9 +45,11 @@
                         <h3 class="box-title titlefix"><?php echo $this->lang->line('session_list'); ?></h3>
                     </div>
                     <div class="box-body">
-                        <?php if ($this->session->flashdata('list_msg')) { ?>
-    <?php echo $this->session->flashdata('list_msg') ?>
-<?php } ?>
+                    <div class="flash_message">
+<?php if ($this->session->flashdata('list_msg')) {?>
+<?php echo $this->session->flashdata('list_msg') ?>
+<?php }?>
+                                        </div>
                         <div class="mailbox-messages">
                             <div class="download_label"><?php echo $this->lang->line('session_list'); ?></div>
                             <table class="table table-striped table-bordered table-hover example">

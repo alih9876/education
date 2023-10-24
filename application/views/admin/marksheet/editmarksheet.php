@@ -33,9 +33,11 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             <div class="box-body">
                                 <?php echo validation_errors(); ?>
                                 <input type="hidden" name="id" value="<?php echo $marksheet->id;?>">
-                                <?php if ($this->session->flashdata('msg')) { ?>
-                                    <?php echo $this->session->flashdata('msg') ?>
-                                <?php } ?>
+                                <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                                 <?php
                                 if (isset($error_message)) {
                                     echo "<div class='alert alert-danger'>" . $error_message . "</div>";

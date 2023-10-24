@@ -33,7 +33,11 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                        </div>
                     </div>
                     <div class="box-body">
-                        <?php if ($this->session->flashdata('msg')) { ?>  <?php echo $this->session->flashdata('msg') ?> <?php } ?>
+                    <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="row">

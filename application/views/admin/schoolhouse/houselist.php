@@ -25,18 +25,11 @@
                         ?>
                         <form id="form1" action="<?php echo $url ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                             <div class="box-body">
-                                <?php if ($this->session->flashdata('msg')) { 
-                                    $msg=$this->session->flashdata('msg');
-                                    ?>
-                                <script>
-                                     $(document).ready(function() {
-                                   // var msg='<?php echo $msg;?>';
-                                //alert(msg);
-                            
-                            });
-                                </script>
-                                    <?php echo $this->session->flashdata('msg') ?>
-                                <?php } ?>    
+                            <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                                 <?php echo $this->customlib->getCSRF(); ?>
                                 <div class="form-group">
                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('name'); ?></label> <small class="req"> *</small>

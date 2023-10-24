@@ -33,11 +33,11 @@
 
                     <form id="form1" action="<?php echo site_url('admin/enquiry/follow_up_edit/' . $id . "/" . $follow_up_data['id']) ?>"   method="post" >
                         <div class="box-body">
-                            <!-- <?php if ($this->session->flashdata('msg')) { ?>
-                                <?php echo $this->session->flashdata('msg') ?>
-                            <?php } ?>
-
-                            -->
+                        <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
 
                             <div class="form-group">
                                 <label for="exampleInputEmail1">Follow Up Date --r</label>

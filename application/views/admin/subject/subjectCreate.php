@@ -14,9 +14,11 @@
                     </div>                  
                     <form id="form1" action="<?php echo site_url('admin/subject/create') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                         <div class="box-body">
-                            <?php if ($this->session->flashdata('msg')) { ?>
-                                <?php echo $this->session->flashdata('msg') ?>
-                            <?php } ?>
+                        <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                             <?php echo $this->customlib->getCSRF(); ?>
                             <?php echo validation_errors(); ?>
                             <div class="form-group">

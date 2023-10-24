@@ -74,9 +74,11 @@
                         <div class="alert alert-warning">
                             To change language key phrases, go your language directory e.g. for English language go edit file  /application/language/English/app_files/system_lang.php
                         </div>
-                        <?php if ($this->session->flashdata('msg')) { ?>
-                            <?php echo $this->session->flashdata('msg') ?>
-                        <?php } ?>
+                        <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                         <div class="table-responsive mailbox-messages">
                             <table class="table table-hover table-striped">
                                 

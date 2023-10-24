@@ -17,14 +17,11 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                         <div class="box-body">
                             <div class="row">
 
-                                <?php
-                                if ($this->session->flashdata('msg')) {
-
-
-                                    echo $this->session->flashdata('msg');
-                                }
-                                ?>
-
+                            <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                                 <?php echo $this->customlib->getCSRF(); ?>
 
                                 <div class="col-md-4">

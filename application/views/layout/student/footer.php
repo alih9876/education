@@ -83,6 +83,7 @@
 
 
 <script type="text/javascript">
+     $('.flash_message').delay(3000).fadeOut(300);
 
     $("#frmclschg").on('submit', (function (e) {
         e.preventDefault();
@@ -163,6 +164,16 @@
 
 <script type="text/javascript">
     $(document).ready(function () {
+        $.ajax({
+        type: 'POST',
+        url: "<?php echo site_url("admin/admin/unsetFlashData/") ?>",
+        success: function(response) {
+          
+            // Flash data has been unset
+            // You can perform additional actions here if needed
+        }
+    });
+    
 <?php
 if ($this->session->flashdata('success_msg')) {
     ?>

@@ -26,9 +26,11 @@
 
                                 <div class="around10">
                                   
-                                    <?php if ($this->session->flashdata('msg')) { ?>
-                                        <?php echo $this->session->flashdata('msg') ?>
-                                    <?php } ?>  
+                                <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
 
                                     <?php if (isset($error_message)) {  ?>
                                     <div class="alert alert-warning"><?php echo $error_message; ?></div>

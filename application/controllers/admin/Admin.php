@@ -937,4 +937,12 @@ class Admin extends Admin_Controller
         redirect('admin/admin/backup');
     }
 
+
+    public function unsetFlashData() {
+        if(isset($_SESSION['msg'])){
+            unset($_SESSION['msg']);
+        }
+        // $this->session->unset_flashdata('msg');
+        echo "session data unset";
+    }
 }

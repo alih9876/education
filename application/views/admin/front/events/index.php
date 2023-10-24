@@ -35,9 +35,11 @@
                         </div>
                         <div class="mailbox-messages">
                           <div class="table-responsive">  
-                            <?php if ($this->session->flashdata('msg')) { ?>
-                                <?php echo $this->session->flashdata('msg') ?>
-                            <?php } ?>
+                          <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
 
                             <table class="table table-striped table-bordered table-hover example">
                                 <thead>

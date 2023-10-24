@@ -2309,7 +2309,12 @@ public function create2($id){
                 $data_insert['measurement_date'] = date('Y-m-d', $this->customlib->datetostrtotime($this->input->post('measure_date')));
             }
 
+            if(isset($collects)){
            $aa=implode(",",$collects);
+            }
+            else{
+                $aa = null;
+            }
         
        
             if ((isset($aa))) {
@@ -2453,7 +2458,7 @@ public function create2($id){
                         'name' => $this->input->post('guardian_name'),
                         'password' => $parent_password,
                         'user_id'  => $insert_id,
-                        'family_no'  => $family_number,
+                        'family_number'  => $family_number,
                         'role'     => 'parent',
                         'is_active'     => 'yes',
                         'childs'   => $check_child_count,
@@ -2648,6 +2653,7 @@ public function create2($id){
                 // }
 
                 $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('success_message') . '</div>');
+              
                 redirect('student/create');
             } else {
 

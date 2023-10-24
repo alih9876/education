@@ -21,12 +21,11 @@
                         <li class="pull-left header"> <?php echo $this->lang->line('print_headerfooter'); ?></li>
                     </ul>
                     <div class="tab-content">
-                        <?php if ($this->session->flashdata('msg')!='') { 
-                                    $msg=$this->session->flashdata('msg');
-                                    ?>
-                                
-                                    <?php echo $msg ?>
-                                <?php } ?>    
+                    <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                                 <?php echo $this->customlib->getCSRF(); ?>
                         <!-- /.tab-pane -->
                         <div class="tab-pane active" id="tab_3">

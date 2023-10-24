@@ -10,9 +10,11 @@
                 <div class="box box-primary">
                     <br/>
                     <form action="<?php echo site_url('admin/admin/changepass') ?>"  id="passwordform" name="passwordform" method="post" data-parsley-validate="" class="form-horizontal form-label-left" novalidate="">
-                        <?php if ($this->session->flashdata('msg')) { ?>
-                            <?php echo $this->session->flashdata('msg') ?>
-                        <?php } ?>                      
+                    <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>                
                         <?php
                         if (isset($error_message)) {
                             echo $error_message;

@@ -20,12 +20,11 @@
                        
                         <form id="form1" action="<?php echo base_url(); ?>admin/disable_reason/edit/<?php echo $id;?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                             <div class="box-body">
-                                <?php if ($this->session->flashdata('msg')) { 
-                                    $msg=$this->session->flashdata('msg');
-                                    ?>
-                                
-                                    <?php echo $this->session->flashdata('msg') ?>
-                                <?php } ?>    
+                            <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                                 <?php echo $this->customlib->getCSRF(); ?>
                                 <div class="row">
                                 <input type="hidden" id="reason_id"  name="reason_id">

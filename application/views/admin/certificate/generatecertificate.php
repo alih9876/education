@@ -11,9 +11,11 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
     </section>
     <!-- Main content -->
     <section class="content">
-        <?php if ($this->session->flashdata('msg')) { ?>
-            <?php echo $this->session->flashdata('msg') ?>
-        <?php } ?>  
+    <div class="flash_message">
+                                        <?php if ($this->session->flashdata('msg')) {?>
+                                            <?php echo $this->session->flashdata('msg') ?>
+                                        <?php }?>
+                                        </div>
         <div class="row">
             <div class="col-md-12">
                 <div class="box box-primary">

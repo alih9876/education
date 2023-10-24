@@ -16,9 +16,11 @@
                             <h3 class="box-title"><i class="fa fa-commenting-o"></i> <?php echo $this->lang->line('notification_setting'); ?></h3>
                         </div>
                         <div class="around10">
-                            <?php if ($this->session->flashdata('msg')) {?>
-                                <?php echo $this->session->flashdata('msg') ?>
-                            <?php }?>
+                        <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                         </div>
                         <!-- /.box-header -->
                         <div class="box-body ">

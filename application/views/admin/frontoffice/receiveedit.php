@@ -14,7 +14,11 @@
                         </div><!-- /.box-header -->
                         <form id="form1"  action="<?php echo site_url('admin/receive/editreceive/' . $receiveData['id']) ?>" method="post" accept-charset="utf-8" enctype="multipart/form-data" >
                             <div class="box-body">
-                                <?php echo $this->session->flashdata('msg') ?>
+                            <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                                 <div class="form-group">
                                     <label for="pwd"><?php echo $this->lang->line('from_title'); ?></label> <small class="req">*</small> 
                                     <input type="text" class="form-control" value="<?php echo set_value('to_title', $receiveData['from_title']); ?>" name="from_title">

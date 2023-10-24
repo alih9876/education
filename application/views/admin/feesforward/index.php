@@ -25,9 +25,11 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             <?php echo $this->customlib->getCSRF(); ?>
                             <div class="row">
                                 <div class="col-md-12">                                   
-                                    <?php if ($this->session->flashdata('msg')) { ?>
-                                        <?php echo $this->session->flashdata('msg') ?>
-                                    <?php } ?>
+                                <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                                 </div>
                                 <div class="col-md-6">                                   
                                     <div class="form-group">

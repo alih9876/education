@@ -107,9 +107,11 @@
                     <form id="form1" action="<?php echo site_url('admin/front/menus/additem/' . urlencode($result['slug'])); ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8">
                         <div class="box-body">
                             <input type="hidden" name="menu_id" value="<?php echo $result['id'] ?>">
-                            <?php if ($this->session->flashdata('msg')) { ?>
-                                <?php echo $this->session->flashdata('msg') ?>
-                            <?php } ?>
+                            <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                             <?php
                             if (isset($error_message)) {
                                 echo "<div class='alert alert-danger'>" . $error_message . "</div>";

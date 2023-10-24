@@ -23,9 +23,11 @@
 
                             <div class="around10">
                              <?php //echo validation_errors()?>
-                             <?php if ($this->session->flashdata('msg')) { ?>
-                                <?php echo $this->session->flashdata('msg') ?>
-                            <?php } ?>  
+                             <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                             <?php echo $this->customlib->getCSRF(); ?>
 
                             <div class="row">

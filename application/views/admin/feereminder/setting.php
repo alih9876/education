@@ -16,9 +16,11 @@
                             <h3 class="box-title"> <?php echo $this->lang->line('fees')." ".$this->lang->line('reminder'); ?></h3>
                         </div>
                        <div class="box-body">
-                            <?php if ($this->session->flashdata('msg')) {?>
-                                <?php echo $this->session->flashdata('msg') ?>
-                            <?php }?>
+                       <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                        
                         <!-- /.box-header -->
                         

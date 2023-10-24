@@ -12,9 +12,11 @@
                     </div>  
                     <form   id="topic_form" name="lesson_form" method="post" accept-charset="utf-8">
                         <div class="box-body">
-                            <?php if ($this->session->flashdata('msg')) { ?>
-                                <?php echo $this->session->flashdata('msg') ?>
-                            <?php } ?> 
+                        <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                             <?php echo $this->customlib->getCSRF(); ?>
                            <div class="form-group">
                                 <label><?php echo $this->lang->line('class'); ?></label><small class="req"> *</small>

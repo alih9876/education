@@ -16,9 +16,11 @@
                     </div>
                     <form action="<?php echo site_url('admin/mark/create') ?>"  method="post" accept-charset="utf-8" id="schedule-form">
                         <div class="box-body">
-                            <?php if ($this->session->flashdata('msg')) { ?>
-                                <?php echo $this->session->flashdata('msg') ?>
-                            <?php } ?>
+                        <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                             <div class="row">
                                 <input type="hidden" name="save_exam" value="search" >                               
                                 <?php echo $this->customlib->getCSRF(); ?>

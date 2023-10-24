@@ -24,9 +24,11 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                 <div class="tshadow mb25 bozero">
                                     <h3 class="pagetitleh2"> <?php echo $this->lang->line('edit'); ?> <?php echo $this->lang->line('student'); ?></h3>
                                     <div class="around10">
+                                        <div class="flash_message">
                                         <?php if ($this->session->flashdata('msg')) {?>
                                             <?php echo $this->session->flashdata('msg') ?>
                                         <?php }?>
+                                        </div>
                                         <?php echo $this->customlib->getCSRF(); ?>
                                         <input type="hidden" name="student_id" value="<?php echo set_value('id', $student['id']); ?>">
                                         <input type="hidden" name="sibling_name" value="<?php echo set_value('sibling_name', 0); ?>" id="sibling_name_next">

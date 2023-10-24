@@ -18,9 +18,11 @@
                  <div class="box-body">
                     <div class="row">
                         <div class="col-md-12">
-                            <?php if ($this->session->flashdata('msg')) { ?>
-                                <?php echo $this->session->flashdata('msg') ?>
-                            <?php } ?>
+                        <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                             <?php echo $this->customlib->getCSRF(); ?>
                         </div>
                         <div class="col-md-3 col-lg-3 col-sm-6">

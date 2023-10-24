@@ -12,7 +12,11 @@
                         <h3 class="box-title"><i class="fa fa-search"></i> <?php echo $this->lang->line('select_criteria'); ?></h3>
                     </div>
                     <div class="col-md-12">
-                        <?php echo $this->session->flashdata('msg') ?>
+                    <div class="flash_message">
+<?php if ($this->session->flashdata('msg')) {?>
+<?php echo $this->session->flashdata('msg') ?>
+<?php }?>
+                                        </div>
                     </div>
                     <form role="form" action="<?php echo site_url('admin/enquiry') ?>" method="post" class="">
                         <div class="box-body row">
