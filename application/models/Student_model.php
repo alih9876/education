@@ -1532,7 +1532,8 @@ public function search_alumniStudent($class_id = null, $section_id = null,$sessi
                 return false;
 
             } else {
-                return true;
+                // return true;
+                return $record_id;
             }
     }
 
@@ -2425,6 +2426,18 @@ public function search_alumniStudent($class_id = null, $section_id = null,$sessi
         $query = $this->db->get();
         return $query->row_array();
     }
+
+
+    public function get_family_count($family_no = null)
+    {
+        $this->db->select('*')->from('students');
+        $this->db->where('students.family_number', $family_no);
+        $this->db->order_by('students.id','desc');
+        $query = $this->db->get();
+        return $query->num_rows();
+        // return $query->row_array();
+    }
+
 
 
     public function getChildCountOfParent($family_no = null)

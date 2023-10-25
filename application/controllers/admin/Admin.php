@@ -519,9 +519,16 @@ class Admin extends Admin_Controller
     {
         $session       = $this->input->post('popup_session');
         $session_array = $this->session->has_userdata('session_array');
+        // print_r($session_array);
+        // exit;
         if ($session_array) {
             $this->session->unset_userdata('session_array');
         }
+        $data = array(
+            'id'                        => 1,
+            'session_id'           => $session,
+        );
+        $this->setting_model->add($data);
         $session       = $this->session_model->get($session);
         $session_array = array('session_id' => $session['id'], 'session' => $session['session']);
         $this->session->set_userdata('session_array', $session_array);

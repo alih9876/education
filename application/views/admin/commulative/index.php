@@ -24,7 +24,7 @@
 <?php if ($this->session->flashdata('msg')) {?>
 <?php echo $this->session->flashdata('msg') ?>
 <?php }?>
-                                        </div>
+                                    </div>
 
                             <?php echo $this->customlib->getCSRF(); ?>
                             <div class="row">

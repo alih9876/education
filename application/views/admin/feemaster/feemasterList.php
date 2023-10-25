@@ -209,9 +209,9 @@
                                                         }
                                                         if ($this->rbac->hasPrivilege('fees_master', 'can_delete')) {
                                                             ?>
-                                                            <a href="<?php echo base_url(); ?>admin/feemaster/delete/<?php echo $feetype_value->id ?>" data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                            <!-- <a href="<?php echo base_url(); ?>admin/feemaster/delete/<?php echo $feetype_value->id ?>" data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                                 <i class="fa fa-remove"></i>
-                                                            </a>
+                                                            </a> -->
                                                         <?php } ?>
 
                                                     </li>

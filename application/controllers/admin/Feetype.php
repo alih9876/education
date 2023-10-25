@@ -26,11 +26,11 @@ class Feetype extends Admin_Controller {
         );
         $this->form_validation->set_rules('name', $this->lang->line('name'), 'required');
         if ($this->form_validation->run() == FALSE) {
-            
+           
         } else {
             $data = array(
-                'type' => $this->input->post('name'),
-                'code' => $this->input->post('code'),
+                'type' =>  ucfirst($this->input->post('name')),
+                'code' =>  ucfirst($this->input->post('code')),
                 'description' => $this->input->post('description'),
             );
             $this->feetype_model->add($data);

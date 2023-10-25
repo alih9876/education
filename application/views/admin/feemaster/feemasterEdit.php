@@ -29,9 +29,10 @@
                                     <div class="col-md-12">
                                         <input type="hidden" name="id" value="<?php echo $feegroup_type->id; ?>">
                                         <div class="form-group">
-                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('fees_group'); ?></label><small class="req"> *</small>
-
-                                            <select autofocus="" id="fee_groups_id" name="fee_groups_id" class="form-control" >
+                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('fees_group'); ?></label><small class="req"> </small>
+                                            <input id="fee_groups_id" name="fee_groups_id" placeholder="" type="hidden" class="form-control"  value="<?php echo set_value('fee_groups_id',$feegroup_type->fee_groups_id); ?>" readonly="readonly" />
+                                            <input id="fee_groups_id_name" name="fee_groups_id_name" placeholder="" type="text" class="form-control"  value="<?php echo $fee_group_name; ?>" readonly="readonly" />
+                                            <!-- <select autofocus="" id="fee_groups_id" name="fee_groups_id" class="form-control" >
                                                 <option value=""><?php echo $this->lang->line('select'); ?></option>
                                                 <?php
                                                 foreach ($feegroupList as $feegroup) {
@@ -46,14 +47,15 @@
                                                     $count++;
                                                 }
                                                 ?>
-                                            </select>
+                                            </select> -->
                                             <span class="text-danger"><?php echo form_error('fee_groups_id'); ?></span>
                                         </div>
 
                                         <div class="form-group">
-                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('fees_type'); ?></label><small class="req"> *</small>
-
-                                            <select  id="feetype_id" name="feetype_id" class="form-control" >
+                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('fees_type'); ?></label><small class="req"> </small>
+                                            <input id="feetype_id" name="feetype_id" placeholder="" type="hidden" class="form-control"  value="<?php echo set_value('feetype_id',$feegroup_type->feetype_id); ?>" readonly="readonly" />
+                                            <input id="feetype_id_name" name="feetype_id_name" placeholder="" type="text" class="form-control"  value="<?php echo $feetype_name; ?>" readonly="readonly" />
+                                            <!-- <select disabled  id="feetype_id" name="feetype_id" class="form-control" >
                                                 <option value=""><?php echo $this->lang->line('select'); ?></option>
                                                 <?php
                                                 foreach ($feetypeList as $feetype) {
@@ -68,7 +70,7 @@
                                                     $count++;
                                                 }
                                                 ?>
-                                            </select>
+                                            </select> -->
                                             <span class="text-danger"><?php echo form_error('feetype_id'); ?></span>
                                         </div>
                                         <div class="form-group">
@@ -88,17 +90,17 @@
                                                     <div class="col-sm-4">
                                                         <label class="radio-inline">
 
-                                                            <input name="account_type" class="finetype" id="input-type-student" value="none" type="radio" <?php echo set_radio('account_type', 'none', (set_value('none', $feegroup_type->fine_type) == "none") ? TRUE : FALSE); ?>/><?php echo $this->lang->line('none')?>
+                                                            <input readonly name="account_type" class="finetype" id="input-type-student" value="none" type="radio" <?php echo set_radio('account_type', 'none', (set_value('none', $feegroup_type->fine_type) == "none") ? TRUE : FALSE); ?>/><?php echo $this->lang->line('none')?>
                                                         </label>
                                                     </div>
                                                     <div class="col-sm-4">
                                                         <label class="radio-inline">
-                                                            <input name="account_type" class="finetype" id="input-type-student" value="percentage" type="radio" <?php echo set_radio('account_type', 'percentage', (set_value('percentage', $feegroup_type->fine_type) == "percentage") ? TRUE : FALSE ); ?> /><?php echo $this->lang->line('percentage')?>
+                                                            <input readonly name="account_type" class="finetype" id="input-type-student" value="percentage" type="radio" <?php echo set_radio('account_type', 'percentage', (set_value('percentage', $feegroup_type->fine_type) == "percentage") ? TRUE : FALSE ); ?> /><?php echo $this->lang->line('percentage')?>
                                                         </label>
                                                     </div>
                                                     <div class="col-sm-4">
                                                         <label class="radio-inline">
-                                                            <input name="account_type" class="finetype" id="input-type-tutor" value="fix" type="radio"  <?php echo set_radio('account_type', 'fix', (set_value('fix', $feegroup_type->fine_type) == "fix") ? TRUE : FALSE); ?> /><?php echo $this->lang->line('fix')." ".$this->lang->line('amount')?>
+                                                            <input readonly name="account_type" class="finetype" id="input-type-tutor" value="fix" type="radio"  <?php echo set_radio('account_type', 'fix', (set_value('fix', $feegroup_type->fine_type) == "fix") ? TRUE : FALSE); ?> /><?php echo $this->lang->line('fix')." ".$this->lang->line('amount')?>
                                                         </label>
                                                     </div>
                                                 </div>
@@ -197,9 +199,9 @@
                                                         }
                                                         if ($this->rbac->hasPrivilege('fees_master', 'can_delete')) {
                                                             ?>
-                                                            <a data-placement="left" href="<?php echo base_url(); ?>admin/feemaster/delete/<?php echo $feetype_value->id ?>" data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
+                                                            <!-- <a data-placement="left" href="<?php echo base_url(); ?>admin/feemaster/delete/<?php echo $feetype_value->id ?>" data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                                                 <i class="fa fa-remove"></i>
-                                                            </a>
+                                                            </a> -->
                                                         <?php } ?>
 
                                                     </li>

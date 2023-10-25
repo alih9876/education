@@ -134,4 +134,21 @@ class Feegroup_model extends MY_Model {
         }
     }
 
+
+    function getActiveFeeGroups($session_id) {
+        $this->db->select('fee_groups.*')->from('fee_groups');
+        $this->db->join('fee_groups_feetype', 'fee_groups_feetype.fee_groups_id = fee_groups.id');
+        $this->db->where('fee_groups_feetype.session_id', $session_id);
+        $this->db->group_by('fee_groups_feetype.fee_groups_id');
+        $this->db->order_by('fee_groups.id');
+        $query = $this->db->get();
+        if ($query->num_rows() > 0) {
+            return $query->result_array();
+        } else {
+            return FALSE;
+        }
+    }
+
+
+
 }

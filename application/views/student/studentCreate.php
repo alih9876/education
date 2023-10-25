@@ -203,6 +203,39 @@
                                             <span class="text-danger"><?php echo form_error('waiting_status'); ?></span>
                                         </div>
                                     </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('Fee Group'); ?></label><small class="req"> *</small>
+                                            <select  id="fee_group_id" name="fee_group_id" class="form-control"  required>
+                                                <option value=""><?php echo $this->lang->line('select'); ?></option>
+                                                <?php
+                                                foreach ($feeGroupList as $feeGroup) {
+                                                    ?>
+                                                    <option value="<?php echo $feeGroup['id'] ?>"<?php if (set_value('fee_group_id') == $feeGroup['id']) {
+                                                        echo "selected=selected";
+                                                    }
+                                                    ?>><?php echo $feeGroup['name'] ?></option>
+                                                    <?php
+
+                                                }
+                                                ?>
+                                            </select>
+                                            <span class="text-danger"><?php echo form_error('fee_group_id'); ?></span>
+                                        </div>
+                                    </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                    <label for="exampleInputEmail1"><?php echo $this->lang->line('Fees For Current Month'); ?></label><small class="req"> *</small>
+                                    <br>
+                                    <label for="yes">Yes</label>
+                                            <input  type="radio" name="for_current_month" id="yes" value="yes">
+
+                                    <label for="no">No</label>
+                                            <input type="radio" name="for_current_month" id="no" value="no" checked>
+                                    </div>
+                                </div>
                                 </div>
                                 </div> 
                                 <!-- <div class="row">
@@ -396,9 +429,25 @@
                                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('Family Number'); ?></label><small class="req">*</small>
                                                     <input id="family_number" name="family_number" placeholder="" type="number" class="form-control"  value="<?php echo set_value('family_number'); ?>" required />
                                                     <span class="text-danger"><?php echo form_error('family_number'); ?></span>
-                                                </div>
+
+                                                </div>    
+                                            </div>
+
+
+
+
+                                            <div style="display:none" id="discount_box" class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="exampleInputEmail1"><?php echo $this->lang->line('Discount').'(%)'; ?></label><small class="req"></small>
+                                                    <input id="discount_value" name="discount_value" placeholder="" type="number" class="form-control"  value="<?php echo set_value('discount_value'); ?>"/>
+                                                    <span class="text-danger"><?php echo form_error('discount_value'); ?></span>
+
+                                                </div>  
                                             </div>
                                             </div>
+
+
+                                            
                                         <div class="row">
                                        
 
@@ -990,8 +1039,12 @@
                     $('#guardian_relation_2').val(data.guardian_relation_2);
                     $('#guardian_phone_2').val(data.guardian_phone_2);
                     $('#guardian_email_2').val(data.guardian_email_2);
-                  
-                  
+                    if(data.family_count == 2){
+                        $('#discount_box').css('display','block');
+                    }
+                    else{
+                        $('#discount_box').css('display','none');
+                    } 
                 },
             //     complete: function(){
             //       $('#section_id').removeClass('dropdownloading');

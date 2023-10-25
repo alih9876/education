@@ -2143,6 +2143,11 @@ public function create2($id){
         $userdata                   = $this->customlib->getUserData();
         $category                   = $this->category_model->get();
         $data['categorylist']       = $category;
+        $fee_groups                   = $this->feegroup_model->getActiveFeeGroups($session);
+        // print_r($fee_groups);
+        // exit;
+        $data['feeGroupList']       = $fee_groups;
+
         $houses                     = $this->student_model->gethouselist();
         $data['houses']             = $houses;
         $data["bloodgroup"]         = $this->blood_group;
@@ -2169,6 +2174,7 @@ public function create2($id){
         //$this->form_validation->set_rules('gender', $this->lang->line('gender'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('dob', $this->lang->line('date_of_birth'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('fee_group_id', $this->lang->line('Fee Group'), 'trim|required|xss_clean');
         //$this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
 
         // $this->form_validation->set_rules('rte', $this->lang->line('rtl'), 'trim|required|xss_clean');
@@ -2219,10 +2225,11 @@ public function create2($id){
                     $custom_value_array[] = $array_custom;
                 }
             }
-
             $class_id   = $this->input->post('class_id');
             $section_id = $this->input->post('section_id');
 
+
+         
             //$fees_discount = $this->input->post('fees_discount');
 
             //$vehroute_id    = $this->input->post('vehroute_id');
@@ -2508,7 +2515,26 @@ public function create2($id){
                 //     $this->db->where('id',$insert_id);
                 //     $this->db->update('students',['biometric_id'=>$bi]);
                 // }
-                $this->student_model->add_student_session($data_new);
+                $student_session_id=$this->student_model->add_student_session($data_new);
+
+                $fee_group_id = $this->input->post('fee_group_id');
+                $fee_session_group = $this->feesessiongroup_model->getFeeSessionGroupID($fee_group_id,$session);
+                if(!empty($fee_session_group)){
+                    $fee_session_group_id = $fee_session_group['id'];
+                    $insert_fee_array = array(
+                        'student_session_id'   => $student_session_id,
+                        'fee_session_group_id' => $fee_session_group_id,
+                    );
+                    $inserted_fee_id = $this->studentfeemaster_model->add($insert_fee_array);
+                }
+                // $discount_value = $this->input->post('discount_value');
+                // $for_current_month = $this->input->post('for_current_month');
+            
+                // $list = $this->feegrouptype_model->getFeesOfFeesGroup($fee_group_id, $session);
+                // print_r($list);
+                // exit;
+
+              
                 // $user_password      = $this->role->get_random_password($chars_min = 6, $chars_max = 6, $use_upper_case = false, $include_numbers = true, $include_special_chars = false);
 
                 // $sibling_id         = $this->input->post('sibling_id');
@@ -4324,6 +4350,9 @@ public function create2($id){
     public function getFamilyData(){
         $family_number = $this->input->get('family_no');
         $student_data      = $this->student_model->get_student_family_data($family_number);
+        $family_count      = $this->student_model->get_family_count($family_number);
+        // print_r($family_count);
+        // exit;
         $output_array = array();
         if($student_data){
             $output_array = [
@@ -4335,6 +4364,7 @@ public function create2($id){
                 'guardian_relation_2' => $student_data['guardian_relation_2'],
                 'guardian_phone_2' => $student_data['guardian_phone_2'],
                 'guardian_email_2' => $student_data['guardian_email_2'],
+                'family_count'=>$family_count
             ];
         }
         else{
@@ -4347,6 +4377,7 @@ public function create2($id){
                 'guardian_relation_2' => null,
                 'guardian_phone_2' => null,
                 'guardian_email_2' =>null,
+                'family_count'=>$family_count
             ];
         }
         echo json_encode($output_array);

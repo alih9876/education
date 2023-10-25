@@ -37,7 +37,37 @@ class Feemaster extends Admin_Controller {
             
         } else {
 
- 
+            $feetype_id = $this->input->post('feetype_id');
+            $feetype_info = $this->feetype_model->get($feetype_id);
+            if(!empty($feetype_info)){
+                $feetype_name = $feetype_info['type'];
+                if (preg_match('/\b(\w+)\b/', $feetype_name, $matches)) {
+                    $mon_Name = $matches[0];
+                   
+                }
+                else{
+                    $mon_Name = null; 
+                }
+            }
+            else{
+                $mon_Name = null;  
+            }
+          
+            if($mon_Name == "January" || $mon_Name == "February" || $mon_Name == "March" || $mon_Name == "April" || $mon_Name == "May" ||
+            $mon_Name == "June" || $mon_Name == "July" || $mon_Name == "August" || $mon_Name == "September" || $mon_Name == "October" ||
+            $mon_Name == "November" || $mon_Name == "December"){
+                $is_month = "yes";
+                $monthNumberWithLeadingZeros = date("m",strtotime($mon_Name));
+                // $date_month = DateTime::createFromFormat('F', $mon_Name);
+                // $monthNumberWithLeadingZeros = $date_month->format('m');
+
+               
+            }
+            else{
+                $is_month = "no";   
+                $monthNumberWithLeadingZeros = null;
+            }
+         
             $insert_array = array(
                 'fee_groups_id' => $this->input->post('fee_groups_id'),
                 'feetype_id' => $this->input->post('feetype_id'),
@@ -47,6 +77,9 @@ class Feemaster extends Admin_Controller {
                 'fine_type' => $this->input->post('account_type'),
                 'fine_percentage' => $this->input->post('fine_percentage'),
                 'fine_amount' => $this->input->post('fine_amount'),
+                'is_monthly' => $is_month,
+                'month_number' => $monthNumberWithLeadingZeros,
+
             );
             $feegroup_result = $this->feesessiongroup_model->add($insert_array);
             $this->session->set_flashdata('msg', '<div class="alert alert-success text-left">'.$this->lang->line('success_message').'</div>');
@@ -81,6 +114,16 @@ class Feemaster extends Admin_Controller {
         $this->session->set_userdata('sub_menu', 'admin/feemaster');
         $data['id'] = $id;
         $feegroup_type = $this->feegrouptype_model->get($id);
+        $fee_groups_id = $feegroup_type->fee_groups_id;
+        $feetype_id = $feegroup_type->feetype_id;
+        $feegroupdetail = $this->feegroup_model->get($fee_groups_id);
+        $feetypedetail = $this->feetype_model->get($feetype_id);
+        $fee_group_name = $feegroupdetail['name'];
+        $feetype_name = $feetypedetail['type'];
+        $data['feetype_name'] = $feetype_name;
+        $data['fee_group_name'] = $fee_group_name;
+        // print_r($feetype_name);
+        // exit;
         $data['feegroup_type'] = $feegroup_type;
 
         $feegroup = $this->feegroup_model->get();

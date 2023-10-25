@@ -158,4 +158,23 @@ class Feesessiongroup_model extends MY_Model {
         }
     }
 
+
+    public function getFeeSessionGroupID($id = null,$session_id = null) {
+        $this->db->select('fee_session_groups.*');
+        $this->db->from('fee_session_groups');
+        $this->db->where('fee_session_groups.session_id', $session_id);
+        if ($id != null) {
+            $this->db->where('fee_session_groups.fee_groups_id', $id);
+        }
+        $query = $this->db->get();
+
+        $result = $query->row_array();
+        // foreach ($result as $key => $value) {
+        //     $value->feetypes = $this->getfeeTypeByGroup($value->fee_groups_id, $value->id);
+        // }
+        return $result;
+    }
+
+
+
 }
