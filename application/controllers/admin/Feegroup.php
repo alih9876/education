@@ -27,9 +27,31 @@ class FeeGroup extends Admin_Controller {
         if ($this->form_validation->run() == FALSE) {
             
         } else {
+            $fee_group_name=ucfirst($this->input->post('name'));
+            if (preg_match('/\b(\w+)\b/', $fee_group_name, $matches)) {
+                $mon_Name = $matches[0];
+               
+            }
+            else{
+                $mon_Name = null; 
+            }
+            if($mon_Name == "January" || $mon_Name == "February" || $mon_Name == "March" || $mon_Name == "April" || $mon_Name == "May" ||
+            $mon_Name == "June" || $mon_Name == "July" || $mon_Name == "August" || $mon_Name == "September" || $mon_Name == "October" ||
+            $mon_Name == "November" || $mon_Name == "December" ||  $mon_Name == "Jan" ||  $mon_Name == "Feb" ||  $mon_Name == "Mar" ||
+            $mon_Name == "Apr" ||  $mon_Name == "Aug" ||  $mon_Name == "Sep" ||  $mon_Name == "Oct" ||  $mon_Name == "Nov" ||
+            $mon_Name == "Dec"){
+                $monthNumberWithLeadingZeros = date("m",strtotime($mon_Name)); 
+            }
+            else{
+                $monthNumberWithLeadingZeros = null;
+            }
+
+            // print_r( $monthNumberWithLeadingZeros);
+            // exit;
             $data = array(
                 'name' => $this->input->post('name'),
                 'description' => $this->input->post('description'),
+                'month_number' => $monthNumberWithLeadingZeros,
             );
             $this->feegroup_model->add($data);
             $this->session->set_flashdata('msg', '<div class="alert alert-success text-left">'.$this->lang->line('success_message').'</div>');

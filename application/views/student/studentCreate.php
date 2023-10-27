@@ -204,7 +204,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-3">
+                                    <!-- <div class="col-md-3">
                                         <div class="form-group">
                                             <label for="exampleInputEmail1"><?php echo $this->lang->line('Fee Group'); ?></label><small class="req"> *</small>
                                             <select  id="fee_group_id" name="fee_group_id" class="form-control"  required>
@@ -223,7 +223,7 @@
                                             </select>
                                             <span class="text-danger"><?php echo form_error('fee_group_id'); ?></span>
                                         </div>
-                                    </div>
+                                    </div> -->
 
                                 <div class="col-md-3">
                                     <div class="form-group">

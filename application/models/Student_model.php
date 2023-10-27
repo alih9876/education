@@ -170,7 +170,7 @@ $query = $this->db->query($sql);
         $this->db->join('users', 'users.user_id = students.id', 'left');
 
         $this->db->where('student_session.session_id', $this->current_session);
-        $this->db->where('users.role', 'student');
+        // $this->db->where('users.role', 'student');
  
         $this->db->where('student_session.id', $student_session_id);
       
@@ -765,8 +765,9 @@ public function search_alumniStudent($class_id = null, $section_id = null,$sessi
 
         $field_variable = implode(',', $field_var_array);
 
-        $this->db->select('classes.id AS `class_id`,student_session.id as student_session_id,students.id,classes.class,sections.id AS `section_id`,sections.section,students.id,students.admission_no , students.roll_no,students.biometric_id,students.admission_date,students.firstname,  students.lastname,students.image,    students.mobileno, students.email ,students.state ,   students.city , students.pincode ,     students.religion,     students.dob ,students.current_address,    students.permanent_address,IFNULL(students.category_id, 0) as `category_id`,IFNULL(categories.category, "") as `category`,students.adhar_no,students.samagra_id,students.bank_account_no,students.bank_name, students.ifsc_code , students.guardian_name , students.guardian_relation,students.guardian_phone,students.guardian_address,students.is_active ,students.created_at ,students.updated_at,students.father_name,students.app_key,students.parent_app_key,students.rte,students.gender,' . $field_variable)->from('students');
+        $this->db->select('classes.id AS `class_id`,users.name AS `user_name`,users.childs AS `total_students`,users.phone_number AS `user_number`,users.email AS `user_email`,students.family_number,student_session.id as student_session_id,students.id,classes.class,sections.id AS `section_id`,sections.section,students.id,students.admission_no , students.roll_no,students.biometric_id,students.admission_date,students.firstname,  students.lastname,students.image,    students.mobileno, students.email ,students.state ,   students.city , students.pincode ,     students.religion,     students.dob ,students.current_address,    students.permanent_address,IFNULL(students.category_id, 0) as `category_id`,IFNULL(categories.category, "") as `category`,students.adhar_no,students.samagra_id,students.bank_account_no,students.bank_name, students.ifsc_code , students.guardian_name , students.guardian_relation,students.guardian_phone,students.guardian_address,students.is_active ,students.created_at ,students.updated_at,students.father_name,students.app_key,students.parent_app_key,students.rte,students.gender,' . $field_variable)->from('students');
         $this->db->join('student_session', 'student_session.student_id = students.id');
+        $this->db->join('users', 'users.family_number = students.family_number');
         $this->db->join('classes', 'student_session.class_id = classes.id');
         $this->db->join('sections', 'sections.id = student_session.section_id');
         $this->db->join('categories', 'students.category_id = categories.id', 'left');
@@ -779,6 +780,7 @@ public function search_alumniStudent($class_id = null, $section_id = null,$sessi
             $this->db->where('student_session.section_id', $section_id);
         }
         //$this->db->order_by('students.id');
+        $this->db->group_by('students.family_number', 'asc');
         $this->db->order_by('students.admission_no', 'asc');
 
         $query = $this->db->get();

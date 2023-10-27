@@ -110,9 +110,9 @@
                                                 <?php
                                                 if ($this->rbac->hasPrivilege('fees_group', 'can_edit')) {
                                                     ?>
-                                                    <a data-placement="left" href="<?php echo base_url(); ?>admin/feegroup/edit/<?php echo $feegroup['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                                    <!-- <a data-placement="left" href="<?php echo base_url(); ?>admin/feegroup/edit/<?php echo $feegroup['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                                         <i class="fa fa-pencil"></i>
-                                                    </a>
+                                                    </a> -->
                                                 <?php } ?>
                                                 <?php
                                                 if ($this->rbac->hasPrivilege('fees_group', 'can_delete')) {

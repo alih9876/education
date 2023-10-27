@@ -411,7 +411,7 @@ class Studentfee extends Admin_Controller
 
     }
 
-    public function addfee($id)
+    public function addfee($id,$family_number = null)
     {
         if (!$this->rbac->hasPrivilege('collect_fees', 'can_add')) {
             access_denied();
@@ -422,6 +422,8 @@ class Studentfee extends Admin_Controller
 
         $student         = $this->student_model->getByStudentSession($id);
         $data['student'] = $student;
+        // print_r($student);
+        // exit;
 
         $student_due_fee = $this->studentfeemaster_model->getStudentFees($id);
 

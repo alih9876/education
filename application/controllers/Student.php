@@ -2143,10 +2143,7 @@ public function create2($id){
         $userdata                   = $this->customlib->getUserData();
         $category                   = $this->category_model->get();
         $data['categorylist']       = $category;
-        $fee_groups                   = $this->feegroup_model->getActiveFeeGroups($session);
-        // print_r($fee_groups);
-        // exit;
-        $data['feeGroupList']       = $fee_groups;
+        
 
         $houses                     = $this->student_model->gethouselist();
         $data['houses']             = $houses;
@@ -2174,7 +2171,7 @@ public function create2($id){
         //$this->form_validation->set_rules('gender', $this->lang->line('gender'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('dob', $this->lang->line('date_of_birth'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
-        $this->form_validation->set_rules('fee_group_id', $this->lang->line('Fee Group'), 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('fee_group_id', $this->lang->line('Fee Group'), 'trim|required|xss_clean');
         //$this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
 
         // $this->form_validation->set_rules('rte', $this->lang->line('rtl'), 'trim|required|xss_clean');
@@ -2416,6 +2413,12 @@ public function create2($id){
                 $data_insert['mother_occupation'] = $this->input->post('mother_occupation');
             }
 
+          
+     
+          
+    
+         
+            // $fee_group_id = $this->input->post('fee_group_id');
          
           
             $insert                            = true;
@@ -2463,6 +2466,8 @@ public function create2($id){
                     $data_parent_login = array(
                         'username' => $this->parent_login_prefix . $insert_id,
                         'name' => $this->input->post('guardian_name'),
+                        'phone_number' => $this->input->post('guardian_phone'),
+                        'email' => $this->input->post('guardian_email'),
                         'password' => $parent_password,
                         'user_id'  => $insert_id,
                         'family_number'  => $family_number,
@@ -2517,22 +2522,62 @@ public function create2($id){
                 // }
                 $student_session_id=$this->student_model->add_student_session($data_new);
 
-                $fee_group_id = $this->input->post('fee_group_id');
-                $fee_session_group = $this->feesessiongroup_model->getFeeSessionGroupID($fee_group_id,$session);
-                if(!empty($fee_session_group)){
-                    $fee_session_group_id = $fee_session_group['id'];
-                    $insert_fee_array = array(
-                        'student_session_id'   => $student_session_id,
-                        'fee_session_group_id' => $fee_session_group_id,
-                    );
-                    $inserted_fee_id = $this->studentfeemaster_model->add($insert_fee_array);
-                }
+               
                 // $discount_value = $this->input->post('discount_value');
-                // $for_current_month = $this->input->post('for_current_month');
-            
-                // $list = $this->feegrouptype_model->getFeesOfFeesGroup($fee_group_id, $session);
-                // print_r($list);
-                // exit;
+                $monthsArray = array();
+                $for_current_month = $this->input->post('for_current_month');
+                if($for_current_month == "no"){
+                    $session_detail                   = $this->session_model->get($session);
+                    $session_from = $session_detail['from'];
+                    $session_to = $session_detail['to'];
+                    if($session_from && $session_to){
+                        $month_number = date('n',strtotime('+1 month'));
+                        $month_date = date('Y-m-d',strtotime('+1 month'));
+                        $datetime1 = new DateTime($session_to);
+                        $datetime2 = new DateTime($month_date);
+                        $monthsArray = array();
+                        while ($datetime2 < $datetime1) {
+                            $monthsArray[] = $datetime2->format('n');
+                            $datetime2->modify('+1 month');
+                        }
+                    } 
+                }
+                else{
+                    $session_detail                   = $this->session_model->get($session);
+                    $session_from = $session_detail['from'];
+                    $session_to = $session_detail['to'];
+                    if($session_from && $session_to){
+                        $month_number = date('n');
+                        $month_date = date('Y-m-d');
+                        $datetime1 = new DateTime($session_to);
+                        $datetime2 = new DateTime($month_date);
+                        $monthsArray = array();
+                        while ($datetime2 < $datetime1) {
+                            $monthsArray[] = $datetime2->format('n');
+                            $datetime2->modify('+1 month');
+                        }
+                    }
+                  
+                }
+                if(!empty($monthsArray)){
+                    foreach ($monthsArray as $key => $month_number) {
+                        $fee_group                   = $this->feegroup_model->getActiveFeeGroups($session,$month_number);
+                        if($fee_group){
+                            $fee_group_id = $fee_group['id'];
+                            $fee_session_group = $this->feesessiongroup_model->getFeeSessionGroupID($fee_group_id,$session);
+                            if(!empty($fee_session_group)){
+                                $fee_session_group_id = $fee_session_group['id'];
+                                $insert_fee_array = array(
+                                    'student_session_id'   => $student_session_id,
+                                    'fee_session_group_id' => $fee_session_group_id,
+                                );
+                                $inserted_fee_id = $this->studentfeemaster_model->add($insert_fee_array);
+                            }
+                           
+                        }
+                     
+                    }
+                }
 
               
                 // $user_password      = $this->role->get_random_password($chars_min = 6, $chars_max = 6, $use_upper_case = false, $include_numbers = true, $include_special_chars = false);

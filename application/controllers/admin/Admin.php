@@ -507,8 +507,16 @@ class Admin extends Admin_Controller
             $data['sessionData'] = $this->session->userdata('session_array');
         } else {
             $setting = $this->setting_model->get();
-
-            $data['sessionData'] = array('session_id' => $setting[0]['session_id']);
+            $sessioninfo             = $this->session_model->get($setting[0]['session_id']);
+            if(!empty($sessioninfo)){
+                $session_from = $sessioninfo['from'];
+                $session_to = $sessioninfo['to'];
+            }
+            else{
+                $session_from = null;
+                $session_to = null; 
+            }
+            $data['sessionData'] = array('session_id' => $setting[0]['session_id'],'session_from'=>$session_from,'session_to'=>$session_to);
         }
 
         $data['sessionList'] = $session;
