@@ -150,8 +150,9 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 <td><?php echo $student['family_number']; ?></td>
                                               
                                              <td>
-                                                <a href="<?php echo base_url(); ?>student/view/<?php echo $student['id']; ?>"><?php echo $student['total_students']; ?>
-                                            </a>
+                                             <!-- <?php echo base_url(); ?>student/view/<?php echo $student['id']; ?> -->
+                                                <?php echo $student['total_students']; ?>
+                                            
                                         </td>
                                         <!-- <td><?php echo $student['class'] . "(" . $student['section'] . ")" ?></td> -->
                                         <?php if ($student['user_name']) {  ?>

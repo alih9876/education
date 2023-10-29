@@ -21,11 +21,11 @@ $language_name = $language["short_code"];
                         <ul class="nav nav-justified studenttaps">
                             <?php foreach ($class_section as $skey => $svalue) {
                                 ?>
-                                <li <?php
-                                if ($student["section_id"] == $svalue["section_id"]) {
-                                    echo "class='active'";
-                                }
-                                ?> ><a href="#section<?php echo $svalue["section_id"] ?>" data-toggle="tab"><?php print_r($svalue["section"]); ?></a></li>
+                                    <li <?php
+                                    if ($student["section_id"] == $svalue["section_id"]) {
+                                        echo "class='active'";
+                                    }
+                                    ?> ><a href="#section<?php echo $svalue["section_id"] ?>" data-toggle="tab"><?php print_r($svalue["section"]); ?></a></li>
                                 <?php } ?>
                         </ul>
                     </div>
@@ -33,25 +33,25 @@ $language_name = $language["short_code"];
                     <div class="tab-content">
                         <?php foreach ($class_section as $skey => $snvalue) {
                             ?>
-                            <div class="tab-pane <?php
-                            if ($student["section_id"] == $snvalue["section_id"]) {
-                                echo "active";
-                            }
-                            ?>" id="section<?php echo $snvalue["section_id"]; ?>">
-                                 <?php
-                                 foreach ($studentlistbysection as $stkey => $stvalue) {
-                                     if ($stvalue['section_id'] == $snvalue["section_id"]) {
-                                         ?>
-                                        <div class="studentname">
-                                            <a class="" href="<?php echo base_url() . "studentfee/addfee/" . $stvalue["id"] ?>">
-                                                <div class="icon"><img src="<?php echo base_url() . $stvalue["image"]; ?>" alt="User Image"></div>
-                                                <div class="student-tittle"><?php echo $stvalue["firstname"] . " " . $stvalue["lastname"]; ?></div></a>
-                                        </div>
-                                        <?php
-                                    }
+                                <div class="tab-pane <?php
+                                if ($student["section_id"] == $snvalue["section_id"]) {
+                                    echo "active";
                                 }
-                                ?>
-                            </div>
+                                ?>" id="section<?php echo $snvalue["section_id"]; ?>">
+                                     <?php
+                                     foreach ($studentlistbysection as $stkey => $stvalue) {
+                                         if ($stvalue['section_id'] == $snvalue["section_id"]) {
+                                             ?>
+                                                    <div class="studentname">
+                                                        <a class="" href="<?php echo base_url() . "studentfee/addfee/" . $stvalue["id"] ?>">
+                                                            <div class="icon"><img src="<?php echo base_url() . $stvalue["image"]; ?>" alt="User Image"></div>
+                                                            <div class="student-tittle"><?php echo $stvalue["firstname"] . " " . $stvalue["lastname"]; ?></div></a>
+                                                    </div>
+                                                    <?php
+                                         }
+                                     }
+                                     ?>
+                                </div>
                         <?php } ?>
                         <div class="tab-pane" id="sectionB">
                             <h3 class="control-sidebar-heading">Recent Activity 2</h3>
@@ -77,7 +77,8 @@ $language_name = $language["short_code"];
                     <div class="box-header">
                         <div class="row">
                             <div class="col-md-4">
-                                <h3 class="box-title"><?php echo $this->lang->line('student_fees'); ?></h3>
+                                <!-- <h3 class="box-title"><?php echo $this->lang->line('student_fees'); ?></h3> -->
+                                  <h3 class="box-title"><?php echo $this->lang->line('Family Fees'); ?></h3>
                             </div>
                             <div class="col-md-8">
                                 <div class="btn-group pull-right">
@@ -90,7 +91,11 @@ $language_name = $language["short_code"];
                     <div class="box-body" style="padding-top:0;">
                         <div class="row">
                             <div class="col-md-12">
+                            <?php foreach ($family_students as $key => $student) { ?>
                                 <div class="sfborder">
+																
+																	
+																
                                     <div class="col-md-2">
                                         <img width="115" height="115" class="round5" src="<?php
                                         if (!empty($student['image'])) {
@@ -100,7 +105,7 @@ $language_name = $language["short_code"];
                                         }
                                         ?>" alt="No Image">
                                     </div>
-
+																
                                     <div class="col-md-10">
                                         <div class="row">
                                             <table class="table table-striped mb0 font13">
@@ -113,20 +118,21 @@ $language_name = $language["short_code"];
                                                         <td class="bozero"><?php echo $student['class'] . " (" . $student['section'] . ")" ?> </td>
                                                     </tr>
                                                     <tr>
-                                                        <th><?php echo $this->lang->line('father_name'); ?></th>
-                                                        <td><?php echo $student['father_name']; ?></td>
-                                                        <th><?php echo $this->lang->line('admission_no'); ?></th>
+																											  <th><?php echo $this->lang->line('admission_no'); ?></th>
                                                         <td><?php echo $student['admission_no']; ?></td>
+                                                        <th><?php echo $this->lang->line('Parent Name'); ?></th>
+                                                        <td><?php echo $student['user_name']; ?></td>
+                                                      
                                                     </tr>
                                                     <tr>
-                                                        <th><?php echo $this->lang->line('mobile_no'); ?></th>
-                                                        <td><?php echo $student['mobileno']; ?></td>
-                                                        <th><?php echo $this->lang->line('roll_no'); ?></th>
-                                                        <td> <?php echo $student['roll_no']; ?>
+                                                        <th><?php echo $this->lang->line('Parent Number'); ?></th>
+                                                        <td><?php echo $student['user_number']; ?></td>
+                                                        <th><?php echo $this->lang->line('Parent Email'); ?></th>
+                                                        <td> <?php echo $student['user_email']; ?>
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <th><?php echo $this->lang->line('category'); ?></th>
+                                                        <!-- <th><?php echo $this->lang->line('category'); ?></th>
                                                         <td>
                                                             <?php
                                                             foreach ($categorylist as $value) {
@@ -135,12 +141,12 @@ $language_name = $language["short_code"];
                                                                 }
                                                             }
                                                             ?>
-                                                        </td>
-                                                        <?php 
-                            if ($sch_setting->rte) { ?> 
-                                                        <th><?php echo $this->lang->line('rte'); ?></th>
-                                                        <td><b class="text-danger"> <?php echo $student['rte']; ?> </b>
-                                                        </td>
+                                                        </td> -->
+                                                        <?php
+                                                        if ($sch_setting->rte) { ?> 
+                                                            <!-- <th><?php echo $this->lang->line('rte'); ?></th>
+                                                            <td><b class="text-danger"> <?php echo $student['rte']; ?> </b>
+                                                            </td> -->
                                                     <?php } ?>
                                                     </tr>
 
@@ -148,18 +154,24 @@ $language_name = $language["short_code"];
                                             </table>
                                         </div>
                                     </div>
-
+																
 
                                 </div></div>
+																
                             <div class="col-md-12">
                                 <div style="background: #dadada; height: 1px; width: 100%; clear: both; margin-bottom: 10px;"></div>
                             </div>
+												
                         </div>
+														<?php } ?>
+                                                        
+                                                        <br>
+                                                        <br>
                         <div class="row no-print">
                             <div class="col-md-12 mDMb10">
                                 <a href="#" class="btn btn-sm btn-info printSelected"><i class="fa fa-print"></i> <?php echo $this->lang->line('print_selected'); ?> </a>
 
-                                <button type="button" class="btn btn-sm btn-warning collectSelected" id="load" data-loading-text="<i class='fa fa-spinner fa-spin '></i> Please Wait.."><i class="fa fa-money"></i> <?php echo $this->lang->line('collect')." ".$this->lang->line('selected')?></button>
+                                <!-- <button type="button" class="btn btn-sm btn-warning collectSelected" id="load" data-loading-text="<i class='fa fa-spinner fa-spin '></i> Please Wait.."><i class="fa fa-money"></i> <?php echo $this->lang->line('collect') . " " . $this->lang->line('selected') ?></button> -->
 
                                 <span class="pull-right"><?php echo $this->lang->line('date'); ?>: <?php echo date($this->customlib->getSchoolDateFormat()); ?></span>
                             </div>
@@ -172,6 +184,7 @@ $language_name = $language["short_code"];
                                         <th style="width: 10px"><input type="checkbox" id="select_all"/></th>
                                         <th align="left"><?php echo $this->lang->line('fees_group'); ?></th>
                                         <th align="left"><?php echo $this->lang->line('fees_code'); ?></th>
+																				<!-- <th align="left"><?php echo $this->lang->line('Student Session ID'); ?></th> -->
                                         <th align="left" class="text text-left"><?php echo $this->lang->line('due_date'); ?></th>
                                         <th align="left" class="text text-left"><?php echo $this->lang->line('status'); ?></th>
                                         <th class="text text-right"><?php echo $this->lang->line('amount') ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
@@ -181,9 +194,9 @@ $language_name = $language["short_code"];
                                         <th class="text text-left"><?php echo $this->lang->line('mode'); ?></th>
                                         <th  class="text text-left"><?php echo $this->lang->line('date'); ?></th>
                                         <th class="text text-right" ><?php echo $this->lang->line('discount'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
-                                        <th class="text text-right"><?php echo $this->lang->line('fine'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
+                                        <!-- <th class="text text-right"><?php echo $this->lang->line('fine'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th> -->
                                         <th class="text text-right"><?php echo $this->lang->line('paid'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
-                                        <th class="text text-right"><?php echo $this->lang->line('balance'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
+                                        <!-- <th class="text text-right"><?php echo $this->lang->line('balance'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th> -->
                                         <th class="text text-right"><?php echo $this->lang->line('action'); ?></th>
 
                                     </tr>
@@ -197,195 +210,288 @@ $language_name = $language["short_code"];
                                     $total_discount_amount = 0;
                                     $total_balance_amount = 0;
                                     $alot_fee_discount = 0;
+                                    $count = 0;
+												// $student_session_ids = array();
+											$previous_fee_group_ids = array();
+																		// $this->amount_data = 0;
 
-                                    foreach ($student_due_fee as $key => $fee) {
-
+                                    foreach ($family_due_fee as $key => $fee) {
                                         foreach ($fee->fees as $fee_key => $fee_value) {
+                                            $temp_array = array();
+                                                $current_fee_session_group_id = $fee_value->fee_session_group_id;
+										        if(in_array($fee_value->fee_session_group_id,$previous_fee_group_ids)){
+													// $fee_value->amount += $fee_value->amount;		
+													continue;
+												}
+												else if(!in_array($fee_value->fee_session_group_id,$previous_fee_group_ids)){
+                                                      $fee_session_id_count = $fee_session_ids_count[$fee_value->fee_session_group_id];
+                                                    //   print_r($fee_session_id_count);
+                                                        $single_fee_value_amount = 	$fee_value->amount;
+														$fee_value->amount = $fee_value->amount *$fee_session_id_count;	
+                                                      						
+												}
+												$previous_fee_group_ids[] = $fee_value->fee_session_group_id;		
+                                                // echo $net_student_discount;
                                             $fee_paid = 0;
                                             $fee_discount = 0;
                                             $fee_fine = 0;
 
                                             if (!empty($fee_value->amount_detail)) {
                                                 $fee_deposits = json_decode(($fee_value->amount_detail));
-
                                                 foreach ($fee_deposits as $fee_deposits_key => $fee_deposits_value) {
+                                                
                                                     $fee_paid = $fee_paid + $fee_deposits_value->amount;
-                                                    $fee_discount = $fee_discount + $fee_deposits_value->amount_discount;
-                                                    $fee_fine = $fee_fine + $fee_deposits_value->amount_fine;
+                                                    $fee_paid = $fee_paid * $fee_session_id_count;
+                                                    
+                                                 
+                                                    if(isset($net_student_discount) && $net_student_discount>0){                   
+                                                        $temp2 = $net_student_discount/100;
+                                                        $original_amount2 = $fee_value->amount;
+                                                        $single_original_amount2 = $single_fee_value_amount;
+                                                        $discount_amount2 = $single_original_amount2 * $temp2;
+                                                        $net_amount2 =  $original_amount2 - $discount_amount2;
+                                                    }
+                                                    else{
+                                                        $discount_amount2 = 0; 
+                                                        if($original_amount2 && isset($original_amount2)){
+                                                        $net_amount2 = $original_amount2;
+                                                        }
+                                                        else{
+                                                        $net_amount2 = $fee_value->amount;    
+                                                        }
+                                                    }
+                                                    // echo  $fee_paid;
+                                                    // $fee_discount = $fee_discount + $fee_deposits_value->amount_discount;
+                                                    $fee_discount = $fee_discount + $discount_amount2;
+                                                    $fee_paid = $net_amount2;
+                                                    // $fee_discount = $fee_discount * $fee_session_id_count;
+                                                    // $fee_fine = $fee_fine + $fee_deposits_value->amount_fine;
+                                                    // $fee_fine = $fee_fine * $fee_session_id_count;
                                                 }
                                             }
+                                         
+
+											$updated_amount = $fee_value->amount;
+                                           
 
                                             $total_amount = $total_amount + $fee_value->amount;
                                             $total_discount_amount = $total_discount_amount + $fee_discount;
+                                            // $total_discount_amount = $discount_amount2;
                                             $total_deposite_amount = $total_deposite_amount + $fee_paid;
-                                            $total_fine_amount = $total_fine_amount + $fee_fine;
-                                            $feetype_balance = $fee_value->amount - ($fee_paid + $fee_discount);
-                                            $total_balance_amount = $total_balance_amount + $feetype_balance; 
+                                            // $total_fine_amount = $total_fine_amount + $fee_fine;
+                                            // $feetype_balance = $fee_value->amount - ($fee_paid + $fee_discount);
+																						$feetype_balance = $fee_value->amount - ($fee_paid + $fee_discount);
+                                            $total_balance_amount = $total_balance_amount + $feetype_balance;
+
+																					
                                             ?>
-                                            <?php
-                                            if ($feetype_balance > 0 && strtotime($fee_value->due_date) < strtotime(date('Y-m-d'))) {
-                                                ?>
-                                                <tr class="danger font12">
                                                     <?php
-                                                } else {
-                                                    ?>
-                                                <tr class="dark-gray">
-                                                    <?php
-                                                }
-                                                ?>
-                                                <td><input class="checkbox" type="checkbox" name="fee_checkbox" data-fee_master_id="<?php echo $fee_value->id ?>" data-fee_session_group_id="<?php echo $fee_value->fee_session_group_id ?>" data-fee_groups_feetype_id="<?php echo $fee_value->fee_groups_feetype_id ?>"></td>
-                                                <td align="left"><?php
-                                                    echo $fee_value->name;
-                                                    ?></td>
-                                                <td align="left"><?php echo $fee_value->code; ?></td>
-                                                <td align="left" class="text text-left">
-
-                                                    <?php
-                                                    if ($fee_value->due_date == "0000-00-00") {
-                                                        
+                                                    if ($feetype_balance > 0 && strtotime($fee_value->due_date) < strtotime(date('Y-m-d'))) {
+                                                        ?>
+                                                            <tr class="danger font12">
+                                                                <?php
                                                     } else {
-
-                                                        echo date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($fee_value->due_date));
+                                                        ?>
+                                                            <tr class="dark-gray">
+                                                                <?php
                                                     }
                                                     ?>
-                                                </td>
-                                                <td align="left" class="text text-left width85">
-                                                    <?php
-                                                    if ($feetype_balance == 0) {
-                                                        ?><span class="label label-success"><?php echo $this->lang->line('paid'); ?></span><?php
-                                                    } else if (!empty($fee_value->amount_detail)) {
-                                                        ?><span class="label label-warning"><?php echo $this->lang->line('partial'); ?></span><?php
-                                                    } else {
-                                                        ?><span class="label label-danger"><?php echo $this->lang->line('unpaid'); ?></span><?php
+                                                        <td><input class="checkbox" type="checkbox" name="fee_checkbox" data-fee_master_id="<?php echo $fee_value->id ?>" data-fee_session_group_id="<?php echo $fee_value->fee_session_group_id ?>" data-fee_groups_feetype_id="<?php echo $fee_value->fee_groups_feetype_id ?>"></td>
+                                                        <td align="left"><?php
+                                                        echo $fee_value->name;
+                                                        ?></td>
+                                                        <td align="left"><?php echo $fee_value->code; ?></td>
+																												<!-- <td align="left"><?php echo $fee_value->student_session_id; ?></td> -->
+                                                        <td align="left" class="text text-left">
+
+                                                            <?php
+                                                            if ($fee_value->due_date == "0000-00-00") {
+
+                                                            } else {
+
+                                                                echo date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($fee_value->due_date));
+                                                            }
+                                                            ?>
+                                                        </td>
+                                                        <td align="left" class="text text-left width85">
+                                                            <?php
+                                                            if ($feetype_balance == 0) {
+                                                                ?><span class="label label-success"><?php echo $this->lang->line('paid'); ?></span><?php
+                                                            } else if (!empty($fee_value->amount_detail)) {
+                                                                ?><span class="label label-warning"><?php echo $this->lang->line('partial'); ?></span><?php
+                                                            } else {
+                                                                ?><span class="label label-danger"><?php echo $this->lang->line('unpaid'); ?></span><?php
+                                                            }
+                                                            ?>
+
+                                                        </td>
+                                                        <td class="text text-right"><?php echo (number_format($fee_value->amount, 2, '.', '')) ?></td>
+																												<!-- <td class="text text-right"><?php echo (number_format($fee_value->amount * $family_count,2,'.','')); ?></td> -->
+
+                                                        <td class="text text-left"></td>
+                                                        <td class="text text-left"></td>
+                                                        <td class="text text-left"></td>
+                                                        <td class="text text-left"></td>
+                                                        <td class="text text-left"></td>
+                                                        <!-- <td class="text text-left"></td> -->
+                                                        <td class="text text-right"><?php
+                                                        
+                                                        echo (number_format($fee_discount, 2, '.', ''));
+                                                        ?></td>
+                                                        <!-- <td class="text text-right"><?php
+                                                        echo (number_format($fee_fine, 2, '.', ''));
+                                                        ?></td> -->
+                                                        <td class="text text-right"><?php
+                                                        echo (number_format($fee_paid, 2, '.', ''));
+                                                        ?></td>
+                                                        <!-- <td class="text text-right"><?php
+                                                        $display_none = "ss-none";
+                                                        if ($feetype_balance > 0) {
+                                                            $display_none = "";
+
+                                                            echo (number_format($feetype_balance, 2, '.', ''));
+                                                        }
+                                                        else{
+                                                            echo (number_format($feetype_balance, 2, '.', ''));
                                                         }
                                                         ?>
+                                                        </td> -->
+                                                        <td>
+																												<!-- data-student_session_id="<?php echo $fee->student_session_id; ?>" -->
+                                                            <div class="btn-group pull-right">
+                                                                <button type="button" data-student_session_id="<?php echo  $student_session_ids; ?>" data-student_fees_master_id="<?php echo $fee->id; ?>" data-fee_groups_feetype_id="<?php echo $fee_value->fee_groups_feetype_id; ?>"
+                                                                        data-amount = "<?php echo $fee_value->amount; ?>"
+                                                                        data-fee_session_group_id = "<?php echo $fee_value->fee_session_group_id; ?>"
+                                                                        data-group="<?php echo $fee_value->name; ?>"
+                                                                        data-type="<?php echo $fee_value->code; ?>"
+                                                                        class="btn btn-xs btn-default myCollectFeeBtn <?php echo $display_none; ?>"
+                                                                        title="<?php echo $this->lang->line('add_fees'); ?>" data-toggle="modal" data-target="#myFeesModal"
+                                                                        ><i class="fa fa-plus"></i></button>
 
-                                                </td>
-                                                <td class="text text-right"><?php echo $fee_value->amount; ?></td>
 
-                                                <td class="text text-left"></td>
-                                                <td class="text text-left"></td>
-                                                <td class="text text-left"></td>
-                                                <td class="text text-left"></td>
-                                                <td class="text text-left"></td>
-                                                <td class="text text-right"><?php 
-                                                    echo (number_format($fee_discount, 2, '.', ''));
-                                                    ?></td>
-                                                <td class="text text-right"><?php
-                                                    echo (number_format($fee_fine, 2, '.', ''));
-                                                    ?></td>
-                                                <td class="text text-right"><?php
-                                                    echo (number_format($fee_paid, 2, '.', ''));
-                                                    ?></td>
-                                                <td class="text text-right"><?php
-                                                    $display_none = "ss-none";
-                                                    if ($feetype_balance > 0) {
-                                                        $display_none = "";
+                                                                <button  class="btn btn-xs btn-default printInv" data-fee_master_id="<?php echo $fee_value->id ?>" data-fee_session_group_id="<?php echo $fee_value->fee_session_group_id ?>" data-fee_groups_feetype_id="<?php echo $fee_value->fee_groups_feetype_id ?>"
+                                                                         title="<?php echo $this->lang->line('print'); ?>"
+                                                                         ><i class="fa fa-print"></i> </button>
+                                                            </div>
+                                                        </td>
 
-                                                        echo (number_format($feetype_balance, 2, '.', ''));
+
+                                                    </tr>
+
+                                                    <?php
+                                                    if (!empty($fee_value->amount_detail)) {
+
+                                                        $fee_deposits = json_decode(($fee_value->amount_detail));
+
+                                                        foreach ($fee_deposits as $fee_deposits_key => $fee_deposits_value) {
+                                                            ?>
+                                                                    <tr class="white-td">
+                                                                        <td align="left"></td>
+                                                                        <td align="left"></td>
+                                                                        <td align="left"></td>
+                                                                        <td align="left"></td>
+                                                                        <td align="left"></td>
+                                                                        <td class="text-right"><img src="<?php echo base_url(); ?>backend/images/table-arrow.png" alt="" /></td>
+                                                                        <td class="text text-left">
+
+
+                                                                            <a href="#" data-toggle="popover" class="detail_popover" > <?php echo $fee_value->student_fees_deposite_id . "/" . $fee_deposits_value->inv_no; ?></a>
+                                                                            <div class="fee_detail_popover" style="display: none">
+                                                                                <?php
+                                                                                if ($fee_deposits_value->description == "") {
+                                                                                    ?>
+                                                                                        <p class="text text-danger"><?php echo $this->lang->line('no_description'); ?></p>
+                                                                                        <?php
+                                                                                } else {
+                                                                                    ?>
+                                                                                        <p class="text text-info"><?php echo $fee_deposits_value->description; ?></p>
+                                                                                        <?php
+                                                                                }
+                                                                                ?>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td class="text text-left">
+                                                                           <?php
+                                                                           if (isset($fee_deposits_value->fee_finalize) && $fee_deposits_value->fee_finalize == 0) {
+                                                                               echo "<span class=\"label label-danger\">Not Finalized</span>";
+                                                                           } else if (isset($fee_deposits_value->fee_finalize) && $fee_deposits_value->fee_finalize == 1) {
+                                                                               echo "<span class=\"label label-success\">Finalized</span>";
+                                                                           } else {
+                                                                               echo "";
+                                                                           } ?></a>
+                                                                        </td>
+                                                                        <td class="text text-left">
+                                                                           <?php
+                                                                           if (isset($fee_deposits_value->receipt_no)) {
+                                                                               echo $fee_deposits_value->receipt_no;
+                                                                           } else {
+                                                                               echo "";
+                                                                           } ?></a>
+                                                                            <div class="fee_detail_popover" style="display: none">
+                                                                                <?php
+                                                                                if ($fee_deposits_value->description == "") {
+                                                                                    ?>
+                                                                                        <p class="text text-danger"><?php echo $this->lang->line('no_description'); ?></p>
+                                                                                        <?php
+                                                                                } else {
+                                                                                    ?>
+                                                                                        <p class="text text-info"><?php echo $fee_deposits_value->description; ?></p>
+                                                                                        <?php
+                                                                                }
+                                                                                ?>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td class="text text-left"><?php
+
+                                                                        echo $this->lang->line(strtolower($fee_deposits_value->payment_mode)); ?></td>
+                                                                        <td class="text text-left">
+
+                                                                            <?php echo date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($fee_deposits_value->date)); ?>
+                                                                        </td>
+                                                                        <?php
+
+                                                                  //    echo $net_student_discount;
+                                                                                if(isset( $net_student_discount) && $net_student_discount>0){
+                                                                                    $temp = $net_student_discount/100;
+                                                                                    $original_amount = $fee_value->amount;
+                                                                                    $single_original_amount = $single_fee_value_amount;
+                                                                                    $discount_amount = $single_original_amount * $temp;
+                                                                                    $net_amount =  $original_amount - $discount_amount;
+                                                                                }
+                                                                                else{
+                                                                                    $discount_amount = 0; 
+                                                                                    if($original_amount && isset($original_amount)){
+                                                                                    $net_amount = $original_amount;
+                                                                                    }
+                                                                                    else{
+                                                                                    $net_amount = $fee_value->amount;  
+                                                                                    }
+                                                                                }
+                                                                              
+                                                                        ?>
+                                                                        <!-- <td class="text text-right"><?php echo (number_format($fee_deposits_value->amount_discount, 2, '.', '')); ?></td> -->
+                                                                        <td class="text text-right"><?php echo (number_format($discount_amount, 2, '.', '')); ?></td>
+                                                                        <!-- <td class="text text-right"><?php echo (number_format($fee_deposits_value->amount * $fee_session_id_count , 2, '.', '')); ?></td> -->
+                                                                        <td class="text text-right"><?php echo (number_format($net_amount , 2, '.', '')); ?></td>
+                                                                        <!-- <td class="text text-right"><?php echo (number_format($feetype_balance, 2, '.', '')); ?></td> -->
+                                                                        <td></td>
+                                                                        <td class="text text-right">
+                                                                            <div class="btn-group pull-right">
+
+                                                                                <?php if ($this->rbac->hasPrivilege('collect_fees', 'can_delete')) { ?>
+                                                                                        <!-- <button class="btn btn-default btn-xs" data-invoiceno="<?php echo $fee_value->student_fees_deposite_id . "/" . $fee_deposits_value->inv_no; ?>" data-main_invoice="<?php echo $fee_value->student_fees_deposite_id ?>" data-sub_invoice="<?php echo $fee_deposits_value->inv_no ?>" data-toggle="modal" data-target="#confirm-delete" title="<?php echo $this->lang->line('revert'); ?>">
+                                                                                            <i class="fa fa-undo"> </i>
+                                                                                        </button> -->
+                                                                                <?php } ?>
+                                                                                <button  class="btn btn-xs btn-default printDoc" data-main_invoice="<?php echo $fee_value->student_fees_deposite_id ?>" data-sub_invoice="<?php echo $fee_deposits_value->inv_no ?>"  title="<?php echo $this->lang->line('print'); ?>"><i class="fa fa-print"></i> </button>
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <?php
+                                                        }
                                                     }
                                                     ?>
-                                                </td>
-                                                <td>
-                                                    <div class="btn-group pull-right">
-                                                        <button type="button" data-student_session_id="<?php echo $fee->student_session_id; ?>" data-student_fees_master_id="<?php echo $fee->id; ?>" data-fee_groups_feetype_id="<?php echo $fee_value->fee_groups_feetype_id; ?>"
-                                                                data-group="<?php echo $fee_value->name; ?>"
-                                                                data-type="<?php echo $fee_value->code; ?>"
-                                                                class="btn btn-xs btn-default myCollectFeeBtn <?php echo $display_none; ?>"
-                                                                title="<?php echo $this->lang->line('add_fees'); ?>" data-toggle="modal" data-target="#myFeesModal"
-                                                                ><i class="fa fa-plus"></i></button>
-
-
-                                                        <button  class="btn btn-xs btn-default printInv" data-fee_master_id="<?php echo $fee_value->id ?>" data-fee_session_group_id="<?php echo $fee_value->fee_session_group_id ?>" data-fee_groups_feetype_id="<?php echo $fee_value->fee_groups_feetype_id ?>"
-                                                                 title="<?php echo $this->lang->line('print'); ?>"
-                                                                 ><i class="fa fa-print"></i> </button>
-                                                    </div>
-                                                </td>
-
-
-                                            </tr>
-
-                                            <?php
-                                            if (!empty($fee_value->amount_detail)) {
-
-                                                $fee_deposits = json_decode(($fee_value->amount_detail));
-
-                                                foreach ($fee_deposits as $fee_deposits_key => $fee_deposits_value) {
-                                                    ?>
-                                                    <tr class="white-td">
-                                                        <td align="left"></td>
-                                                        <td align="left"></td>
-                                                        <td align="left"></td>
-                                                        <td align="left"></td>
-                                                        <td align="left"></td>
-                                                        <td class="text-right"><img src="<?php echo base_url(); ?>backend/images/table-arrow.png" alt="" /></td>
-                                                        <td class="text text-left">
-
-
-                                                            <a href="#" data-toggle="popover" class="detail_popover" > <?php echo $fee_value->student_fees_deposite_id . "/" . $fee_deposits_value->inv_no; ?></a>
-                                                            <div class="fee_detail_popover" style="display: none">
-                                                                <?php
-                                                                if ($fee_deposits_value->description == "") {
-                                                                    ?>
-                                                                    <p class="text text-danger"><?php echo $this->lang->line('no_description'); ?></p>
-                                                                    <?php
-                                                                } else {
-                                                                    ?>
-                                                                    <p class="text text-info"><?php echo $fee_deposits_value->description; ?></p>
-                                                                    <?php
-                                                                }
-                                                                ?>
-                                                            </div>
-                                                        </td>
-                                                        <td class="text text-left">
-                                                           <?php 
-                                                            if (isset($fee_deposits_value->fee_finalize) && $fee_deposits_value->fee_finalize==0) {echo "<span class=\"label label-danger\">Not Finalized</span>"; }else if(isset($fee_deposits_value->fee_finalize) && $fee_deposits_value->fee_finalize==1){ echo "<span class=\"label label-success\">Finalized</span>";}else{echo ""; } ?></a>
-                                                        </td>
-                                                        <td class="text text-left">
-                                                           <?php 
-                                                            if (isset($fee_deposits_value->receipt_no)) {echo $fee_deposits_value->receipt_no; }else{echo ""; } ?></a>
-                                                            <div class="fee_detail_popover" style="display: none">
-                                                                <?php
-                                                                if ($fee_deposits_value->description == "") {
-                                                                    ?>
-                                                                    <p class="text text-danger"><?php echo $this->lang->line('no_description'); ?></p>
-                                                                    <?php
-                                                                } else {
-                                                                    ?>
-                                                                    <p class="text text-info"><?php echo $fee_deposits_value->description; ?></p>
-                                                                    <?php
-                                                                }
-                                                                ?>
-                                                            </div>
-                                                        </td>
-                                                        <td class="text text-left"><?php 
-
-                                                        echo $this->lang->line(strtolower($fee_deposits_value->payment_mode)); ?></td>
-                                                        <td class="text text-left">
-
-                                                            <?php echo date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($fee_deposits_value->date)); ?>
-                                                        </td>
-                                                        <td class="text text-right"><?php echo (number_format($fee_deposits_value->amount_discount, 2, '.', '')); ?></td>
-                                                        <td class="text text-right"><?php echo (number_format($fee_deposits_value->amount_fine, 2, '.', '')); ?></td>
-                                                        <td class="text text-right"><?php echo (number_format($fee_deposits_value->amount, 2, '.', '')); ?></td>
-                                                        <td></td>
-                                                        <td class="text text-right">
-                                                            <div class="btn-group pull-right">
-
-                                                                <?php if ($this->rbac->hasPrivilege('collect_fees', 'can_delete')) { ?>
-                                                                    <button class="btn btn-default btn-xs" data-invoiceno="<?php echo $fee_value->student_fees_deposite_id . "/" . $fee_deposits_value->inv_no; ?>" data-main_invoice="<?php echo $fee_value->student_fees_deposite_id ?>" data-sub_invoice="<?php echo $fee_deposits_value->inv_no ?>" data-toggle="modal" data-target="#confirm-delete" title="<?php echo $this->lang->line('revert'); ?>">
-                                                                        <i class="fa fa-undo"> </i>
-                                                                    </button>
-                                                                <?php } ?>
-                                                                <button  class="btn btn-xs btn-default printDoc" data-main_invoice="<?php echo $fee_value->student_fees_deposite_id ?>" data-sub_invoice="<?php echo $fee_deposits_value->inv_no ?>"  title="<?php echo $this->lang->line('print'); ?>"><i class="fa fa-print"></i> </button>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
                                                     <?php
-                                                }
-                                            }
-                                            ?>
-                                            <?php
                                         }
                                     }
                                     ?>
@@ -394,112 +500,116 @@ $language_name = $language["short_code"];
 
                                         foreach ($student_discount_fee as $discount_key => $discount_value) {
                                             ?>
-                                            <tr class="dark-light">
-                                                <td></td>
-                                                <td align="left"> <?php echo $this->lang->line('discount'); ?> </td>
-                                                <td align="left">
-                                                    <?php echo $discount_value['code']; ?>
-                                                </td>
-                                                <td align="left"></td>
-                                                <td align="left" class="text text-left">
-                                                    <?php
-                                                    if ($discount_value['status'] == "applied") {
-                                                        ?>
-                                                        <a href="#" data-toggle="popover" class="detail_popover" >
-
-                                                            <?php echo $this->lang->line('discount_of') . " " . $currency_symbol . $discount_value['amount'] . " " . $this->lang->line($discount_value['status']) . " : " . $discount_value['payment_id']; ?>
-
-                                                        </a>
-                                                        <div class="fee_detail_popover" style="display: none">
+                                                    <tr class="dark-light">
+                                                        <td></td>
+                                                        <td align="left"> <?php echo $this->lang->line('discount'); ?> </td>
+                                                        <td align="left">
+                                                            <?php echo $discount_value['code']; ?>
+                                                        </td>
+                                                        <td align="left"></td>
+                                                        <td align="left" class="text text-left">
                                                             <?php
-                                                            if ($discount_value['student_fees_discount_description'] == "") {
+                                                            if ($discount_value['status'] == "applied") {
                                                                 ?>
-                                                                <p class="text text-danger"><?php echo $this->lang->line('no_description'); ?></p>
-                                                                <?php
+                                                                    <a href="#" data-toggle="popover" class="detail_popover" >
+
+                                                                        <?php echo $this->lang->line('discount_of') . " " . $currency_symbol . $discount_value['amount'] . " " . $this->lang->line($discount_value['status']) . " : " . $discount_value['payment_id']; ?>
+
+                                                                    </a>
+                                                                    <div class="fee_detail_popover" style="display: none">
+                                                                        <?php
+                                                                        if ($discount_value['student_fees_discount_description'] == "") {
+                                                                            ?>
+                                                                                <p class="text text-danger"><?php echo $this->lang->line('no_description'); ?></p>
+                                                                                <?php
+                                                                        } else {
+                                                                            ?>
+                                                                                <p class="text text-danger"><?php echo $discount_value['student_fees_discount_description'] ?></p>
+                                                                                <?php
+                                                                        }
+                                                                        ?>
+
+                                                                    </div>
+                                                                    <?php
                                                             } else {
+                                                                echo '<p class="text text-danger">' . $this->lang->line('discount_of') . " " . $currency_symbol . $discount_value['amount'] . " " . $this->lang->line($discount_value['status']);
+                                                            }
+                                                            ?>
+
+                                                        </td>
+                                                        <td></td>
+                                                        <td class="text text-left"></td>
+                                                        <td class="text text-left"></td>
+                                                        <td class="text text-left"></td>
+                                                        <td class="text text-left"></td>
+                                                        <td  class="text text-right">
+                                                            <?php
+                                                            $alot_fee_discount = $alot_fee_discount;
+                                                            ?>
+                                                        </td>
+                                                        <td></td>
+                                                        <td></td>
+                                                        <td></td>
+                                                        <td>
+                                                            <div class="btn-group pull-right">
+                                                                <?php
+                                                                if ($discount_value['status'] == "applied") {
+                                                                    ?>
+
+                                                                        <?php if ($this->rbac->hasPrivilege('collect_fees', 'can_delete')) { ?>
+                                                                                <button class="btn btn-default btn-xs" data-discounttitle="<?php echo $discount_value['code']; ?>" data-discountid="<?php echo $discount_value['id']; ?>" data-toggle="modal" data-target="#confirm-discountdelete" title="<?php echo $this->lang->line('revert'); ?>">
+                                                                                    <i class="fa fa-undo"> </i>
+                                                                                </button>
+                                                                                <?php
+                                                                        }
+                                                                }
                                                                 ?>
-                                                                <p class="text text-danger"><?php echo $discount_value['student_fees_discount_description'] ?></p>
-                                                                <?php
-                                                            }
-                                                            ?>
 
-                                                        </div>
-                                                        <?php
-                                                    } else {
-                                                        echo '<p class="text text-danger">' . $this->lang->line('discount_of') . " " . $currency_symbol . $discount_value['amount'] . " " . $this->lang->line($discount_value['status']);
-                                                    }
-                                                    ?>
-
-                                                </td>
-                                                <td></td>
-                                                <td class="text text-left"></td>
-                                                <td class="text text-left"></td>
-                                                <td class="text text-left"></td>
-                                                <td  class="text text-right">
-                                                    <?php
-                                                    $alot_fee_discount = $alot_fee_discount;
-                                                    ?>
-                                                </td>
-                                                <td></td>
-                                                <td></td>
-                                                <td></td>
-                                                <td>
-                                                    <div class="btn-group pull-right">
-                                                        <?php
-                                                        if ($discount_value['status'] == "applied") {
-                                                            ?>
-
-                                                            <?php if ($this->rbac->hasPrivilege('collect_fees', 'can_delete')) { ?>
-                                                                <button class="btn btn-default btn-xs" data-discounttitle="<?php echo $discount_value['code']; ?>" data-discountid="<?php echo $discount_value['id']; ?>" data-toggle="modal" data-target="#confirm-discountdelete" title="<?php echo $this->lang->line('revert'); ?>">
-                                                                    <i class="fa fa-undo"> </i>
+                                                                <button type="button" data-modal_title="<?php echo $this->lang->line('discount') . " : " . $discount_value['code']; ?>" data-student_fees_discount_id="<?php echo $discount_value['id']; ?>"
+                                                                        class="btn btn-xs btn-default applydiscount"
+                                                                        title="<?php echo $this->lang->line('apply_discount'); ?>"
+                                                                        ><i class="fa fa-check"></i>
                                                                 </button>
-                                                                <?php
-                                                            }
-                                                        }
-                                                        ?>
 
-                                                        <button type="button" data-modal_title="<?php echo $this->lang->line('discount') . " : " . $discount_value['code']; ?>" data-student_fees_discount_id="<?php echo $discount_value['id']; ?>"
-                                                                class="btn btn-xs btn-default applydiscount"
-                                                                title="<?php echo $this->lang->line('apply_discount'); ?>"
-                                                                ><i class="fa fa-check"></i>
-                                                        </button>
-
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                            <?php
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <?php
                                         }
                                     }
                                     ?>
 
 
                                     <tr class="box box-solid total-bg">
-                                        <td align="left" ></td>
+                                        <!-- <td align="left" ></td> -->
                                         <td align="left" ></td>
                                         <td align="left" ></td>
                                         <td align="left" ></td>
                                         <td align="left" ></td>
                                         <td align="left" class="text text-left" ><?php echo $this->lang->line('grand_total'); ?></td>
                                         <td class="text text-right"><?php
-                                            echo ($currency_symbol . number_format($total_amount, 2, '.', ''));
-                                            ?></td>
-                                        <td class="text text-left"></td>
-                                        <td class="text text-left"></td>
+                                        echo ($currency_symbol . number_format($total_amount, 2, '.', ''));
+                                        ?></td>
+                                        <!-- <td class="text text-left"></td>
+                                        <td class="text text-left"></td> -->
                                         <td align="left" ></td>
                                         <td class="text text-left"></td>
-
+                                        <td align="left" ></td>
+                                        <td align="left" ></td>
+                                        <td align="left" ></td>
+                                        <!-- <td align="left" ></td> -->
                                         <td class="text text-right"><?php
-                                            echo ($currency_symbol . number_format($total_discount_amount + $alot_fee_discount, 2, '.', ''));
-                                            ?></td>
+                                        echo ($currency_symbol . number_format($total_discount_amount + $alot_fee_discount, 2, '.', ''));
+                                        ?></td>
+                                        <!-- <td class="text text-right"><?php
+                                        echo ($currency_symbol . number_format($total_fine_amount, 2, '.', ''));
+                                        ?></td> -->
                                         <td class="text text-right"><?php
-                                            echo ($currency_symbol . number_format($total_fine_amount, 2, '.', ''));
-                                            ?></td>
-                                        <td class="text text-right"><?php
-                                            echo ($currency_symbol . number_format($total_deposite_amount, 2, '.', ''));
-                                            ?></td>
-                                        <td class="text text-right"><?php
-                                            echo ($currency_symbol . number_format($total_balance_amount - $alot_fee_discount, 2, '.', ''));
-                                            ?></td>  <td class="text text-right"></td>
+                                        echo ($currency_symbol . number_format($total_deposite_amount, 2, '.', ''));
+                                        ?></td>
+                                        <!-- <td class="text text-right"><?php
+                                        echo ($currency_symbol . number_format($total_balance_amount - $alot_fee_discount, 2, '.', ''));
+                                        ?></td>  <td class="text text-right"></td> -->
                                     </tr>
                                 </tbody>
                             </table>
@@ -534,6 +644,8 @@ $language_name = $language["short_code"];
                         <input  type="hidden" class="form-control" id="guardian_email" value="<?php echo $student['guardian_email'] ?>" readonly="readonly"/>
                         <input  type="hidden" class="form-control" id="student_fees_master_id" value="0" readonly="readonly"/>
                         <input  type="hidden" class="form-control" id="fee_groups_feetype_id" value="0" readonly="readonly"/>
+                        <input  type="hidden" class="form-control" id="fee_session_group_id_value" value="0" readonly="readonly"/>
+                        <input  type="hidden" class="form-control" id="student_session_id_values" value="0" readonly="readonly"/>
                         <div class="form-group">
                             <label for="inputEmail3" class="col-sm-3 control-label"><?php echo $this->lang->line('date'); ?></label>
                             <div class="col-sm-9">
@@ -553,12 +665,12 @@ $language_name = $language["short_code"];
                             <label for="inputPassword3" class="col-sm-3 control-label"><?php echo $this->lang->line('amount'); ?><small class="req"> *</small></label>
                             <div class="col-sm-9">
 
-                                <input type="text" autofocus="" class="form-control modal_amount" id="amount" value="0"  >
+                                <input type="text" autofocus="" class="form-control modal_amount" id="amount" value="0"  readonly>
 
                                 <span class="text-danger" id="amount_error"></span>
                             </div>
                         </div>
-                        <div class="form-group">
+                        <!-- <div class="form-group">
                             <label for="inputPassword3" class="col-sm-3 control-label"> <?php echo $this->lang->line('discount'); ?> <?php echo $this->lang->line('group'); ?></label>
                             <div class="col-sm-9">
                                 <select class="form-control modal_discount_group" id="discount_group">
@@ -567,10 +679,10 @@ $language_name = $language["short_code"];
 
                                 <span class="text-danger" id="amount_error"></span>
                             </div>
-                        </div>
+                        </div> -->
 
 
-                        <div class="form-group">
+                        <!-- <div class="form-group">
                             <label for="inputPassword3" class="col-sm-3 control-label"><?php echo $this->lang->line('discount'); ?><small class="req"> *</small></label>
                             <div class="col-sm-9">
                               <div class="row">  
@@ -592,8 +704,8 @@ $language_name = $language["short_code"];
                                     </div>
                                 </div>
                               </div>  
-                            </div><!--./col-sm-9-->
-                        </div>
+                            </div>
+                        </div> -->
 
 
 
@@ -767,13 +879,13 @@ $language_name = $language["short_code"];
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                    <h4 class="modal-title"><?php echo $this->lang->line('collect')." ".$this->lang->line('fees');?></h4>
+                    <h4 class="modal-title"><?php echo $this->lang->line('collect') . " " . $this->lang->line('fees'); ?></h4>
                 </div>
                 <div class="modal-body">
                     
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="btn btn-primary payment_collect" data-loading-text="<i class='fa fa-spinner fa-spin '></i> Processing"><i class="fa fa-money"></i> <?php echo $this->lang->line('pay');?></button>
+                    <button type="submit" class="btn btn-primary payment_collect" data-loading-text="<i class='fa fa-spinner fa-spin '></i> Processing"><i class="fa fa-money"></i> <?php echo $this->lang->line('pay'); ?></button>
                 </div>
             </div>
         </form>
@@ -841,12 +953,17 @@ $language_name = $language["short_code"];
         var guardian_email = $('#guardian_email').val();
         var student_fees_master_id = $('#student_fees_master_id').val();
         var fee_groups_feetype_id = $('#fee_groups_feetype_id').val();
+        var fee_session_group_id = $('#fee_session_group_id_value').val();
+        var student_session_ids = $('#student_session_id_values').val();
+        // alert(student_fees_master_id+'----'+fee_groups_feetype_id+'----'+fee_session_group_id+'----'+student_session_ids)
+        // exit(0);
         var payment_mode = $('input[name="payment_mode_fee"]:checked').val();
         var student_fees_discount_id = $('#discount_group').val();
+            //    url: '<?php echo site_url("studentfee/addstudentfee") ?>',
         $.ajax({
-            url: '<?php echo site_url("studentfee/addstudentfee") ?>',
+            url: '<?php echo site_url("studentfee/addfamilyfee") ?>',
             type: 'post',
-            data: {date: date, type: feetype, amount: amount, amount_discount: amount_discount, amount_fine: amount_fine, description: description, student_fees_master_id: student_fees_master_id, fee_groups_feetype_id: fee_groups_feetype_id, payment_mode: payment_mode, guardian_phone: guardian_phone, guardian_email: guardian_email, student_fees_discount_id: student_fees_discount_id,parent_app_key:parent_app_key,receipt_no:receipt_no},
+            data: {fee_session_group_id:fee_session_group_id,student_session_ids:student_session_ids,date: date, type: feetype, amount: amount, amount_discount: amount_discount, amount_fine: amount_fine, description: description, student_fees_master_id: student_fees_master_id, fee_groups_feetype_id: fee_groups_feetype_id, payment_mode: payment_mode, guardian_phone: guardian_phone, guardian_email: guardian_email, student_fees_discount_id: student_fees_discount_id,parent_app_key:parent_app_key,receipt_no:receipt_no},
             dataType: 'json',
             success: function (response) {
                 // console.log(response);
@@ -1012,69 +1129,71 @@ $language_name = $language["short_code"];
 </script>
 <script type="text/javascript">
     $("#myFeesModal").on('shown.bs.modal', function (e) {
+        $('#amount').val("");
+        $('#fee_session_group_id_value').val("");
+        $('#student_session_id_values').val("");
         e.stopPropagation();
         var discount_group_dropdown = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
         var data = $(e.relatedTarget).data();
         var modal = $(this);
         var type = data.type;
         var amount = data.amount;
+        // alert(amount)
         var group = data.group;
         var fee_groups_feetype_id = data.fee_groups_feetype_id;
         var student_fees_master_id = data.student_fees_master_id;
-        var student_session_id = data.student_session_id;
+        var student_session_id_values = data.student_session_id;
+        var fee_session_group_id_value = data.fee_session_group_id;
+				// alert(fee_session_group_id_value)
 
         $('.fees_title').html("");
         $('.fees_title').html("<b>" + group + ":</b> " + type);
         $('#fee_groups_feetype_id').val(fee_groups_feetype_id);
         $('#student_fees_master_id').val(student_fees_master_id);
+        $('#amount').val(amount);
+        $('#fee_session_group_id_value').val(fee_session_group_id_value);
+        $('#student_session_id_values').val(student_session_id_values);
 
 
 
-        $.ajax({
-            type: "post",
-            url: '<?php echo site_url("studentfee/geBalanceFee") ?>',
-            dataType: 'JSON',
-            data: {'fee_groups_feetype_id': fee_groups_feetype_id,
-                'student_fees_master_id': student_fees_master_id,
-                'student_session_id': student_session_id
-            },
-            beforeSend: function () {
-                $('#discount_group').html("");
-                $("span[id$='_error']").html("");
-                $('#amount').val("");
-                $('#amount_discount').val("0");
-                $('#amount_fine').val("0");
-                modal.addClass('modal_loading');
-            },
-            success: function (data) {
+        // $.ajax({
+        //     type: "post",
+        //     url: '<?php echo site_url("studentfee/geBalanceFee") ?>',
+        //     dataType: 'JSON',
+        //     data: {'fee_groups_feetype_id': fee_groups_feetype_id,
+        //         'student_fees_master_id': student_fees_master_id,
+        //         'student_session_id': student_session_id
+        //     },
+        //     beforeSend: function () {
+        //         $('#discount_group').html("");
+        //         $("span[id$='_error']").html("");
+           
+        //         // $('#amount_discount').val("0");
+        //         // $('#amount_fine').val("0");
+        //         modal.addClass('modal_loading');
+        //     },
+        //     success: function (data) {
 
-                if (data.status === "success") {
-                    fee_amount = data.balance;
+        //         if (data.status === "success") {
+        //             fee_amount = data.balance;
 
-                    $('#amount').val(data.balance);
-                    $('#amount_fine').val(data.remain_amount_fine);
+        //             // $('#amount').val(data.balance);
+        //             // $('#amount_fine').val(data.remain_amount_fine);
+        //             $.each(data.discount_not_applied, function (i, obj)
+        //             {
+        //                 discount_group_dropdown += "<option value=" + obj.student_fees_discount_id + " data-disamount=" + obj.amount + ">" + obj.code + "</option>";
+        //             });
+        //             $('#discount_group').append(discount_group_dropdown);
+        //         }
+        //     },
+        //     error: function (xhr) { // if error occured
+        //         alert("Error occured.please try again");
 
-
-                    $.each(data.discount_not_applied, function (i, obj)
-                    {
-                        discount_group_dropdown += "<option value=" + obj.student_fees_discount_id + " data-disamount=" + obj.amount + ">" + obj.code + "</option>";
-                    });
-                    $('#discount_group').append(discount_group_dropdown);
-
-
-
-
-                }
-            },
-            error: function (xhr) { // if error occured
-                alert("Error occured.please try again");
-
-            },
-            complete: function () {
-                modal.removeClass('modal_loading');
-            }
-        });
-
+        //     },
+        //     complete: function () {
+        //         modal.removeClass('modal_loading');
+        //     }
+        // });
 
     });
 
@@ -1239,7 +1358,7 @@ $language_name = $language["short_code"];
                 array_to_print.push(item);
             });
             if (array_to_print.length === 0) {
-                alert("<?php echo $this->lang->line('no_record_selected');?>");
+                alert("<?php echo $this->lang->line('no_record_selected'); ?>");
             } else {
                 $.ajax({
                     url: '<?php echo site_url("studentfee/printFeesByGroupArray") ?>',

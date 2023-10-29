@@ -168,4 +168,21 @@ class Feegrouptype_model extends CI_Model {
     }
 
 
+
+    public function getfeegrouptypedetail($feetype_id) {
+        $this->db->select('`fee_groups_feetype`.*')->from('fee_groups_feetype');
+        $this->db->where('fee_groups_feetype.id',$feetype_id);
+    $q = $this->db->get();
+
+    if ($q->num_rows() > 0) {
+        $result = $q->row_array();
+    }
+    else{
+        $result = false;  
+    }
+
+    return $result;
+    }
+
+    
 }

@@ -103,20 +103,22 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                             <td class="bozero"><?php echo $student['class'] . " (" . $student['section'] . ")" ?> </td>
                                                         </tr>
                                                         <tr>
-                                                            <th><?php echo $this->lang->line('father_name'); ?></th>
-                                                            <td><?php echo $student['father_name']; ?></td>
-                                                            <th><?php echo $this->lang->line('admission_no'); ?></th>
+                                                        <th><?php echo $this->lang->line('admission_no'); ?></th>
                                                             <td><?php echo $student['admission_no']; ?></td>
+                                                            <th><?php echo $this->lang->line('Parent Name'); ?></th>
+                                                            <td><?php echo $student['user_name']; ?></td>
+                                                          
                                                         </tr>
                                                         <tr>
-                                                            <th><?php echo $this->lang->line('mobile_no'); ?></th>
-                                                            <td><?php echo $student['mobileno']; ?></td>
-                                                            <th><?php echo $this->lang->line('roll_no'); ?></th>
-                                                            <td> <?php echo $student['roll_no']; ?>
-                                                            </td>
+                                                        <th><?php echo $this->lang->line('Parent Number'); ?></th>
+                                                            <td><?php echo $student['user_number']; ?></td>
+                                                            <th><?php echo $this->lang->line('Parent Email'); ?></th>
+                                                            <td><?php echo $student['user_email']; ?></td>
                                                         </tr>
                                                         <tr>
-                                                            <th><?php echo $this->lang->line('category'); ?></th>
+                                                        <th><?php echo $this->lang->line('Family Number'); ?></th>
+                                                            <td><?php echo $student['family_number']; ?></td>
+                                                            <!-- <th><?php echo $this->lang->line('category'); ?></th>
                                                             <td>
                                                                 <?php
                                                                 foreach ($categorylist as $value) {
@@ -125,10 +127,9 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                                     }
                                                                 }
                                                                 ?>                                              
-                                                            </td>
-                                                            <th><?php echo $this->lang->line('rte'); ?></th>
-                                                            <td><b class="text-danger"> <?php echo $student['rte']; ?> </b>
-                                                            </td>
+                                                            </td> -->
+                                                            <th><?php echo $this->lang->line('Gender'); ?></th>
+                                                            <td><?php echo $student['gender']; ?></td>
                                                         </tr>
 
                                                     </tbody>
@@ -160,9 +161,9 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             <th class="text text-left"><?php echo $this->lang->line('date'); ?></th>
                                             <th class="text text-right" ><?php echo $this->lang->line('discount'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
 
-                                            <th class="text text-right"><?php echo $this->lang->line('fine'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
+                                            <!-- <th class="text text-right"><?php echo $this->lang->line('fine'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th> -->
                                             <th class="text text-right"><?php echo $this->lang->line('paid'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
-                                            <th class="text text-right"><?php echo $this->lang->line('balance'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th>
+                                            <!-- <th class="text text-right"><?php echo $this->lang->line('balance'); ?> <span><?php echo "(" . $currency_symbol . ")"; ?></span></th> -->
 
 
                                         </tr>
@@ -248,13 +249,13 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                     <td class="text text-right"><?php
                                                         echo (number_format($fee_discount, 2, '.', ''));
                                                         ?></td>
-                                                    <td class="text text-right"><?php
+                                                    <!-- <td class="text text-right"><?php
                                                         echo (number_format($fee_fine, 2, '.', ''));
-                                                        ?></td>
+                                                        ?></td> -->
                                                     <td class="text text-right"><?php
                                                         echo (number_format($fee_paid, 2, '.', ''));
                                                         ?></td>
-                                                    <td class="text text-right"><?php
+                                                    <!-- <td class="text text-right"><?php
                                                         $display_none = "ss-none";
                                                         if ($feetype_balance > 0) {
                                                             $display_none = "";
@@ -264,7 +265,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                         }
                                                         ?>
 
-                                                    </td>
+                                                    </td> -->
 
 
 
@@ -310,7 +311,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                                 <?php echo date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($fee_deposits_value->date)); ?>
                                                             </td>
                                                             <td class="text text-right"><?php echo (number_format($fee_deposits_value->amount_discount, 2, '.', '')); ?></td>
-                                                            <td class="text text-right"><?php echo (number_format($fee_deposits_value->amount_fine, 2, '.', '')); ?></td>
+                                                            <!-- <td class="text text-right"><?php echo (number_format($fee_deposits_value->amount_fine, 2, '.', '')); ?></td> -->
                                                             <td class="text text-right"><?php echo (number_format($fee_deposits_value->amount, 2, '.', '')); ?></td>
                                                             <td></td>
 
@@ -400,15 +401,15 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 echo ($currency_symbol . number_format($total_discount_amount + $alot_fee_discount, 2, '.', ''));
                                                 ?></td>
 
-                                            <td class="text text-right"><?php
+                                            <!-- <td class="text text-right"><?php
                                                 echo ($currency_symbol . number_format($total_fine_amount, 2, '.', ''));
-                                                ?></td>
+                                                ?></td> -->
                                             <td class="text text-right"><?php
                                                 echo ($currency_symbol . number_format($total_deposite_amount, 2, '.', ''));
                                                 ?></td>
-                                            <td class="text text-right"><?php
+                                            <!-- <td class="text text-right"><?php
                                                 echo ($currency_symbol . number_format($total_balance_amount - $alot_fee_discount, 2, '.', ''));
-                                                ?></td> 
+                                                ?></td>  -->
 
                                         </tr>
                                     </tbody>
@@ -513,7 +514,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
         var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
         $.ajax({
             type: "GET",
-            url: base_url + "student/getByClassAndSection",
+            url: base_url + "student/getStudentByClassAndSection",
             data: {'class_id': class_id, 'section_id': section_id},
             dataType: "json",
             success: function (data) {
@@ -537,7 +538,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
         var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
         $.ajax({
             type: "GET",
-            url: base_url + "student/getByClassAndSection",
+            url: base_url + "student/getStudentByClassAndSection",
             data: {'class_id': class_id, 'section_id': section_id},
             dataType: "json",
             success: function (data) {

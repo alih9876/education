@@ -2413,6 +2413,11 @@ public function create2($id){
                 $data_insert['mother_occupation'] = $this->input->post('mother_occupation');
             }
 
+
+            $discount_value = $this->input->post('discount_value');
+            if(isset($discount_value) && $discount_value){
+                $data_insert['discount_per'] = $discount_value;
+            }
           
      
           
@@ -2523,7 +2528,7 @@ public function create2($id){
                 $student_session_id=$this->student_model->add_student_session($data_new);
 
                
-                // $discount_value = $this->input->post('discount_value');
+              
                 $monthsArray = array();
                 $for_current_month = $this->input->post('for_current_month');
                 if($for_current_month == "no"){
@@ -3437,8 +3442,21 @@ public function create2($id){
         $class      = $this->input->get('class_id');
         $section    = $this->input->get('section_id');
         $resultlist = $this->student_model->searchByClassSection($class, $section);
+
         echo json_encode($resultlist);
     }
+
+
+    public function getStudentByClassAndSection()
+    {
+        $class      = $this->input->get('class_id');
+        $section    = $this->input->get('section_id');
+        $resultlist = $this->student_model->searchStudentByClassSection($class, $section);
+        
+        echo json_encode($resultlist);
+    }
+
+
 
     public function getByClassAndSectionExcludeMe()
     {

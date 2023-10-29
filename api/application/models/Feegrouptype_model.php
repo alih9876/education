@@ -17,4 +17,8 @@ class Feegrouptype_model extends CI_Model {
         return $fee_group_type_array;
     }
 
+
+
+ 
+
 }

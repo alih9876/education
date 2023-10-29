@@ -288,6 +288,8 @@ class Studentfee extends Admin_Controller
                 $this->load->view('layout/footer', $data);
 
             } else {
+                $family_students         = $this->student_model->getByStudentFamilyNumber($family_number);
+                $data['family_students'] = $family_students;
 
                 $data['student_due_fee']      = array();
                 $class_id                     = $this->input->post('class_id');
@@ -422,15 +424,46 @@ class Studentfee extends Admin_Controller
 
         $student         = $this->student_model->getByStudentSession($id);
         $data['student'] = $student;
-        // print_r($student);
+
+        $family_students         = $this->student_model->getByStudentFamilyNumber($family_number);
+        $data['family_students'] = $family_students;
+        $student_session_id_array = array();
+        foreach ($family_students as $key => $student) {
+            $student_session_id_array[] = $student['student_session_id'];
+        }
+        $count_array = count($student_session_id_array);
+        $family_due_fee = $this->studentfeemaster_model->getFamilyFees($student_session_id_array);
+        $student_discount = 0;
+        $array_1 = array();
+        foreach ($family_due_fee as $key => $fee) {
+            foreach ($fee->fees as $fee_key => $fee_value) {
+                if($fee_value->student_discount && isset($fee_value->student_discount)){
+                    $student_discount = $fee_value->student_discount;
+                }
+                $array_1[]=
+                [
+                    'fee_session_group_id'=>$fee_value->fee_session_group_id,
+                ];
+                
+            }
+        }
+        $feeSessionGroupIds = array_column($array_1, 'fee_session_group_id');
+        $fee_session_counts = array_count_values($feeSessionGroupIds);
+        // print_r( $student_discount);
         // exit;
 
         $student_due_fee = $this->studentfeemaster_model->getStudentFees($id);
 
         $student_discount_fee = $this->feediscount_model->getStudentFeesDiscount($id);
 
+        $student_session_ids=implode(',',$student_session_id_array);
         $data['student_discount_fee'] = $student_discount_fee;
+        $data['student_session_ids'] = $student_session_ids;
         $data['student_due_fee']      = $student_due_fee;
+        $data['family_due_fee']      = $family_due_fee;
+        $data['fee_session_ids_count']      = $fee_session_counts;
+        $data['net_student_discount']      = $student_discount;
+        $data['family_count']      = $count_array;
         $category                     = $this->category_model->get();
         $data['categorylist']         = $category;
         $class_section                = $this->student_model->getClassSection($student["class_id"]);
@@ -528,6 +561,8 @@ class Studentfee extends Admin_Controller
             $array = array('status' => 'fail', 'error' => $data);
             echo json_encode($array);
         } else {
+          
+           
             $staff_record = $this->staff_model->get($this->customlib->getStaffID());
 
             $collected_by             = " Collected By: " . $this->customlib->getAdminSessionUserName() . "(" . $staff_record['employee_id'] . ")";
@@ -562,6 +597,140 @@ class Studentfee extends Admin_Controller
 
             $this->mailsmsconf->mailsms('fee_submission', $mailsms_array);
 
+            $array = array('status' => 'success', 'error' => '');
+            echo json_encode($array);
+        }
+    }
+
+
+    public function addfamilyfee()
+    {
+        // print_r($this->input->post()); exit;
+        $this->form_validation->set_rules('student_fees_master_id', $this->lang->line('fee_master'), 'required|trim|xss_clean');
+        $this->form_validation->set_rules('fee_groups_feetype_id', $this->lang->line('student'), 'required|trim|xss_clean');
+        $this->form_validation->set_rules('amount', $this->lang->line('amount'), 'required|trim|xss_clean|callback_check_deposit');
+        $this->form_validation->set_rules('receipt_no', "Receipt Number", 'required|trim|xss_clean');
+        // $this->form_validation->set_rules('amount_discount', $this->lang->line('discount'), 'required|trim|xss_clean');
+        // $this->form_validation->set_rules('amount_fine', $this->lang->line('fine'), 'required|trim|xss_clean');
+        $this->form_validation->set_rules('payment_mode', $this->lang->line('payment_mode'), 'required|trim|xss_clean');
+        if ($this->form_validation->run() == false) {
+            $data = array(
+                'amount'                 => form_error('amount'),
+                'receipt_no'             => form_error('receipt_no'),
+                'student_fees_master_id' => form_error('student_fees_master_id'),
+                'fee_groups_feetype_id'  => form_error('fee_groups_feetype_id'),
+                // 'amount_discount'        => form_error('amount_discount'),
+                // 'amount_fine'            => form_error('amount_fine'),
+                'payment_mode'           => form_error('payment_mode'),
+            );
+            $array = array('status' => 'fail', 'error' => $data);
+            echo json_encode($array);
+        } else {
+          
+            $fee_session_group_id = $this->input->post('fee_session_group_id');
+            $fee_groups_feetype_id=$this->input->post('fee_groups_feetype_id');
+            $fee_groups_feetype_detail = $this->feegrouptype_model->getfeegrouptypedetail($fee_groups_feetype_id);
+            $original_amount = $fee_groups_feetype_detail['amount'];
+            // print_r($original_amount);
+            // exit;
+            $student_session_ids = $this->input->post('student_session_ids');
+            if( $student_session_ids){
+                $student_fee_master_ids = array();
+                $student_session_id_array = explode(',',$student_session_ids);
+                if(!empty($student_session_id_array)){
+                    $parent_number = null;
+                    $parent_email = null;
+                    $parent_key = null;
+                    foreach ($student_session_id_array as $key => $student_session_id) {
+                        $student_fee_master = $this->studentfeemaster_model->getstudentfeemasterid($student_session_id,$fee_session_group_id);
+                        
+                        if($student_fee_master){
+                            $student_fee_master_id = $student_fee_master['id'];
+                            if($student_fee_master['student_discount']){
+                                $discount_value = $student_fee_master['student_discount'];
+                            }
+                            else{
+                                $discount_value = 0;  
+                            }
+                            if($student_fee_master['parent_number']){
+                                $parent_number = $student_fee_master['parent_number'];
+                            }
+                            if($student_fee_master['parent_email']){
+                                $parent_email = $student_fee_master['parent_email'];
+                            }
+                            if($student_fee_master['student_parent_key']){
+                                $parent_key = $student_fee_master['student_parent_key'];
+                            }
+                            $student_fee_master_ids[]=[
+                                'student_fee_master_id'=>$student_fee_master_id,
+                                'fee_group_feetype_id'=>$fee_groups_feetype_id,
+                                'parent_number'=>$parent_number,
+                                'parent_email'=>$parent_email,
+                                'parent_key'=>$parent_key,
+                                'original_amount'=>$original_amount,
+                                'student_discount'=>$discount_value,
+                            ];
+                            // $student_fee_master_ids[] =  $student_fee_master_id;
+                        }
+                    }
+                }
+            
+              }      
+            $staff_record = $this->staff_model->get($this->customlib->getStaffID());
+
+            $collected_by             = " Collected By: " . $this->customlib->getAdminSessionUserName() . "(" . $staff_record['employee_id'] . ")";
+            $student_fees_discount_id = $this->input->post('student_fees_discount_id');
+
+            if($student_fee_master_ids && !empty($student_fee_master_ids)){
+                foreach ($student_fee_master_ids as $key => $value) {
+                    if($value['student_discount'] && $value['student_discount'] > 0){
+                        $temp = $value['student_discount']/100;
+                        $discount_amount = $value['original_amount'] * $temp;
+                        // $discount_amount = number_format( $discount_amount, 2, '.', '');
+                        $net_amount =  $value['original_amount'] - $discount_amount;
+                        // $net_amount = number_format($net_amount, 2, '.', '');
+                    }
+                    else{
+                        $discount_amount = 0; 
+                        $net_amount =  $value['original_amount'];
+                    }
+                    $json_array               = array(
+                        'amount'          => $net_amount,
+                        'date'            => date('Y-m-d', $this->customlib->datetostrtotime($this->input->post('date'))),
+                        'amount_discount' => $discount_amount,
+                        'amount_fine'     => 0,
+                        'description'     => $this->input->post('description') . $collected_by,
+                        'payment_mode'    => $this->input->post('payment_mode'),
+                        'receipt_no'      => $this->input->post('receipt_no'),
+                        'fee_finalize'    => 1,
+                    );
+                    // print_r($value);
+                    // exit;
+                    $data = array(
+                        'student_fees_master_id' => $value['student_fee_master_id'],
+                        'fee_groups_feetype_id'  => $value['fee_group_feetype_id'],
+                        'amount_detail'          => $json_array,
+                        'receipt_no'            => $this->input->post('receipt_no'),
+                    );
+
+                    $send_to        = $value['parent_number'];
+                    $email          = $value['parent_email'];
+                    $parent_app_key = $value['parent_key'];
+
+                    // $inserted_id    = $this->studentfeemaster_model->fee_deposit($data, $send_to, $student_fees_discount_id);
+                    $inserted_id    = $this->studentfeemaster_model->fee_deposit($data, $send_to);
+                    $mailsms_array  = $this->feegrouptype_model->getFeeGroupByID($value['fee_group_feetype_id']);
+                    $mailsms_array->invoice        = $inserted_id;
+                    $mailsms_array->contact_no     = $send_to;
+                    $mailsms_array->email          = $email;
+                    $mailsms_array->parent_app_key = $parent_app_key;
+                    
+                    $this->mailsmsconf->mailsms('fee_submission', $mailsms_array);
+
+                    // print_r($parent_app_key);
+                    // exit;
+                }
+            }
             $array = array('status' => 'success', 'error' => '');
             echo json_encode($array);
         }
