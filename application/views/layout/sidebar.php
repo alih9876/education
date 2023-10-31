@@ -206,34 +206,34 @@
 							
 							if ($this->rbac->hasPrivilege('fees_group', 'can_view')) {
 								?>
-								<li class="<?php echo set_Submenu('admin/feegroup'); ?>"><a href="<?php echo base_url(); ?>admin/feegroup"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('fees_group'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('admin/feegroup'); ?>"><a href="<?php echo base_url(); ?>admin/feegroup"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('fees_group'); ?></a></li> -->
 								<?php
 							}
 							
 							if ($this->rbac->hasPrivilege('fees_type', 'can_view')) {
 								?>
-								<li class="<?php echo set_Submenu('feetype/index'); ?>"><a href="<?php echo base_url(); ?>admin/feetype"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('fees_type'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('feetype/index'); ?>"><a href="<?php echo base_url(); ?>admin/feetype"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('fees_type'); ?></a></li> -->
 								<?php
 							}
 							if ($this->rbac->hasPrivilege('fees_discount', 'can_view')) {
 								?>
-								<li class="<?php echo set_Submenu('admin/feediscount'); ?>"><a href="<?php echo base_url(); ?>admin/feediscount"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('fees_discount'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('admin/feediscount'); ?>"><a href="<?php echo base_url(); ?>admin/feediscount"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('fees_discount'); ?></a></li> -->
 								<?php
 							}
 							if ($this->rbac->hasPrivilege('fees_carry_forward', 'can_view')) {
 								?>
-								<li class="<?php echo set_Submenu('feesforward/index'); ?>"><a href="<?php echo base_url('admin/feesforward'); ?>"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('fees_carry_forward'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('feesforward/index'); ?>"><a href="<?php echo base_url('admin/feesforward'); ?>"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('fees_carry_forward'); ?></a></li> -->
 								<?php
 							}
 							
 							if($this->rbac->hasPrivilege('fees_reminder','can_view')){
 								?>
-								<li class="<?php echo set_Submenu('feereminder/setting'); ?>"><a href="<?php echo site_url('admin/feereminder/setting'); ?>"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('fees') . " " . $this->lang->line('reminder'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('feereminder/setting'); ?>"><a href="<?php echo site_url('admin/feereminder/setting'); ?>"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('fees') . " " . $this->lang->line('reminder'); ?></a></li> -->
 								<?php
 							}
 							if($this->rbac->hasPrivilege('fee_finalize','can_view')){
 								?>
-								<li class="<?php echo set_Submenu('feereminder/setting'); ?>"><a href="<?php echo site_url('admin/feefinalize'); ?>"><i class="fa fa-angle-double-right"></i> <?php echo  "Finalize" . " " .  $this->lang->line('fees'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('feereminder/setting'); ?>"><a href="<?php echo site_url('admin/feefinalize'); ?>"><i class="fa fa-angle-double-right"></i> <?php echo  "Finalize" . " " .  $this->lang->line('fees'); ?></a></li> -->
 								<?php
 							}
 							?>
@@ -249,7 +249,7 @@
 				     $this->rbac->hasPrivilege('income_head', 'can_view'))) {
 					?>
 
-					<li class="treeview <?php echo set_Topmenu('Income'); ?>">
+					<!-- <li class="treeview <?php echo set_Topmenu('Income'); ?>">
 						<a href="#">
 							<i class="fa fa-usd ftlayer"></i> <span><?php echo $this->lang->line('income'); ?></span> <i class="fa fa-angle-left pull-right"></i>
 						</a>
@@ -268,7 +268,7 @@
 								<li class="<?php echo set_Submenu('incomeshead/index'); ?>"><a href="<?php echo base_url(); ?>admin/incomehead"><i class="fa fa-angle-double-right"></i><?php echo $this->lang->line('income_head'); ?></a></li>
 							<?php } ?>
 						</ul>
-					</li>
+					</li> -->
 					<?php
 				}
 			}
@@ -277,7 +277,7 @@
 				     $this->rbac->hasPrivilege('search_expense', 'can_view') ||
 				     $this->rbac->hasPrivilege('expense_head', 'can_view'))) {
 					?>
-					<li class="treeview <?php echo set_Topmenu('Expenses'); ?>">
+					<!-- <li class="treeview <?php echo set_Topmenu('Expenses'); ?>">
 						<a href="#">
 							<i class="fa fa-credit-card ftlayer"></i> <span><?php echo $this->lang->line('expenses'); ?></span> <i class="fa fa-angle-left pull-right"></i>
 						</a>
@@ -296,7 +296,7 @@
 								<li class="<?php echo set_Submenu('expenseshead/index'); ?>"><a href="<?php echo base_url(); ?>admin/expensehead"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('expense_head'); ?></a></li>
 							<?php } ?>
 						</ul>
-					</li>
+					</li> -->
 					<?php
 				}
 			}
@@ -326,7 +326,7 @@
 								if ($this->rbac->hasPrivilege('attendance_by_date', 'can_view')) {
 									?>
 									<!-- <li class="<?php echo set_Submenu('stuattendence/battendenceReport'); ?>"><a href="<?php echo base_url(); ?>admin/stuattendence/battendencereport"><i class="fa fa-angle-double-right"></i> <?php echo 'Biometric Logs'/*$this->lang->line('attendance_by_date')*/; ?></a></li> -->
-									<li class="<?php echo set_Submenu('stuattendence/shifts'); ?>"><a href="<?php echo base_url(); ?>admin/stuattendence/shifts"><i class="fa fa-angle-double-right"></i> <?php echo 'Shifts'/*$this->lang->line('attendance_by_date')*/; ?></a></li>
+									<!-- <li class="<?php echo set_Submenu('stuattendence/shifts'); ?>"><a href="<?php echo base_url(); ?>admin/stuattendence/shifts"><i class="fa fa-angle-double-right"></i> <?php echo 'Shifts'/*$this->lang->line('attendance_by_date')*/; ?></a></li> -->
 									<?php
 								}
 							} else {
@@ -367,7 +367,7 @@
 				     $this->rbac->hasPrivilege('marks_grade', 'can_view')
 				)) {
 					?>
-					<li class="treeview <?php echo set_Topmenu('Examinations'); ?>">
+					<!-- <li class="treeview <?php echo set_Topmenu('Examinations'); ?>">
 						<a href="#">
 							<i class="fa fa-map-o ftlayer"></i> <span><?php echo $this->lang->line('examinations'); ?></span> <i class="fa fa-angle-left pull-right"></i>
 						</a>
@@ -411,7 +411,7 @@
 
 
 						</ul>
-					</li>
+					</li> -->
 					<?php
 				} }
 			if ($this->module_lib->hasActive('online_examination')) {
@@ -486,13 +486,13 @@
 						<ul class="treeview-menu">
 							
 							<?php if ($this->rbac->hasPrivilege('class_timetable', 'can_view')) { ?>
-								<li class="<?php echo set_Submenu('Academics/timetable'); ?>"><a href="<?php echo base_url(); ?>admin/timetable/classreport"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('class_timetable'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('Academics/timetable'); ?>"><a href="<?php echo base_url(); ?>admin/timetable/classreport"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('class_timetable'); ?></a></li> -->
 								<?php
 							}
 							
 							if ($this->rbac->hasPrivilege('teachers_time_table', 'can_view')) {
 								?>
-								<li class="<?php echo set_Submenu('Academics/timetable/mytimetable'); ?>"><a href="<?php echo base_url(); ?>admin/timetable/mytimetable"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('teachers')." ".$this->lang->line('timetable')?></a></li>
+								<!-- <li class="<?php echo set_Submenu('Academics/timetable/mytimetable'); ?>"><a href="<?php echo base_url(); ?>admin/timetable/mytimetable"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('teachers')." ".$this->lang->line('timetable')?></a></li> -->
 								<?php
 							}
 							
@@ -510,7 +510,7 @@
 							}
 							if ($this->rbac->hasPrivilege('subject_group', 'can_view')) {
 								?>
-								<li class="<?php echo set_Submenu('subjectgroup/index'); ?>"><a href="<?php echo base_url('admin/subjectgroup'); ?>"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('subject') . " " . $this->lang->line('group') ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('subjectgroup/index'); ?>"><a href="<?php echo base_url('admin/subjectgroup'); ?>"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('subject') . " " . $this->lang->line('group') ?></a></li> -->
 								<?php
 							}
 							if ($this->rbac->hasPrivilege('subject', 'can_view')) {
@@ -529,7 +529,7 @@
 							
 							if ($this->rbac->hasPrivilege('section', 'can_view')) {
 								?>
-								<li class="<?php echo set_Submenu('sections/index'); ?>"><a href="<?php echo base_url(); ?>sections"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('sections'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('sections/index'); ?>"><a href="<?php echo base_url(); ?>sections"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('sections'); ?></a></li> -->
 								<?php
 							}
 							?>
@@ -580,8 +580,8 @@
 								?>
 
 
-								<li class="<?php echo set_Submenu('admin/payroll'); ?>"><a href="<?php echo base_url(); ?>admin/payroll"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('payroll'); ?></a></li>
-								<li class="<?php echo set_Submenu('admin/payroll/master'); ?>"><a href="<?php echo base_url(); ?>admin/payroll/master"><i class="fa fa-angle-double-right"></i> <?php echo 'Payroll Master'; ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('admin/payroll'); ?>"><a href="<?php echo base_url(); ?>admin/payroll"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('payroll'); ?></a></li>
+								<li class="<?php echo set_Submenu('admin/payroll/master'); ?>"><a href="<?php echo base_url(); ?>admin/payroll/master"><i class="fa fa-angle-double-right"></i> <?php echo 'Payroll Master'; ?></a></li> -->
 								<?php
 							}
 							
@@ -604,7 +604,7 @@
 							<?php }
 							if($this->rbac->hasPrivilege('teachers_rating','can_view')){
 								?>
-								<li class="<?php echo set_Submenu('HR/rating'); ?>"><a href="<?php echo base_url(); ?>admin/staff/rating"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('teachers') . " " . $this->lang->line('rating'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('HR/rating'); ?>"><a href="<?php echo base_url(); ?>admin/staff/rating"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('teachers') . " " . $this->lang->line('rating'); ?></a></li> -->
 								<?php
 							}
 							
@@ -716,7 +716,7 @@
 			if ($this->module_lib->hasActive('download_center')) {
 				if (($this->rbac->hasPrivilege('upload_content', 'can_view'))) {
 					?>
-					<li class="treeview <?php echo set_Topmenu('Download Center'); ?>">
+					<!-- <li class="treeview <?php echo set_Topmenu('Download Center'); ?>">
 						<a href="#">
 							<i class="fa fa-download ftlayer"></i> <span><?php echo $this->lang->line('download_center'); ?></span> <i class="fa fa-angle-left pull-right"></i>
 						</a>
@@ -729,7 +729,7 @@
 							<li class="<?php echo set_Submenu('content/syllabus'); ?>"><a href="<?php echo base_url(); ?>admin/content/syllabus"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('syllabus'); ?></a></li>
 							<li class="<?php echo set_Submenu('content/other'); ?>"><a href="<?php echo base_url(); ?>admin/content/other"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('other_downloads'); ?></a></li>
 						</ul>
-					</li>
+					</li> -->
 					<?php
 				}
 			}
@@ -758,7 +758,7 @@
 				     $this->rbac->hasPrivilege('add_student', 'can_view')
 				)) {
 					?>
-					<li class="treeview <?php echo set_Topmenu('Library'); ?>">
+					<!-- <li class="treeview <?php echo set_Topmenu('Library'); ?>">
 						<a href="#">
 							<i class="fa fa-book ftlayer"></i> <span><?php echo $this->lang->line('library'); ?></span> <i class="fa fa-angle-left pull-right"></i>
 						</a>
@@ -781,7 +781,7 @@
 
 
 						</ul>
-					</li>
+					</li> -->
 					<?php
 				}
 			}
@@ -795,7 +795,7 @@
 				     $this->rbac->hasPrivilege('store', 'can_view') ||
 				     $this->rbac->hasPrivilege('supplier', 'can_view'))) {
 					?>
-					<li class="treeview <?php echo set_Topmenu('Inventory'); ?>">
+					<!-- <li class="treeview <?php echo set_Topmenu('Inventory'); ?>">
 						<a href="#">
 							<i class="fa fa-object-group ftlayer"></i> <span><?php echo $this->lang->line('inventory'); ?></span> <i class="fa fa-angle-left pull-right"></i>
 						</a>
@@ -829,7 +829,7 @@
 								<li class="<?php echo set_Submenu('itemsupplier/index'); ?>"><a href="<?php echo base_url(); ?>admin/itemsupplier"><i class="fa fa-angle-double-right"></i><?php echo $this->lang->line('item_supplier'); ?></a></li>
 							<?php } ?>
 						</ul>
-					</li>
+					</li> -->
 					<?php
 				}
 			}
@@ -913,7 +913,7 @@
 					?>
 
 
-					<li class="treeview <?php echo set_Topmenu('Certificate'); ?>">
+					<!-- <li class="treeview <?php echo set_Topmenu('Certificate'); ?>">
 						<a href="#">
 							<i class="fa fa-newspaper-o ftlayer"></i> <span><?php echo $this->lang->line('certificate'); ?></span> <i class="fa fa-angle-left pull-right"></i>
 						</a>
@@ -942,10 +942,14 @@
 								<li class="<?php echo set_Submenu('admin/generateidcard'); ?>"><a href="<?php echo base_url('admin/generateidcard/'); ?>"><i class="fa fa-angle-double-right"></i><?php echo $this->lang->line('generate'); ?> <?php echo $this->lang->line('icard'); ?></a></li>
 							<?php } ?>
 						</ul>
-					</li>
+					</li> -->
 					<?php
 				}
 			}
+
+
+
+
 			if ($this->module_lib->hasActive('front_cms')) {
 				if (($this->rbac->hasPrivilege('event', 'can_view') ||
 				     $this->rbac->hasPrivilege('gallery', 'can_view') ||
@@ -1100,7 +1104,7 @@
 								<?php
 							}if (($this->rbac->hasPrivilege('rank_report', 'can_view'))) {
 								?>
-								<li class="<?php echo set_Submenu('Reports/examinations'); ?>"><a href="<?php echo base_url(); ?>report/examinations"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('examinations'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('Reports/examinations'); ?>"><a href="<?php echo base_url(); ?>report/examinations"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('examinations'); ?></a></li> -->
 							<?php }
 							if($this->module_lib->hasActive('online_examination')){
 								if(($this->rbac->hasPrivilege('online_exam_wise_report','can_view') ||
@@ -1110,20 +1114,20 @@
 								)){
 									
 									?>
-									<li class="<?php echo set_Submenu('Reports/online_examinations'); ?>"><a href="<?php echo base_url(); ?>admin/onlineexam/report"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('online')." ".$this->lang->line('examinations'); ?></a></li>
+									<!-- <li class="<?php echo set_Submenu('Reports/online_examinations'); ?>"><a href="<?php echo base_url(); ?>admin/onlineexam/report"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('online')." ".$this->lang->line('examinations'); ?></a></li> -->
 									<?php
 								}}
 							
 							if($this->module_lib->hasActive('lesson_plan')){
 								if(($this->rbac->hasPrivilege('syllabus_status_report','can_view') || $this->rbac->hasPrivilege('teacher_syllabus_status_report','can_view'))){
 									?>
-									<li class="<?php echo set_Submenu('Reports/lesson_plan'); ?>"><a href="<?php echo base_url(); ?>report/lesson_plan"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('lesson_plan'); ?></a></li>
+									<!-- <li class="<?php echo set_Submenu('Reports/lesson_plan'); ?>"><a href="<?php echo base_url(); ?>report/lesson_plan"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('lesson_plan'); ?></a></li> -->
 								<?php } }
 							if($this->module_lib->hasActive('human_resource')){
 								if(($this->rbac->hasPrivilege('staff_report','can_view') || $this->rbac->hasPrivilege('payroll_report','can_view'))){
 									?>
 
-									<li class="<?php echo set_Submenu('Reports/human_resource'); ?>"><a href="<?php echo base_url(); ?>report/staff_report"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('human_resource'); ?></a></li>
+									<!-- <li class="<?php echo set_Submenu('Reports/human_resource'); ?>"><a href="<?php echo base_url(); ?>report/staff_report"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('human_resource'); ?></a></li> -->
 								
 								<?php } }
 							if($this->module_lib->hasActive('library')){
@@ -1131,7 +1135,7 @@
 								     $this->rbac->hasPrivilege('book_due_report', 'can_view') ||
 								     $this->rbac->hasPrivilege('book_inventory_report', 'can_view'))) {
 									?>
-									<li class="<?php echo set_Submenu('Reports/library'); ?>"><a href="<?php echo base_url(); ?>report/library"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('library'); ?></a></li>
+									<!-- <li class="<?php echo set_Submenu('Reports/library'); ?>"><a href="<?php echo base_url(); ?>report/library"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('library'); ?></a></li> -->
 									<?php
 								} }
 							if($this->module_lib->hasActive('inventory')){
@@ -1140,41 +1144,41 @@
 									$this->rbac->hasPrivilege('add_item_report', 'can_view') ||
 									$this->rbac->hasPrivilege('issue_inventory_report', 'can_view'))) {
 									?>
-									<li class="<?php echo set_Submenu('Reports/inventory'); ?>"><a href="<?php echo base_url(); ?>report/inventory"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('inventory'); ?></a></li>
+									<!-- <li class="<?php echo set_Submenu('Reports/inventory'); ?>"><a href="<?php echo base_url(); ?>report/inventory"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('inventory'); ?></a></li> -->
 								<?php } }
 							if($this->module_lib->hasActive('transport')){
 								if ($this->rbac->hasPrivilege('transport_report', 'can_view')) {
 									?>
-									<li class="<?php echo set_Submenu('reports/studenttransportdetails'); ?>"><a href="<?php echo base_url(); ?>admin/route/studenttransportdetails"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('transport'); ?></a></li>
+									<!-- <li class="<?php echo set_Submenu('reports/studenttransportdetails'); ?>"><a href="<?php echo base_url(); ?>admin/route/studenttransportdetails"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('transport'); ?></a></li> -->
 									<?php
 								} }
 							if($this->module_lib->hasActive('hostel')){
 								if ($this->rbac->hasPrivilege('hostel_report', 'can_view')) {
 									?>
-									<li class="<?php echo set_Submenu('reports/studenthosteldetails'); ?>"><a href="<?php echo base_url(); ?>admin/hostelroom/studenthosteldetails"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('hostel'); ?></a></li>
+									<!-- <li class="<?php echo set_Submenu('reports/studenthosteldetails'); ?>"><a href="<?php echo base_url(); ?>admin/hostelroom/studenthosteldetails"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('hostel'); ?></a></li> -->
 									<?php
 								} }
 							if($this->module_lib->hasActive('alumni')){
 								if ($this->rbac->hasPrivilege('alumni_report', 'can_view')) {
 									?>
-									<li class="<?php echo set_Submenu('Reports/alumni_report'); ?>"><a href="<?php echo base_url(); ?>report/alumnireport"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('alumni'); ?></a></li>
+									<!-- <li class="<?php echo set_Submenu('Reports/alumni_report'); ?>"><a href="<?php echo base_url(); ?>report/alumnireport"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('alumni'); ?></a></li> -->
 									<?php
 								} }
 							if ($this->rbac->hasPrivilege('user_log', 'can_view')) {
 								?>
-								<li class="<?php echo set_Submenu('Reports/userlog'); ?>"><a href="<?php echo base_url(); ?>admin/userlog"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('user_log'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('Reports/userlog'); ?>"><a href="<?php echo base_url(); ?>admin/userlog"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('user_log'); ?></a></li> -->
 								<?php
 							}
 							if ($this->rbac->hasPrivilege('audit_trail_report', 'can_view')) {
 								?>
-								<li class="<?php echo set_Submenu('audit/index'); ?>"><a href="<?php echo base_url(); ?>admin/audit"><i class="fa fa-angle-double-right"></i>
-										<?php echo $this->lang->line('audit') . " " . $this->lang->line('trail') . " " . $this->lang->line('report'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('audit/index'); ?>"><a href="<?php echo base_url(); ?>admin/audit"><i class="fa fa-angle-double-right"></i>
+										<?php echo $this->lang->line('audit') . " " . $this->lang->line('trail') . " " . $this->lang->line('report'); ?></a></li> -->
 								<?php
 							}
 							if ($this->rbac->hasPrivilege('commulative_report', 'can_view')) {
 								?>
-								<li class="<?php echo set_Submenu('admin/CommulativeReport'); ?>"><a href="<?php echo base_url(); ?>admin/CommulativeReport"><i class="fa fa-angle-double-right"></i>
-										<?php echo "Commulative Report"; ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('admin/CommulativeReport'); ?>"><a href="<?php echo base_url(); ?>admin/CommulativeReport"><i class="fa fa-angle-double-right"></i>
+										<?php echo "Commulative Report"; ?></a></li> -->
 								<?php
 							}
 							
@@ -1189,10 +1193,10 @@
 			if ($this->module_lib->hasActive('system_settings')) {
 				if (($this->rbac->hasPrivilege('general_setting', 'can_edit') ||
 				     $this->rbac->hasPrivilege('session_setting', 'can_view') ||
-				     $this->rbac->hasPrivilege('notification_setting', 'can_edit') ||
-				     $this->rbac->hasPrivilege('sms_setting', 'can_edit') ||
+				    //  $this->rbac->hasPrivilege('notification_setting', 'can_edit') ||
+				    //  $this->rbac->hasPrivilege('sms_setting', 'can_edit') ||
 				     $this->rbac->hasPrivilege('email_setting', 'can_edit') ||
-				     $this->rbac->hasPrivilege('payment_methods', 'can_edit') ||
+				    //  $this->rbac->hasPrivilege('payment_methods', 'can_edit') ||
 				     $this->rbac->hasPrivilege('languages', 'can_view') ||
 				     $this->rbac->hasPrivilege('languages', 'can_add') ||
 				     $this->rbac->hasPrivilege('backup_restore', 'can_view') ||
@@ -1217,7 +1221,7 @@
 							}
 							if ($this->rbac->hasPrivilege('notification_setting', 'can_view')) {
 								?>
-								<li class="<?php echo set_Submenu('notification/setting'); ?>"><a href="<?php echo base_url(); ?>admin/notification/setting"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('notification_setting'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('notification/setting'); ?>"><a href="<?php echo base_url(); ?>admin/notification/setting"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('notification_setting'); ?></a></li> -->
 								<?php
 							}
 							
@@ -1225,7 +1229,7 @@
 							
 							if ($this->rbac->hasPrivilege('sms_setting', 'can_view')) {
 								?>
-								<li class="<?php echo set_Submenu('smsconfig/index'); ?>"><a href="<?php echo base_url(); ?>smsconfig"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('sms_setting'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('smsconfig/index'); ?>"><a href="<?php echo base_url(); ?>smsconfig"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('sms_setting'); ?></a></li> -->
 								<?php
 							}
 							if ($this->rbac->hasPrivilege('email_setting', 'can_view')) {
@@ -1236,12 +1240,12 @@
 							
 							if ($this->rbac->hasPrivilege('payment_methods', 'can_view')) {
 								?>
-								<li class="<?php echo set_Submenu('admin/paymentsettings'); ?>"><a href="<?php echo base_url(); ?>admin/paymentsettings"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('payment_methods'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('admin/paymentsettings'); ?>"><a href="<?php echo base_url(); ?>admin/paymentsettings"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('payment_methods'); ?></a></li> -->
 								<?php
 							}
 							if ($this->rbac->hasPrivilege('print_header_footer', 'can_view')) {
 								?>
-								<li class="<?php echo set_Submenu('admin/print_headerfooter'); ?>"><a href="<?php echo base_url(); ?>admin/print_headerfooter"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('print_headerfooter'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('admin/print_headerfooter'); ?>"><a href="<?php echo base_url(); ?>admin/print_headerfooter"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('print_headerfooter'); ?></a></li> -->
 							<?php }
 							if ($this->module_lib->hasActive('front_cms')) {
 								if ($this->rbac->hasPrivilege('front_cms_setting', 'can_view')) {
@@ -1276,10 +1280,10 @@
 							<?php }
 							if ($this->rbac->hasPrivilege('custom_fields','can_view')) {
 								?>
-								<li class="<?php echo set_Submenu('System Settings/customfield'); ?>"><a href="<?php echo base_url(); ?>admin/customfield"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('custom') . " " . $this->lang->line('fields'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('System Settings/customfield'); ?>"><a href="<?php echo base_url(); ?>admin/customfield"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('custom') . " " . $this->lang->line('fields'); ?></a></li> -->
 							<?php } if($this->rbac->hasPrivilege('system_fields','can_view')){
 								?>
-								<li class="<?php echo set_Submenu('System Settings/systemfield'); ?>"><a href="<?php echo base_url(); ?>admin/systemfield"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('system') . " " . $this->lang->line('fields'); ?></a></li>
+								<!-- <li class="<?php echo set_Submenu('System Settings/systemfield'); ?>"><a href="<?php echo base_url(); ?>admin/systemfield"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('system') . " " . $this->lang->line('fields'); ?></a></li> -->
 								<?php
 							}?>
 							<!--                        <li class="--><?php //echo set_Submenu('System Settings/updater'); ?><!--"><a href="--><?php //echo base_url(); ?><!--admin/updater"><i class="fa fa-angle-double-right"></i> --><?php //echo $this->lang->line('system_update')?><!--</a></li>  -->

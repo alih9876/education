@@ -461,6 +461,58 @@ class Student_model extends MY_Model
 
 
 
+    public function getStudentProgressReports($student_id = null)
+    {
+        // var_dump($id);
+        $this->db->select('`student_progress_report`.*,students.firstname,students.lastname,users.name AS `user_name`,users.email AS `user_email`,staff.name AS `teacher_name`')->from('student_progress_report');
+
+        $this->db->join('students', 'students.id = student_progress_report.student_id', 'left');
+        $this->db->join('users', 'users.id = students.parent_id', 'left');
+        $this->db->join('staff', 'staff.id = student_progress_report.teacher_id', 'left');
+
+        $this->db->where('student_progress_report.student_id', $student_id);
+        //  $this->db->where('users.role', 'student');
+        $this->db->order_by('student_progress_report.id', 'desc');
+        $query = $this->db->get();
+        return $query->result_array();
+        // var_dump($query);
+        // if ($id != null) {
+        //     // var_dump( $query->row_array());
+        //     return $query->row_array();
+        // } else {
+        //     return $query->result_array();
+        // }
+    }
+
+
+
+    public function getStudentProgressReportInfo($id = null)
+    {
+        // var_dump($id);
+        $this->db->select('`student_progress_report`.*,students.firstname,students.lastname,users.name AS `user_name`,users.email AS `user_email`,staff.name AS `teacher_name`')->from('student_progress_report');
+
+        $this->db->join('students', 'students.id = student_progress_report.student_id', 'left');
+        $this->db->join('users', 'users.id = students.parent_id', 'left');
+        $this->db->join('staff', 'staff.id = student_progress_report.teacher_id', 'left');
+
+        $this->db->where('student_progress_report.id', $id);
+        //  $this->db->where('users.role', 'student');
+        $this->db->order_by('student_progress_report.id', 'desc');
+        $query = $this->db->get();
+        return $query->row_array();
+        // var_dump($query);
+        // if ($id != null) {
+        //     // var_dump( $query->row_array());
+        //     return $query->row_array();
+        // } else {
+        //     return $query->result_array();
+        // }
+    }
+
+
+
+
+
 
 
     public function get3($id = null)
@@ -964,9 +1016,72 @@ class Student_model extends MY_Model
                 $this->db->where_in("student_session.class_id", "");
             }
         }
+        $this->db->select('classes.id AS `class_id`,students.id,users.name AS `user_name`,users.childs AS `total_students`,users.phone_number AS `user_number`,users.email AS `user_email`,students.family_number,student_session.id as student_session_id,classes.class,sections.id AS `section_id`,sections.section,students.id,students.admission_no , students.roll_no,students.admission_date,students.firstname,  students.lastname,students.image,    students.mobileno, students.email ,students.state ,students.biometric_id,   students.city , students.pincode ,     students.religion,     students.dob ,students.current_address,    students.permanent_address,IFNULL(students.category_id, 0) as `category_id`,IFNULL(categories.category, "") as `category`,      students.adhar_no,students.samagra_id,students.bank_account_no,students.bank_name, students.ifsc_code ,students.father_name , students.guardian_name , students.guardian_relation,students.guardian_phone,students.guardian_address,students.is_active ,students.created_at ,students.updated_at,students.gender,students.rte,student_session.session_id,' . $field_variable)->from('students');
+        $this->db->join('student_session', 'student_session.student_id = students.id');
+        $this->db->join('classes', 'student_session.class_id = classes.id');
+        $this->db->join('users', 'users.family_number = students.family_number');
+        $this->db->join('sections', 'sections.id = student_session.section_id');
+        $this->db->join('categories', 'students.category_id = categories.id', 'left');
+        $this->db->where('student_session.session_id', $this->current_session);
+        $this->db->where('students.is_active', 'yes');
+        $this->db->group_start();
+        $this->db->like('CONCAT(students.firstname," ",students.lastname)', $searchterm);
+        $this->db->or_like('students.guardian_name', $searchterm);
+        $this->db->or_like('students.adhar_no', $searchterm);
+        $this->db->or_like('students.samagra_id', $searchterm);
+        $this->db->or_like('students.roll_no', $searchterm);
+        $this->db->or_like('students.family_number', $searchterm);
+        $this->db->or_like('students.admission_no', $searchterm);
+        $this->db->group_end();
+        $this->db->group_by('students.family_number', 'asc');
+        $this->db->order_by('students.id');
+        $query = $this->db->get();
+        // echo $this->db->last_query();die;
+        return $query->result_array();
+    }
+
+
+
+
+
+    public function searchStudentFullText($searchterm, $carray = null)
+    {
+        $userdata = $this->customlib->getUserData();
+        $staff_id = $userdata['id'];
+
+
+        $i = 1;
+        $custom_fields = $this->customfield_model->get_custom_fields('students', 1);
+
+        $field_var_array = array();
+        if (!empty($custom_fields)) {
+            foreach ($custom_fields as $custom_fields_key => $custom_fields_value) {
+                $tb_counter = "table_custom_" . $i;
+                array_push($field_var_array, 'table_custom_' . $i . '.field_value as ' . $custom_fields_value->name);
+                $this->db->join('custom_field_values as ' . $tb_counter, 'students.id = ' . $tb_counter . '.belong_table_id AND ' . $tb_counter . '.custom_field_id = ' . $custom_fields_value->id, 'left');
+                $i++;
+            }
+        }
+
+        $field_variable = implode(',', $field_var_array);
+
+        if (($userdata["role_id"] == 2) && ($userdata["class_teacher"] == "yes")) {
+            if (!empty($carray)) {
+
+                $this->db->where_in("student_session.class_id", $carray);
+                $sections = $this->teacher_model->get_teacherrestricted_modeallsections($staff_id);
+                foreach ($sections as $key => $value) {
+                    $sections_id[] = $value['section_id'];
+                }
+                $this->db->where_in("student_session.section_id", $sections_id);
+            } else {
+                $this->db->where_in("student_session.class_id", "");
+            }
+        }
         $this->db->select('classes.id AS `class_id`,students.id,student_session.id as student_session_id,classes.class,sections.id AS `section_id`,sections.section,students.id,students.admission_no , students.roll_no,students.admission_date,students.firstname,  students.lastname,students.image,    students.mobileno, students.email ,students.state ,students.biometric_id,   students.city , students.pincode ,     students.religion,     students.dob ,students.current_address,    students.permanent_address,IFNULL(students.category_id, 0) as `category_id`,IFNULL(categories.category, "") as `category`,      students.adhar_no,students.samagra_id,students.bank_account_no,students.bank_name, students.ifsc_code ,students.father_name , students.guardian_name , students.guardian_relation,students.guardian_phone,students.guardian_address,students.is_active ,students.created_at ,students.updated_at,students.gender,students.rte,student_session.session_id,' . $field_variable)->from('students');
         $this->db->join('student_session', 'student_session.student_id = students.id');
         $this->db->join('classes', 'student_session.class_id = classes.id');
+        $this->db->join('users', 'users.family_number = students.family_number');
         $this->db->join('sections', 'sections.id = student_session.section_id');
         $this->db->join('categories', 'students.category_id = categories.id', 'left');
         $this->db->where('student_session.session_id', $this->current_session);
@@ -984,6 +1099,8 @@ class Student_model extends MY_Model
         // echo $this->db->last_query();die;
         return $query->result_array();
     }
+
+
 
     public function admission_report($searchterm, $carray = null, $condition = null)
     {
@@ -1414,6 +1531,34 @@ class Student_model extends MY_Model
 
             return $insert_id;
         }
+
+
+    }
+
+
+    public function addStudentProgress($data)
+    {
+
+
+        if (isset($data['id'])) {
+            $this->db->where('id', $data['id']);
+            $this->db->update('student_progress_report', $data);
+            $message = UPDATE_RECORD_CONSTANT . " On student_progress_report id " . $data['id'];
+            $action = "Update";
+            $record_id = $insert_id = $data['id'];
+            $this->log($message, $record_id, $action);
+
+        }
+        else{
+            $this->db->insert('student_progress_report', $data);
+            $insert_id = $this->db->insert_id();
+            $message = INSERT_RECORD_CONSTANT . " On student_progress_report id " . $insert_id;
+            $action = "Insert";
+            $record_id = $insert_id;
+            $this->log($message, $record_id, $action);
+        }
+            return $record_id;
+   
 
 
     }
@@ -2546,6 +2691,25 @@ class Student_model extends MY_Model
         return $count;
     }
 
+
+
+
+    public function deleteStudentProgress($id)
+    {
+        $this->db->trans_start();
+
+
+        $this->db->where('id', $id);
+        $this->db->delete('student_progress_report');
+
+        $this->db->trans_complete();
+
+        if ($this->db->trans_status() === false) {
+            return false;
+        } else {
+            return true;
+        }
+    }
 
 
 

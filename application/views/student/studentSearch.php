@@ -109,15 +109,18 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                         <thead>
                                             <tr>
                                                 
-                                                <th><?php echo $this->lang->line('Family_No'); ?></th>
+                                                <th><?php echo $this->lang->line('admission_no'); ?></th>
+                                                <!-- <th><?php echo $this->lang->line('Family_No'); ?></th> -->
                                             
-                                                
-                                                <th><?php echo $this->lang->line('Total Students'); ?></th>
+                                                <th><?php echo $this->lang->line('student'); ?> <?php echo $this->lang->line('name'); ?></th>
+                                                <th><?php echo $this->lang->line('Gender'); ?></th>
+                                                <th><?php echo $this->lang->line('phone'); ?></th>
+                                                <!-- <th><?php echo $this->lang->line('Total Students'); ?></th> -->
                                                 <!-- <th><?php echo $this->lang->line('class'); ?></th> -->
-                                                <?php if ($sch_setting->father_name) {  ?>
+                                                <!-- <?php if ($sch_setting->father_name) {  ?>
                                                     <th><?php echo $this->lang->line('Parent Name'); ?></th>
-                                                <?php } ?>
-                                                <th><?php echo $this->lang->line('Email'); ?></th>
+                                                <?php } ?> -->
+                                          
                                               
                                                 <?php if ($sch_setting->category) {
                                                   ?>
@@ -126,7 +129,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 <?php }
                                             } if ($sch_setting->mobile_no) {
                                              ?>
-                                             <th><?php echo $this->lang->line('mobile_no'); ?></th>
+                                              <th><?php echo $this->lang->line('date_of_birth'); ?></th>
                                              <?php 
                                          }
                                       
@@ -146,71 +149,76 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                         foreach ($resultlist as $student) {
                                             ?>
                                             <tr>
-                                                
-                                                <td><?php echo $student['family_number']; ?></td>
+                                                   <td><?php echo $student['admission_no']; ?></td>
+                                                <!-- <td><?php echo $student['family_number']; ?></td> -->
                                               
-                                             <td>
-                                             <!-- <?php echo base_url(); ?>student/view/<?php echo $student['id']; ?> -->
-                                                <?php echo $student['total_students']; ?>
-                                            
+                                                <td>
+                                          
+                                             <a href="<?php echo base_url(); ?>student/view/<?php echo $student['id']; ?>">
+                                                <?php echo $student['firstname'] . " " . $student['lastname']; ?>  
+                                                </a>
                                         </td>
+
                                         <!-- <td><?php echo $student['class'] . "(" . $student['section'] . ")" ?></td> -->
-                                        <?php if ($student['user_name']) {  ?>
-                                           <td><?php echo $student['user_name']; ?></td>
-                                       <?php }?>
-                                       <td><?php
-                                       if ($student['user_email'] != null) {
-                                        echo $student['user_email'];
-                                    }
-                                    ?></td>
+                                        <td><?php echo $student['gender']; ?></td>
+
+                                        <td><?php echo $student['mobileno']; ?></td>
                                   
-                                    <?php if ($sch_setting->category) {  ?>
+                                    <!-- <?php if ($sch_setting->category) {  ?>
                                  
                                     <?php } if ($student['user_number']) {  ?>
                                         <td><?php echo $student['user_number']; ?></td>
                                     <?php }
                                 
-                                ?>
+                                ?> -->
 
+ <td><?php
+                                                if (!empty($student['dob'])) {
+                                                    echo date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($student['dob']));
+                                                }
+                                                ?></td>
                                 <td class="pull-right">
-                                <!-- <a href="<?php echo base_url(); ?>student/create1/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo "Standing Order Form"; ?>" >
+                                <a href="<?php echo base_url(); ?>student/create1/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo "Standing Order Form"; ?>" >
                                         <i class="fa fa-wpforms"></i>
-                                    </a> -->
+                                    </a>
 
 
 
-                                    <!-- <a href="<?php echo base_url(); ?>student/create2/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo "Student Concern Form"; ?>" >
+                                    <a href="<?php echo base_url(); ?>student/create2/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo "Student Concern Form"; ?>" >
                                         <i class="fa fa-wpforms"></i>
-                                    </a> -->
+                                    </a>
 
+                                    <?php
+                                    if ($this->rbac->hasPrivilege('student_progress_report', 'can_view')) {
+                                        ?>
 
-                                    <!-- <a href="<?php echo base_url(); ?>student/view1/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php "View Standing Order Form"; ?>" >
+                                    <a href="<?php echo base_url(); ?>student/progress_report/<?php echo $student['id'] ?>/<?php echo $student['student_session_id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo "Student Progress Report"; ?>" >
                                         <i class="fa fa-reorder"></i>
-                                    </a> -->
+                                    </a>
+<?php } ?>
 
 
-
-                                      <!-- <a href="<?php echo base_url(); ?>student/view2/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php "View Student Concern Form"; ?>" >
+                                      <a href="<?php echo base_url(); ?>student/view2/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php "View Student Concern Form"; ?>" >
                                         <i class="fa fa-reorder"></i>
-                                    </a> -->
+                                    </a>
 
 
-                                    <!-- <a href="<?php echo base_url(); ?>student/view/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('show'); ?>" >
+                                    <a href="<?php echo base_url(); ?>student/view/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('show'); ?>" >
                                         <i class="fa fa-reorder"></i>
-                                    </a> -->
+                                    </a>
                                     <?php
                                     if ($this->rbac->hasPrivilege('student', 'can_edit')) {
                                         ?>
-                                        <!-- <a href="<?php echo base_url(); ?>student/edit/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                                        <a href="<?php echo base_url(); ?>student/edit/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                             <i class="fa fa-pencil"></i>
-                                        </a> -->
+                                        </a>
                                         <?php
                                     }
                                     if ($this->rbac->hasPrivilege('collect_fees', 'can_add')) {
                                         ?>
-                                        <a href="<?php echo base_url(); ?>studentfee/addfee/<?php echo $student['student_session_id'] ?>/<?php echo $student['family_number'] ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="<?php echo $this->lang->line('add_fees'); ?>">
+                                        <!-- <a href="<?php echo base_url(); ?>studentfee/addfee/<?php echo $student['student_session_id'] ?>/<?php echo $student['family_number'] ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="<?php echo $this->lang->line('add_fees'); ?>">
                                             <span ><?php echo $currency_symbol; ?></span>
-                                        </a>
+                                        </a> -->
                                     <?php } ?>
                                 </td>
                             </tr>

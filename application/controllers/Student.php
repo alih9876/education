@@ -487,11 +487,179 @@ class Student extends Admin_Controller
     }
 
 
+    public function progress_report($student_id,$student_session_id){
+        if (!$this->rbac->hasPrivilege('student_progress_report', 'can_view')) {
+            access_denied();
+        }
+
+        $data['title']         = 'Student Progress Report';
+        $progress_reports               = $this->student_model->getStudentProgressReports($student_id);
+        $data['progress_reports']         =  $progress_reports;
+        $data['student_id']         =  $student_id;
+        $data['student_session_id']         =  $student_session_id;
+        $this->load->view('layout/header', $data);
+        $this->load->view('student/studentProgressReportList', $data);
+        $this->load->view('layout/footer', $data);
+        // print_r($data['progress_reports']);
+        // exit;
+    }
+
+
+    public function progress_create($student_id,$student_session_id){
+        if (!$this->rbac->hasPrivilege('student_progress_report', 'can_add')) {
+            access_denied();
+        }
+
+        $staffid       = $this->customlib->getStaffID();
+        $teacher               = $this->staff_model->get();
+        $data['teachers']      = $teacher;
+        $data['teacher_id']      = $staffid;
+        $teacher_info               = $this->staff_model->get($staffid);
+        $teacher_name = $teacher_info['name'];
+        $data['teacher_name']      = $teacher_name;
+        // print_r($staffid);
+        // exit;
+        $data['title']         = 'Add Student Progress';
+        $progress_reports               = $this->student_model->getStudentProgressReports($student_id);
+        $data['progress_reports']         =  $progress_reports;
+        $data['student_id']         =  $student_id;
+        $data['student_session_id']         =  $student_session_id;
+        $student_info=$this->student_model->get($student_id);
+        $student_name = $student_info['firstname'].' '.$student_info['lastname'];
+        $data['student_name']         =  $student_name;
+        $this->form_validation->set_rules('teacher_id', "Teacher", 'trim|required|xss_clean');
+        $this->form_validation->set_rules('student_id', "Student", 'trim|required|xss_clean');
+        $this->form_validation->set_rules('student_session_id', "Student Session ID", 'trim|required|xss_clean');
+        $this->form_validation->set_rules('progress', "Progress", 'trim|required|xss_clean');
+      
+        if ($this->form_validation->run() == false) {
+    
+            $this->load->view('layout/header', $data);
+            $this->load->view('student/studentProgressCreate', $data);
+            $this->load->view('layout/footer', $data);
+        }
+        else{
+            $student_id = $this->input->post('student_id');
+            $student_session_id = $this->input->post('student_session_id');
+            $data_insert = array(
+                'student_id'           => $this->input->post('student_id'),
+                'student_session_id'           => $this->input->post('student_session_id'),
+                'teacher_id'           => $this->input->post('teacher_id'),
+                'progress'           => $this->input->post('progress'),
+                'date'           => date('Y-m-d'),
+            );
+
+
+    
+                $insert_id = $this->student_model->addStudentProgress($data_insert);
+                $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('success_message') . '</div>');
+                redirect('student/progress_report/'.$student_id.'/'.$student_session_id);
+
+        }
+    }
+
+
+
+    public function progress_view($id){
+        if (!$this->rbac->hasPrivilege('student_progress_report', 'can_view')) {
+            access_denied();
+        }
+
+        $data['title']         = 'View Student Progress Report';
+        $progress_report               = $this->student_model->getStudentProgressReportInfo($id);
+        $data['progress_report']         =  $progress_report;
+    
+        $this->load->view('layout/header', $data);
+        $this->load->view('student/studentProgressReportView', $data);
+        $this->load->view('layout/footer', $data);
+        // print_r($data['progress_reports']);
+        // exit;
+    }
+
+
+
+
+    public function progress_delete($id,$student_id,$student_session_id){
+        if (!$this->rbac->hasPrivilege('student_progress_report', 'can_delete')) {
+            access_denied();
+        }
+
+        $this->student_model->deleteStudentProgress($id);
+        redirect('student/progress_report/'.$student_id.'/'.$student_session_id);
+
+
+      
+    
+        // $this->load->view('layout/header', $data);
+        // $this->load->view('student/studentProgressReportView', $data);
+        // $this->load->view('layout/footer', $data);
+        // print_r($data['progress_reports']);
+        // exit;
+    }
 
 
 
 
 
+    public function progress_edit($id,$student_id,$student_session_id){
+        if (!$this->rbac->hasPrivilege('student_progress_report', 'can_edit')) {
+            access_denied();
+        }
+
+        $staffid       = $this->customlib->getStaffID();
+        $teacher               = $this->staff_model->get();
+        $data['teachers']      = $teacher;
+        $data['id']      = $id;
+        $data['teacher_id']      = $staffid;
+        $teacher_info               = $this->staff_model->get($staffid);
+        $teacher_name = $teacher_info['name'];
+        $data['teacher_name']      = $teacher_name;
+        // print_r($staffid);
+        // exit;
+        $data['title']         = 'Edit Student Progress';
+        $progress_report               = $this->student_model->getStudentProgressReportInfo($id);
+        $data['progress_report']         =  $progress_report;
+        $data['student_id']         =  $student_id;
+        $data['student_session_id']         =  $student_session_id;
+        $student_info=$this->student_model->get($student_id);
+        $student_name = $student_info['firstname'].' '.$student_info['lastname'];
+        $data['student_name']         =  $student_name;
+        $this->form_validation->set_rules('teacher_id', "Teacher", 'trim|required|xss_clean');
+        $this->form_validation->set_rules('student_id', "Student", 'trim|required|xss_clean');
+        $this->form_validation->set_rules('student_session_id', "Student Session ID", 'trim|required|xss_clean');
+        $this->form_validation->set_rules('progress', "Progress", 'trim|required|xss_clean');
+      
+        if ($this->form_validation->run() == false) {
+    
+            $this->load->view('layout/header', $data);
+            $this->load->view('student/studentProgressEdit', $data);
+            $this->load->view('layout/footer', $data);
+        }
+        else{
+            $student_id = $this->input->post('student_id');
+            $student_session_id = $this->input->post('student_session_id');
+            $data_insert = array(
+                'id'=>$id,
+                'student_id'           => $this->input->post('student_id'),
+                'student_session_id'           => $this->input->post('student_session_id'),
+                'teacher_id'           => $this->input->post('teacher_id'),
+                'progress'           => $this->input->post('progress'),
+                'date'           => date('Y-m-d'),
+            );
+
+
+    
+                $insert_id = $this->student_model->addStudentProgress($data_insert);
+                $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('Record Updated Successfully') . '</div>');
+                redirect('student/progress_report/'.$student_id.'/'.$student_session_id);
+
+        }
+    }
+
+
+
+
+    
 
 
 
@@ -3350,7 +3518,8 @@ public function create2($id){
                         $data['class_id']    = $this->input->post('class_id');
                         $data['section_id']  = $this->input->post('section_id');
                         $data['search_text'] = $this->input->post('search_text');
-                        $resultlist          = $this->student_model->searchByClassSection($class, $section);
+                        // $resultlist          = $this->student_model->searchByClassSection($class, $section);
+                        $resultlist          = $this->student_model->searchStudentByClassSection($class, $section);
                         $data['resultlist']  = $resultlist;
                         $title               = $this->classsection_model->getDetailbyClassSection($data['class_id'], $data['section_id']);
                         $data['title']       = 'Student Details for ' . $title['class'] . "(" . $title['section'] . ")";
@@ -3359,7 +3528,8 @@ public function create2($id){
                     $data['searchby'] = "text";
 
                     $data['search_text'] = trim($this->input->post('search_text'));
-                    $resultlist          = $this->student_model->searchFullText($search_text, $carray);
+                    // $resultlist          = $this->student_model->searchFullText($search_text, $carray);
+                    $resultlist          = $this->student_model->searchStudentFullText($search_text, $carray);
                     $data['resultlist']  = $resultlist;
                     $data['title']       = 'Search Details: ' . $data['search_text'];
                 }

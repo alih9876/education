@@ -93,17 +93,22 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                 <thead>
 
                                     <tr>
-                                        <th><?php echo $this->lang->line('class'); ?></th>
-                                        <th><?php echo $this->lang->line('section'); ?></th>
+                                        <!-- <th><?php echo $this->lang->line('class'); ?></th> -->
+                                        <th><?php echo $this->lang->line('Family Number'); ?></th>
+
+                                        <th><?php echo $this->lang->line('Total Students'); ?></th>
+                                        <!-- <th><?php echo $this->lang->line('section'); ?></th> -->
 										
-                                        <th><?php echo $this->lang->line('admission_no'); ?></th>
+                                        <th><?php echo $this->lang->line('Parent Name'); ?></th>
+                                        <!-- <th><?php echo $this->lang->line('admission_no'); ?></th> -->
 									
-                                        <th><?php echo $this->lang->line('student'); ?> <?php echo $this->lang->line('name'); ?></th>
+                                        <th><?php echo $this->lang->line('Email'); ?></th>
+                                        <!-- <th><?php echo $this->lang->line('student'); ?> <?php echo $this->lang->line('name'); ?></th> -->
 										<?php if ($sch_setting->father_name) {  ?>
-                                        <th><?php echo $this->lang->line('father_name'); ?></th>
+                                        <!-- <th><?php echo $this->lang->line('father_name'); ?></th> -->
 										<?php } ?>
-                                        <th><?php echo $this->lang->line('date_of_birth'); ?></th>
-                                        <th><?php echo $this->lang->line('phone'); ?></th>
+                                        <!-- <th><?php echo $this->lang->line('date_of_birth'); ?></th> -->
+                                        <th><?php echo $this->lang->line('mobile_no'); ?></th>
                                         <th class="text-right"><?php echo $this->lang->line('action'); ?></th>
 
                                     </tr>
@@ -114,25 +119,41 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                     foreach ($resultlist as $student) {
                                         ?>
                                         <tr>
-                                            <td><?php echo $student['class']; ?></td>
-                                            <td><?php echo $student['section']; ?></td>
+                                            <!-- <td><?php echo $student['class']; ?></td> -->
+                                            <td><?php echo $student['family_number']; ?></td>
+
+                                            <td>
+                                             <!-- <?php echo base_url(); ?>student/view/<?php echo $student['id']; ?> -->
+                                                <?php echo $student['total_students']; ?>  
+                                        </td>
+                                            <!-- <td><?php echo $student['section']; ?></td> -->
 											
-                                            <td><?php echo $student['admission_no']; ?></td>
-											
-                                            <td><?php echo $student['firstname'] . " " . $student['lastname']; ?></td>
-											<?php if ($sch_setting->father_name) {  ?>
-                                            <td><?php echo $student['father_name']; ?></td>
+                                            <?php if ($student['user_name']) {  ?>
+                                                <td><?php echo $student['user_name']; ?></td>
 											<?php } ?>
+
                                             <td><?php
+                                       if ($student['user_email'] != null) {
+                                        echo $student['user_email'];
+                                    }
+                                    ?></td>
+                                            <!-- <td><?php echo $student['admission_no']; ?></td> -->
+											
+                                            <?php  if ($student['user_number']) {  ?>
+                                        <td><?php echo $student['user_number']; ?></td>
+                                    <?php } ?>
+                                            <!-- <td><?php echo $student['firstname'] . " " . $student['lastname']; ?></td> -->
+											
+                                            <!-- <td><?php
                                                 if (!empty($student['dob'])) {
                                                     echo date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($student['dob']));
                                                 }
-                                                ?></td>
-                                            <td><?php echo $student['guardian_phone']; ?></td>
+                                                ?></td> -->
+                                            <!-- <td><?php echo $student['guardian_phone']; ?></td> -->
                                             <td class="pull-right">
                                                     <?php if ($this->rbac->hasPrivilege('collect_fees', 'can_add')) { ?>
                                                        
-                                                    <a  href="<?php echo base_url(); ?>studentfee/addfee/<?php echo $student['student_session_id'] ?>" class="btn btn-info btn-xs" data-toggle="tooltip" title="" data-original-title="">
+                                                    <a  href="<?php echo base_url(); ?>studentfee/addfee/<?php echo $student['student_session_id'] ?>/<?php echo $student['family_number'] ?>" class="btn btn-info btn-xs" data-toggle="tooltip" title="" data-original-title="">
                                                     <?php echo $currency_symbol; ?> <?php echo $this->lang->line('collect_fees'); ?>
                                                     </a>
         <?php } ?>

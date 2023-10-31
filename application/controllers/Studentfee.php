@@ -177,6 +177,8 @@ class Studentfee extends Admin_Controller
                 } else if ($search == 'search_full') {
                     $resultlist         = $this->student_model->searchFullText($search_text);
                     $data['resultlist'] = $resultlist;
+                    // print_r($data['resultlist']);
+                    // exit;
                 }
                 $this->load->view('layout/header', $data);
                 $this->load->view('studentfee/studentfeeSearch', $data);
