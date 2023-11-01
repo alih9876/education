@@ -2281,9 +2281,34 @@ public function create2($id){
 
 
 
+public function add_months($months, DateTime $dateObject) 
+    {
+        $next = new DateTime($dateObject->format('Y-m-d'));
+        $next->modify('last day of +'.$months.' month');
+
+        if($dateObject->format('d') > $next->format('d')) {
+            return $dateObject->diff($next);
+        } else {
+            return new DateInterval('P'.$months.'M');
+        }
+    }
 
 
+public function endCycle($d1, $months)
+    {
+        $date = new DateTime($d1);
 
+        // call second function to add the months
+        $newDate = $date->add($this->add_months($months, $date));
+
+        // // goes back 1 day from date, remove if you want same day of month
+        // $newDate->sub(new DateInterval('P1D')); 
+
+        //formats final date to Y-m-d form
+        $dateReturned = $newDate->format('Y-m-d'); 
+
+        return $dateReturned;
+    }
 
 
     public function create()
@@ -2588,6 +2613,8 @@ public function create2($id){
             }
           
      
+            // print_r($monthsArray);
+            // exit;
           
     
          
@@ -2697,6 +2724,7 @@ public function create2($id){
 
                
               
+         
                 $monthsArray = array();
                 $for_current_month = $this->input->post('for_current_month');
                 if($for_current_month == "no"){
@@ -2704,8 +2732,12 @@ public function create2($id){
                     $session_from = $session_detail['from'];
                     $session_to = $session_detail['to'];
                     if($session_from && $session_to){
-                        $month_number = date('n',strtotime('+1 month'));
-                        $month_date = date('Y-m-d',strtotime('+1 month'));
+                        $current_date = date('Y-m-d');
+                        $nMonths = 1;
+                        $month_date = $this->endCycle($current_date, $nMonths);
+                        $month_number = date('n',strtotime($month_date));
+                        // $month_number = date('n',strtotime('+1 month'));
+                        // $month_date = date('Y-m-d',strtotime('+1 month'));
                         $datetime1 = new DateTime($session_to);
                         $datetime2 = new DateTime($month_date);
                         $monthsArray = array();
