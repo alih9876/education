@@ -49,6 +49,11 @@
                          <li class="col-lg-4 col-md-4 col-sm-6 <?php echo set_SubSubmenu('Reports/student_information/evaluation_report'); ?>"><a href="<?php echo base_url(); ?>homework/evaluation_report"><i class="fa fa-file-text-o"></i> <?php echo $this->lang->line('homework')." ".$this->lang->line('evaluation_report'); ?></a></li>
                        <?php }  ?>
 
+                       <?php
+                        	 if ($this->rbac->hasPrivilege('student_progress_report', 'can_view')) {
+                                ?>
+        <li class="col-lg-4 col-md-4 col-sm-6 <?php echo set_SubSubmenu('Reports/student_information/student_progress_report'); ?>"><a href="<?php echo base_url(); ?>student/studentprogressreport"><i class="fa fa-file-text-o"></i> <?php echo $this->lang->line('Student Progress Report'); ?></a></li>
+                                <?php } ?>
                         </ul>
                     </div>
                 </div>

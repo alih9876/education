@@ -94,12 +94,31 @@
                                                 </div>
                                             </div>
                                         </div>
+
+
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="exampleInputEmail1"><?php echo "Month/Year"; ?></label><small class="req"> *</small>
+                                                    <select  id="month_year" name="month_year" class="form-control" required>
+                                                    <option value=""><?php echo $this->lang->line('select'); ?></option>
+                                                    <?php if(!empty($month_years)){ ?>
+                                                    <?php foreach ($month_years as $month_year) {
+                                                        ?>
+                                                        <option value="<?php echo $month_year; ?>"><?php echo $month_year; ?></option>
+                                                    <?php } } ?>
+                                                </select>
+                                                    <span class="text-danger"><?php echo form_error('month_year'); ?></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
                                       
                                         <div class="row">
                                         <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label for="exampleInputEmail1"><?php echo "Progress:"; ?></label><small class="req"> *</small>
-                                                    <textarea required id="progress" name="progress" placeholder=""  class="form-control" ><?php echo set_value('progress');?></textarea >
+                                                    <textarea style="width:100%;height:300px" required id="progress" name="progress" placeholder=""  class="form-control" ><?php echo set_value('progress');?></textarea >
                                                     <span class="text-danger"><?php echo form_error('progress'); ?></span>
                                                 </div>
                                             </div>

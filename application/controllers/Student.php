@@ -527,8 +527,26 @@ class Student extends Admin_Controller
         $student_info=$this->student_model->get($student_id);
         $student_name = $student_info['firstname'].' '.$student_info['lastname'];
         $data['student_name']         =  $student_name;
+
+        $session                    = $this->setting_model->getCurrentSession();
+        $session_detail                   = $this->session_model->get($session);
+        $session_from = $session_detail['from'];
+        $session_to = $session_detail['to'];
+        $monthsAndYears = array();
+        if($session_from && $session_to){
+            $startDate = new DateTime($session_from);
+            $endDate = new DateTime($session_to);
+            while ($startDate <=  $endDate) {
+            $monthsAndYears[] =  $startDate->format('m-Y');
+            $startDate->add(new DateInterval('P1M'));
+            }
+            // print_r( $monthsAndYears);
+            // exit;
+        }
+        $data['month_years']         =  $monthsAndYears;
         $this->form_validation->set_rules('teacher_id', "Teacher", 'trim|required|xss_clean');
         $this->form_validation->set_rules('student_id', "Student", 'trim|required|xss_clean');
+        $this->form_validation->set_rules('month_year', "Month/Year", 'trim|required|xss_clean');
         $this->form_validation->set_rules('student_session_id', "Student Session ID", 'trim|required|xss_clean');
         $this->form_validation->set_rules('progress', "Progress", 'trim|required|xss_clean');
       
@@ -541,10 +559,23 @@ class Student extends Admin_Controller
         else{
             $student_id = $this->input->post('student_id');
             $student_session_id = $this->input->post('student_session_id');
+            $teacher_id = $this->input->post('teacher_id');
+            $month_year = $this->input->post('month_year');
+            $check_entry = $this->student_model->checkAlreadyProgressExists($student_id,$teacher_id,$month_year);
+            if(!empty($check_entry) && $check_entry){
+                $given_id = $check_entry['id'];
+                $given_student_id = $check_entry['student_id'];
+                $given_student_session_id = $check_entry['student_session_id'];
+                $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('Progress Report Already Added For Given Month! ') . '</div>');
+                redirect('student/progress_edit/'.$given_id.'/'.$given_student_id.'/'.$given_student_session_id);
+            }
+            // print_r( $check_entry);
+            // exit;
             $data_insert = array(
                 'student_id'           => $this->input->post('student_id'),
                 'student_session_id'           => $this->input->post('student_session_id'),
                 'teacher_id'           => $this->input->post('teacher_id'),
+                'month_year'           => $this->input->post('month_year'),
                 'progress'           => $this->input->post('progress'),
                 'date'           => date('Y-m-d'),
             );
@@ -624,8 +655,27 @@ class Student extends Admin_Controller
         $student_info=$this->student_model->get($student_id);
         $student_name = $student_info['firstname'].' '.$student_info['lastname'];
         $data['student_name']         =  $student_name;
+
+        $session                    = $this->setting_model->getCurrentSession();
+        $session_detail                   = $this->session_model->get($session);
+        $session_from = $session_detail['from'];
+        $session_to = $session_detail['to'];
+        $monthsAndYears = array();
+        if($session_from && $session_to){
+            $startDate = new DateTime($session_from);
+            $endDate = new DateTime($session_to);
+            while ($startDate <=  $endDate) {
+            $monthsAndYears[] =  $startDate->format('m-Y');
+            $startDate->add(new DateInterval('P1M'));
+            }
+            // print_r( $monthsAndYears);
+            // exit;
+        }
+        $data['month_years']         =  $monthsAndYears;
+
         $this->form_validation->set_rules('teacher_id', "Teacher", 'trim|required|xss_clean');
         $this->form_validation->set_rules('student_id', "Student", 'trim|required|xss_clean');
+        $this->form_validation->set_rules('month_year', "Month/Year", 'trim|required|xss_clean');
         $this->form_validation->set_rules('student_session_id', "Student Session ID", 'trim|required|xss_clean');
         $this->form_validation->set_rules('progress', "Progress", 'trim|required|xss_clean');
       
@@ -638,11 +688,27 @@ class Student extends Admin_Controller
         else{
             $student_id = $this->input->post('student_id');
             $student_session_id = $this->input->post('student_session_id');
+            $teacher_id = $this->input->post('teacher_id');
+            $month_year = $this->input->post('month_year');
+            $old_month_year = $progress_report['month_year'];
+            if($month_year != $old_month_year){
+            $check_entry = $this->student_model->checkAlreadyProgressExists($student_id,$teacher_id,$month_year);
+            if(!empty($check_entry) && $check_entry){
+                $given_id = $check_entry['id'];
+                $given_student_id = $check_entry['student_id'];
+                $given_student_session_id = $check_entry['student_session_id'];
+                $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('Progress Report Already Added For Given Month! ') . '</div>');
+                redirect('student/progress_edit/'.$given_id.'/'.$given_student_id.'/'.$given_student_session_id);
+            }
+        }
+
+      
             $data_insert = array(
                 'id'=>$id,
                 'student_id'           => $this->input->post('student_id'),
                 'student_session_id'           => $this->input->post('student_session_id'),
                 'teacher_id'           => $this->input->post('teacher_id'),
+                'month_year'           => $this->input->post('month_year'),
                 'progress'           => $this->input->post('progress'),
                 'date'           => date('Y-m-d'),
             );
@@ -4649,5 +4715,57 @@ public function endCycle($d1, $months)
         // print_r($student_data);
         // exit;
     }
+
+
+
+
+    public function studentprogressreport()
+    {
+
+        if (!$this->rbac->hasPrivilege('student_progress_report', 'can_view')) {
+            access_denied();
+        }
+
+        $this->session->set_userdata('top_menu', 'Reports');
+        $this->session->set_userdata('sub_menu', 'Reports/student_information');
+        $this->session->set_userdata('subsub_menu', 'Reports/student_information/student_progress_report');
+        $data['title']           = 'Student Progress Report';
+        $student                   = $this->student_model->get();
+        $data['studentlist']       = $student;
+        $data['sch_setting']     = $this->sch_setting_detail;
+        $data['adm_auto_insert'] = $this->sch_setting_detail->adm_auto_insert;
+        $userdata                = $this->customlib->getUserData();
+        $sarray                  = array();
+
+        if (!empty($data["studentlist"])) {
+            foreach ($data["studentlist"] as $skey => $svalue) {
+
+                $sarray[] = $svalue["id"];
+            }
+        }
+
+        $teacherid       = $this->customlib->getStaffID();
+        $student_id   = $this->input->post("student_id");
+   
+        $this->form_validation->set_rules('student_id', $this->lang->line('class'), 'trim|required|xss_clean');
+  
+        if ($this->form_validation->run() == false) {
+            $resultlist         = $this->student_model->studentProgressReportDetails($sarray,$teacherid);
+            // $data["resultlist"] = "";
+            $data["resultlist"] =  $resultlist;
+            // print_r($resultlist);
+            // exit;
+        } else {
+
+            $resultlist         = $this->student_model->searchStudentProgressReportDetails($student_id, $teacherid);
+            $data["resultlist"] = $resultlist;
+        }
+
+        $this->load->view("layout/header", $data);
+        $this->load->view("student/progressReport", $data);
+        $this->load->view("layout/footer", $data);
+    }
+
+
 
 }

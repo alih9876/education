@@ -87,13 +87,28 @@
                                                 </div>
                                             </div>
                                         </div>
+
+
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                           
+                                                    <label for="exampleInputEmail1"><?php echo "Month/Year:"; ?></label><small class="req"> </small>
+                                                    <input id="month_year" name="month_year" placeholder="" type="text" class="form-control"  value="<?php echo $progress_report['month_year']; ?>" readonly />
+                                                    <span class="text-danger"><?php echo form_error('month_year'); ?></span>
+                                                 
+                                                    
+                                                </div>
+                                            </div>
+                                        </div>
+
                                       
                                         <div class="row">
                                         <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label for="exampleInputEmail1"><?php echo "Progress:"; ?></label><small class="req"> </small>
                                                 
-                                                    <textarea readonly id="progress" name="progress" placeholder=""  class="form-control" ><?php echo $progress_report['progress']; ?><?php echo set_value('progress');?></textarea >
+                                                    <textarea style="width:100%;height:300px" readonly id="progress" name="progress" placeholder=""  class="form-control" ><?php echo $progress_report['progress']; ?><?php echo set_value('progress');?></textarea >
                                                     <span class="text-danger"><?php echo form_error('progress'); ?></span>
                                                 </div>
                                             </div>

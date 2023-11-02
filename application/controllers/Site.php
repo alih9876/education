@@ -106,7 +106,8 @@ $app_name=$app_name[0]['name'];
                     if (isset($_SESSION['redirect_to']))
                         redirect($_SESSION['redirect_to']);
                     else
-                        redirect('admin/admin/dashboard');
+                        // redirect('admin/admin/dashboard');
+                        redirect('student/search');
                 }else {
                     $data['name'] = $app_name;
                     $data['error_message'] = $this->lang->line('your_account_is_disabled_please_contact_to_administrator');

@@ -193,19 +193,19 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                         ?>
 
                                     <a href="<?php echo base_url(); ?>student/progress_report/<?php echo $student['id'] ?>/<?php echo $student['student_session_id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo "Student Progress Report"; ?>" >
-                                        <i class="fa fa-reorder"></i>
+                                        <i class="fa fa-list"></i>
                                     </a>
 <?php } ?>
 
 
-                                      <a href="<?php echo base_url(); ?>student/view2/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php "View Student Concern Form"; ?>" >
-                                        <i class="fa fa-reorder"></i>
+                                      <!-- <a href="<?php echo base_url(); ?>student/view2/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php "View Student Concern Form"; ?>" >
+                                        <i class="fa fa-list"></i>
                                     </a>
 
 
                                     <a href="<?php echo base_url(); ?>student/view/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('show'); ?>" >
-                                        <i class="fa fa-reorder"></i>
-                                    </a>
+                                        <i class="fa fa-list"></i>
+                                    </a> -->
                                     <?php
                                     if ($this->rbac->hasPrivilege('student', 'can_edit')) {
                                         ?>

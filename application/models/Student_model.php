@@ -2713,4 +2713,60 @@ class Student_model extends MY_Model
 
 
 
+
+    public function studentProgressReportDetails($sarray,$teacher_id)
+    {
+        $userdata = $this->customlib->getUserData();
+
+        $this->db->select("student_progress_report.*,students.firstname,students.lastname,students.gender,users.name AS `user_name`,users.email AS `user_email`")->from('student_progress_report');
+        $this->db->join("students", "students.id = student_progress_report.student_id");
+        $this->db->join("users", "users.id = students.parent_id");
+        $this->db->where("students.is_active", "yes");
+        $this->db->where("student_progress_report.teacher_id", $teacher_id);
+    
+            if (!empty($sarray)) {
+
+                $this->db->where_in("student_progress_report.student_id", $sarray);
+            } else {
+                $this->db->where_in("student_progress_report.student_id", "");
+            }
+            $this->db->order_by('student_progress_report.id', 'desc');
+            $query = $this->db->get();
+
+        return $query->result_array();
+    }
+
+
+    public function searchStudentProgressReportDetails($student_id, $teacher_id)
+    {
+
+        $this->db->select("student_progress_report.*,students.firstname,students.lastname,students.gender,users.name AS `user_name`,users.email AS `user_email`")->from('student_progress_report');
+        $this->db->join("students", "students.id = student_progress_report.student_id");
+        $this->db->join("users", "users.id = students.parent_id");
+        $this->db->where("students.is_active", "yes");
+        $this->db->where("student_progress_report.teacher_id", $teacher_id);
+        $this->db->where("student_progress_report.student_id", $student_id);
+        $this->db->order_by('student_progress_report.id', 'desc');
+        $query = $this->db->get();
+
+        return $query->result_array();
+    }
+
+
+
+    public function checkAlreadyProgressExists($student_id, $teacher_id,$month_year)
+    {
+
+        $this->db->select("student_progress_report.*")->from('student_progress_report');
+        $this->db->where("student_progress_report.teacher_id", $teacher_id);
+        $this->db->where("student_progress_report.student_id", $student_id);
+        $this->db->where("student_progress_report.month_year", $month_year);
+        $this->db->order_by('student_progress_report.id', 'desc');
+        $query = $this->db->get();
+
+        return $query->row_array();
+    }
+
+
+
 }

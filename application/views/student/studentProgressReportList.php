@@ -59,7 +59,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 <!-- <th><?php //echo $this->lang->line('class'); ?></th> -->
                                                 <th><?php echo $this->lang->line('Teacher Name'); ?></th>
                                                 <!-- <th><?php echo $this->lang->line('Progress'); ?></th> -->
-                                                <th><?php echo $this->lang->line('Added On'); ?></th>
+                                                <th><?php echo $this->lang->line('Month/Year'); ?></th>
                                             
 
                                         <th class="text-right"><?php echo $this->lang->line('action'); ?></th>
@@ -92,8 +92,9 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                  <?php echo $report['progress'];?>                                 
                                              </td> -->
                                              <td>
-                                                 <?php    echo date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($report['date']));?>                                 
-                                             </td>
+                                                 <!-- <?php    echo date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($report['date']));?>                                  -->
+                                                 <?php echo $report['month_year'];?>    
+                                                </td>
                                    
                                
 
@@ -102,7 +103,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                     if ($this->rbac->hasPrivilege('student_progress_report', 'can_view')) {
                                         ?>
                                     <a href="<?php echo base_url(); ?>student/progress_view/<?php echo $report['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('show'); ?>" >
-                                        <i class="fa fa-reorder"></i>
+                                        <i class="fa fa-eye"></i>
                                     </a>
                                     <?php } ?>
                                     <?php
