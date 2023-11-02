@@ -142,7 +142,7 @@
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('mobile_no'); ?></label>
+                                            <label for="exampleInputEmail1"><?php echo $this->lang->line('phone_number'); ?></label>
                                             <input id="mobileno" name="mobileno" placeholder="" type="text" class="form-control"  value="<?php echo set_value('mobileno'); ?>" />
                                             <span class="text-danger"><?php echo form_error('mobileno'); ?></span>
                                         </div>

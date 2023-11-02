@@ -598,40 +598,40 @@ class Student extends Admin_Controller
       
           
 
-       
-                $insert_id = $this->student_model->addStudentProgress($data_insert);
-                if ($parent_email != null) {
-                    // $this->_CI->mailer->send_mail($send_to, $subject, $msg);
-                    $month_year = $this->input->post('month_year');
-                    if($month_year){
-                        $temp = explode('-',$month_year);
-                        $month_number = $temp[0];
-                        $year_number = $temp[1];
-                        $fullMonthName = date('F', mktime(0, 0, 0, $month_number, 1));
-                    }
-                    $subject = "Student Progress Report(".$fullMonthName.' '.$year_number.')';
-                    // print_r($subject);
-                    // exit;
-                    $msg = '
-                    <!DOCTYPE html>
-    <html>
-    <head>
-        <title>Student Progress Report</title>
-    </head>
-    <body>
-        <h4>Teacher Name: '.$teacher_name.'</h4>
-        <h4>Student Name: '.$student_name.'</h4>
-        <h4>Progress: '.$this->input->post('progress').'</h4>
-        <h4>For Month: '.$fullMonthName.'</h4>
-        <h4>For year: '.$year_number.'</h4>
-        <p>Thank you</p>
-    </body>
-    </html>
-    ';
-                    $response=$this->mailer->send_mail($parent_email, $subject, $msg);
-                    // print_r($response);
-                    // exit;
+            if ($parent_email != null) {
+                // $this->_CI->mailer->send_mail($send_to, $subject, $msg);
+                $month_year = $this->input->post('month_year');
+                if($month_year){
+                    $temp = explode('-',$month_year);
+                    $month_number = $temp[0];
+                    $year_number = $temp[1];
+                    $fullMonthName = date('F', mktime(0, 0, 0, $month_number, 1));
                 }
+                $subject = "Student Progress Report(".$fullMonthName.' '.$year_number.')';
+                // print_r($subject);
+                // exit;
+                $msg = '
+                <!DOCTYPE html>
+<html>
+<head>
+    <title>Student Progress Report</title>
+</head>
+<body>
+    <h4>Teacher Name: '.$teacher_name.'</h4>
+    <h4>Student Name: '.$student_name.'</h4>
+    <h4>Progress: '.$this->input->post('progress').'</h4>
+    <h4>For Month: '.$fullMonthName.'</h4>
+    <h4>For year: '.$year_number.'</h4>
+    <p>Thank you</p>
+</body>
+</html>
+';
+                $response=$this->mailer->send_mail($parent_email, $subject, $msg);
+                // print_r($response);
+                // exit;
+            }
+                $insert_id = $this->student_model->addStudentProgress($data_insert);
+  
                 $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('success_message') . '</div>');
                 redirect('student/progress_report/'.$student_id.'/'.$student_session_id);
 
