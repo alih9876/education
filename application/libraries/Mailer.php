@@ -22,6 +22,7 @@ class Mailer
     public function send_mail($toemail, $subject, $body, $FILES = array(), $cc = "")
     {
 
+        // $this->CI->mail_config->email_type == "smtp";
         $mail          = new PHPMailer();
         $mail->CharSet = 'UTF-8';
         $school_name   = $this->sch_setting[0]['name'];
@@ -60,7 +61,10 @@ class Mailer
         $mail->Body    = $body;
         $mail->AltBody = $body;
         $mail->AddAddress($toemail);
+    //    print_r($mail);
+    //    exit;
         if ($mail->Send()) {
+            
             return true;
         } else {
             return false;

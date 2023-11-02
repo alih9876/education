@@ -152,6 +152,8 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 										
                                         <th><?php echo $this->lang->line('Parent Email'); ?></th>
                                         <th><?php echo $this->lang->line('Student Name'); ?></th>
+                                        <th><?php echo $this->lang->line('Family Number'); ?></th>
+                                        <th><?php echo $this->lang->line('Teacher Name'); ?></th>
                                         <th><?php echo $this->lang->line('Month/Year'); ?></th>
                                         <th><?php echo $this->lang->line('action'); ?></th>
                                     </tr>
@@ -172,7 +174,11 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                         <td>
                                             <a href="<?php echo base_url(); ?>student/view/<?php echo $student['student_id']; ?>"><?php echo $student['firstname'] . " " . $student['lastname']; ?></a>
                                         </td>
-									
+                                        <td><?php echo $student['family_number']; ?></td>
+                                        <?php  if ($student['teacher_name']) {  ?>
+                                        <td><?php echo $student['teacher_name']; ?></td>
+										<?php } ?>
+
                                         <td><?php echo $student['month_year']; ?></td>
                                         <td class="pull-right">
                                         <?php

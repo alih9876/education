@@ -2714,15 +2714,18 @@ class Student_model extends MY_Model
 
 
 
-    public function studentProgressReportDetails($sarray,$teacher_id)
+    public function studentProgressReportDetails($sarray,$teacher_id = null)
     {
         $userdata = $this->customlib->getUserData();
 
-        $this->db->select("student_progress_report.*,students.firstname,students.lastname,students.gender,users.name AS `user_name`,users.email AS `user_email`")->from('student_progress_report');
+        $this->db->select("student_progress_report.*,students.firstname,students.lastname,students.family_number,students.gender,users.name AS `user_name`,users.email AS `user_email`,staff.name AS `teacher_name`")->from('student_progress_report');
         $this->db->join("students", "students.id = student_progress_report.student_id");
         $this->db->join("users", "users.id = students.parent_id");
+        $this->db->join("staff", "staff.id = student_progress_report.teacher_id");
         $this->db->where("students.is_active", "yes");
+        if($teacher_id != null){
         $this->db->where("student_progress_report.teacher_id", $teacher_id);
+        }
     
             if (!empty($sarray)) {
 
@@ -2737,14 +2740,18 @@ class Student_model extends MY_Model
     }
 
 
-    public function searchStudentProgressReportDetails($student_id, $teacher_id)
+    public function searchStudentProgressReportDetails($student_id, $teacher_id = null)
     {
 
-        $this->db->select("student_progress_report.*,students.firstname,students.lastname,students.gender,users.name AS `user_name`,users.email AS `user_email`")->from('student_progress_report');
+        $this->db->select("student_progress_report.*,students.firstname,students.lastname,students.family_number,students.gender,users.name AS `user_name`,users.email AS `user_email`,staff.name AS `teacher_name`")->from('student_progress_report');
         $this->db->join("students", "students.id = student_progress_report.student_id");
         $this->db->join("users", "users.id = students.parent_id");
+        $this->db->join("staff", "staff.id = student_progress_report.teacher_id");
         $this->db->where("students.is_active", "yes");
-        $this->db->where("student_progress_report.teacher_id", $teacher_id);
+        if($teacher_id != null){
+            $this->db->where("student_progress_report.teacher_id", $teacher_id);
+            }
+      
         $this->db->where("student_progress_report.student_id", $student_id);
         $this->db->order_by('student_progress_report.id', 'desc');
         $query = $this->db->get();
@@ -2767,6 +2774,31 @@ class Student_model extends MY_Model
         return $query->row_array();
     }
 
+
+
+    public function getStudentParentInfo($student_id = null)
+    {
+        // var_dump($id);
+        $this->db->select('`students`.*,users.name AS `user_name`,users.email AS `user_email`,staff.name AS `teacher_name`')->from('students');
+
+        $this->db->join('users', 'users.id = students.parent_id', 'left');
+        $this->db->join('student_progress_report', 'student_progress_report.student_id = students.id', 'left');
+        $this->db->join('staff', 'staff.id = student_progress_report.teacher_id', 'left');
+     
+
+        $this->db->where('students.id', $student_id);
+        //  $this->db->where('users.role', 'student');
+        $this->db->order_by('students.id', 'desc');
+        $query = $this->db->get();
+        return $query->row_array();
+        // var_dump($query);
+        // if ($id != null) {
+        //     // var_dump( $query->row_array());
+        //     return $query->row_array();
+        // } else {
+        //     return $query->result_array();
+        // }
+    }
 
 
 }

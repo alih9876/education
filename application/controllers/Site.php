@@ -42,6 +42,7 @@ $app_name=$app_name[0]['name'];
 
         if ($this->auth->logged_in()) {
             $this->auth->is_logged_in(true);
+           
         }
 
         $data = array();
@@ -103,11 +104,16 @@ $app_name=$app_name[0]['name'];
                     $role_name = json_decode($role)->name;
                     $this->customlib->setUserLog($this->input->post('username'), $role_name);
 
-                    if (isset($_SESSION['redirect_to']))
+                    if (isset($_SESSION['redirect_to'])){
+                      
                         redirect($_SESSION['redirect_to']);
-                    else
+                        // redirect('student/search');
+                    }
+                    else{
+                        
                         // redirect('admin/admin/dashboard');
                         redirect('student/search');
+                    }
                 }else {
                     $data['name'] = $app_name;
                     $data['error_message'] = $this->lang->line('your_account_is_disabled_please_contact_to_administrator');

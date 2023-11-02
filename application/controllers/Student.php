@@ -8,14 +8,21 @@ class Student extends Admin_Controller
 {
 
     public $sch_setting_detail = array();
+    public $_CI;
 
     public function __construct()
     {
         parent::__construct();
+        $this->CI = &get_instance();
+        // $this->_CI->load->library('mailer');
+        // $this->_CI->mailer;
+        // $this->config_mailsms = $this->CI->config->item('mailsms');
+      
         $this->config->load('app-config');
         $this->load->library('smsgateway');
         $this->load->library('mailsmsconf');
         $this->load->library('encoding_lib');
+        $this->load->library('mailer');
         $this->load->model("classteacher_model");
         $this->load->model("timeline_model");
         $this->load->model("staff_model");
@@ -509,7 +516,11 @@ class Student extends Admin_Controller
         if (!$this->rbac->hasPrivilege('student_progress_report', 'can_add')) {
             access_denied();
         }
-
+        $parent_email = null;
+        $student_info               = $this->student_model->getStudentParentInfo($student_id);
+        $parent_email = $student_info['user_email'];
+        $teacher_name = $student_info['teacher_name'];
+        $student_name = $student_info['firstname'].' '.$student_info['lastname'];
         $staffid       = $this->customlib->getStaffID();
         $teacher               = $this->staff_model->get();
         $data['teachers']      = $teacher;
@@ -521,6 +532,10 @@ class Student extends Admin_Controller
         // exit;
         $data['title']         = 'Add Student Progress';
         $progress_reports               = $this->student_model->getStudentProgressReports($student_id);
+      
+       
+    
+      
         $data['progress_reports']         =  $progress_reports;
         $data['student_id']         =  $student_id;
         $data['student_session_id']         =  $student_session_id;
@@ -580,9 +595,43 @@ class Student extends Admin_Controller
                 'date'           => date('Y-m-d'),
             );
 
+      
+          
 
-    
+       
                 $insert_id = $this->student_model->addStudentProgress($data_insert);
+                if ($parent_email != null) {
+                    // $this->_CI->mailer->send_mail($send_to, $subject, $msg);
+                    $month_year = $this->input->post('month_year');
+                    if($month_year){
+                        $temp = explode('-',$month_year);
+                        $month_number = $temp[0];
+                        $year_number = $temp[1];
+                        $fullMonthName = date('F', mktime(0, 0, 0, $month_number, 1));
+                    }
+                    $subject = "Student Progress Report(".$fullMonthName.' '.$year_number.')';
+                    // print_r($subject);
+                    // exit;
+                    $msg = '
+                    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Student Progress Report</title>
+    </head>
+    <body>
+        <h4>Teacher Name: '.$teacher_name.'</h4>
+        <h4>Student Name: '.$student_name.'</h4>
+        <h4>Progress: '.$this->input->post('progress').'</h4>
+        <h4>For Month: '.$fullMonthName.'</h4>
+        <h4>For year: '.$year_number.'</h4>
+        <p>Thank you</p>
+    </body>
+    </html>
+    ';
+                    $response=$this->mailer->send_mail($parent_email, $subject, $msg);
+                    // print_r($response);
+                    // exit;
+                }
                 $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('success_message') . '</div>');
                 redirect('student/progress_report/'.$student_id.'/'.$student_session_id);
 
@@ -3598,6 +3647,9 @@ public function endCycle($d1, $months)
         //echo "<pre>";  print_r($carray); echo "<pre>";die;
         $button = $this->input->post('search');
         if ($this->input->server('REQUEST_METHOD') == "GET") {
+            $search_text = $this->input->post('search_text');
+            $resultlist          = $this->student_model->searchStudentFullText($search_text, $carray);
+            $data['resultlist']  = $resultlist;
             $this->load->view('layout/header', $data);
             $this->load->view('student/studentSearch', $data);
             $this->load->view('layout/footer', $data);
@@ -4745,19 +4797,33 @@ public function endCycle($d1, $months)
         }
 
         $teacherid       = $this->customlib->getStaffID();
+        $role = $this->staffroles_model->getStaffRoles($teacherid);
+        $role_id = $role[0]->role_id;
+
+        // print_r($role[0]->role_id);
+        // exit;
         $student_id   = $this->input->post("student_id");
    
         $this->form_validation->set_rules('student_id', $this->lang->line('class'), 'trim|required|xss_clean');
   
         if ($this->form_validation->run() == false) {
-            $resultlist         = $this->student_model->studentProgressReportDetails($sarray,$teacherid);
+            if($role_id == 7){
+                $resultlist         = $this->student_model->studentProgressReportDetails($sarray);
+            }
+            else{
+                $resultlist         = $this->student_model->studentProgressReportDetails($sarray,$teacherid);
+            }
             // $data["resultlist"] = "";
             $data["resultlist"] =  $resultlist;
             // print_r($resultlist);
             // exit;
         } else {
-
-            $resultlist         = $this->student_model->searchStudentProgressReportDetails($student_id, $teacherid);
+            if($role_id == 7){
+                $resultlist         = $this->student_model->searchStudentProgressReportDetails($student_id);
+            }
+            else{
+                $resultlist         = $this->student_model->searchStudentProgressReportDetails($student_id, $teacherid);
+            }
             $data["resultlist"] = $resultlist;
         }
 

@@ -80,7 +80,8 @@ class Auth
 			
 			if ($default_redirect) {
 				
-				redirect('admin/admin/dashboard');
+				// redirect('admin/admin/dashboard');
+				redirect('student/search');
 			}
 			return true;
 		}
