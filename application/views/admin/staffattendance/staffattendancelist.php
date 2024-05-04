@@ -125,7 +125,7 @@
                                         <label for="exampleInputEmail1"><?php echo $this->lang->line('role'); ?></label>
 
                                         <select autofocus="" id="class_id" name="user_id" class="form-control" >
-                                            <option value="select"><?php echo $this->lang->line('select'); ?></option>
+                                            <!-- <option value="select"><?php echo $this->lang->line('select'); ?></option> -->
                                             <?php
                                             foreach ($classlist as $key => $class) {
                                                 ?>
@@ -182,15 +182,21 @@
                                 if (!isset($msg)) {
                                     if ($resultlist[0]['staff_attendance_type_id'] != "") {
                                         if ($resultlist[0]['staff_attendance_type_id'] != 5) {
+                                            if(isset($_SESSION['admin']['roles']['Teacher'])){
                                             ?>
-                                            <!-- <div class="alert alert-success"><?php echo $this->lang->line('attendance_already_submitted_you_can_edit_record'); ?></div> -->
-                                            <?php
+                                            <div class="alert alert-success"><?php echo "Attendance Already Marked"; ?></div>
+                                            <?php } else{ ?>
+                                                <div class="alert alert-success"><?php echo $this->lang->line('attendance_already_submitted_you_can_edit_record'); ?></div>
+                                        <?php    }
                                         } else {
+                                            if(isset($_SESSION['admin']['roles']['Teacher'])){
                                             $checked = "checked='checked'";
                                             ?>
-                                            <div class="alert alert-warning"><?php echo $this->lang->line('attendance_already_submitted_as_holiday'); ?>. <?php echo $this->lang->line('you_can_edit_record'); ?></div>
+                                                <div class="alert alert-success"><?php echo "Attendance Already Marked As Holiday"; ?></div>
                                             <?php
-                                        }
+                                        } else {  ?>
+                                            <div class="alert alert-warning"><?php echo $this->lang->line('attendance_already_submitted_as_holiday'); ?>. <?php echo $this->lang->line('you_can_edit_record'); ?></div>
+                               <?php  }}
                                     }
                                 } else {
                                     ?>
@@ -206,19 +212,31 @@
                                             <input type="checkbox" id="checkbox1" class="hidden" name="holiday" value="checked" <?php echo $checked; ?>/>
                                         </span>
                                         <div class="pull-right">
+                                        
                                             <?php if ($this->rbac->hasPrivilege('staff_attendance', 'can_add')) { ?>
                                                 <?php  if (!empty($resultlist)) { 
                                                     if (!isset($msg)) {
                                                         if ($resultlist[0]['staff_attendance_type_id'] != "") {
                                                             if ($resultlist[0]['staff_attendance_type_id'] != 5) {
-                                                        ?>
+                                                                if(isset($_SESSION['admin']['roles']['Teacher'])){
+                                                        ?>           
                                                 <button disabled type="submit" name="search" value="saveattendence" class="btn btn-primary btn-sm pull-right checkbox-toggle"><i class="fa fa-save"></i> <?php echo $this->lang->line('save_attendance'); ?> </button>
-                                            <?php }
+                                            <?php } else{ ?>
+                                                <button type="submit" name="search" value="saveattendence" class="btn btn-primary btn-sm pull-right checkbox-toggle"><i class="fa fa-save"></i> <?php echo $this->lang->line('save_attendance'); ?> </button>
+                                     <?php   } }
                                             else{  ?>
                                                 <button type="submit" name="search" value="saveattendence" class="btn btn-primary btn-sm pull-right checkbox-toggle"><i class="fa fa-save"></i> <?php echo $this->lang->line('save_attendance'); ?> </button>   
                                             
                                         
-                                       <?php }}}}} ?>
+                                       <?php }}
+                                        else{
+                                            if(isset($_SESSION['admin']['roles']['Teacher'])){
+                                            ?>  <button disabled type="submit" name="search" value="saveattendence" class="btn btn-primary btn-sm pull-right checkbox-toggle"><i class="fa fa-save"></i> <?php echo $this->lang->line('save_attendance'); ?> </button>   
+                                            
+                                     <?php } else{  ?>
+                                        <button type="submit" name="search" value="saveattendence" class="btn btn-primary btn-sm pull-right checkbox-toggle"><i class="fa fa-save"></i> <?php echo $this->lang->line('save_attendance'); ?> </button>   
+                                  <?php   }  }
+                                    }}} ?>
                                         </div>
                                     </div>
                                     <input type="hidden" name="user_id" value="<?php echo $user_type_id; ?>">
@@ -269,10 +287,11 @@
                                                                 if ($type['key_value'] != "H") {
                                                                     $att_type = str_replace(" ", "_", strtolower($type['type']));
                                                                     if ($value["date"] != "xxx") {
-                                                                        // echo $value['staff_attendance_type_id'];
+                                                                        // echo "attendencetype".$value['staff_id']; 
                                                                         ?>
                                                                         <div class="radio radio-info radio-inline">
-                                                                            <input <?php if ($value['staff_attendance_type_id'] == $type['id']) echo "checked"; ?>  type="radio" id="attendencetype<?php echo $value['staff_id'] . "-" . $count; ?>" value="<?php echo $type['id'] ?>" name="attendencetype<?php echo $value['staff_id'].$akey.$count; ?>">
+                                                                        <!-- <input <?php if ($value['staff_attendance_type_id'] == $type['id']) echo "checked"; ?>  type="radio" id="attendencetype<?php echo $value['staff_id'] . "-" . $count; ?>" value="<?php echo $type['id'] ?>" name="attendencetype<?php echo $value['staff_id'].$akey.$count; ?>"> -->
+                                                                            <input <?php if ($value['staff_attendance_type_id'] == $type['id']) echo "checked"; ?>  type="radio" id="attendencetype<?php echo $value['staff_id'] . "-" . $count; ?>" value="<?php echo $type['id'] ?>" name="attendencetype<?php echo $value['staff_id']; ?>">
                                                                             <label for="attendencetype<?php echo $value['staff_id'] . "-" . $count; ?>">
                                                                                 <?php echo $type['type']; ?> 
                                                                             </label>

@@ -193,6 +193,7 @@ class Stuattendence_model extends MY_Model
                 return false;
 
             } else {
+                return $record_id;
                 //return $return_value;
             }
         }

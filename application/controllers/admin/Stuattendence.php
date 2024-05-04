@@ -144,10 +144,12 @@ class Stuattendence extends Admin_Controller {
         $holiday = $this->input->post('holiday');
         if ($search == "saveattendence") {
             $session_ary = $this->input->post('student_session');
+         
             $absent_student_list = array();
             $present_student_list = array();
             foreach ($session_ary as $key => $value) {
                 $checkForUpdate = $this->input->post('attendendence_id' . $value);
+              
                 if ($checkForUpdate != 0) {
                     if (isset($holiday)) {
                         $arr = array(
@@ -155,7 +157,8 @@ class Stuattendence extends Admin_Controller {
                             'student_session_id' => $value,
                             'attendence_type_id' => 5,
                             'remark' => $this->input->post("remark" . $value),
-                            'date' => date('Y-m-d', $this->customlib->datetostrtotime($date))
+                            'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
+                            'updated_at'=>date('Y-m-d'),
                         );
                     } else {
                         $arr = array(
@@ -163,7 +166,8 @@ class Stuattendence extends Admin_Controller {
                             'student_session_id' => $value,
                             'attendence_type_id' => $this->input->post('attendencetype' . $value),
                             'remark' => $this->input->post("remark" . $value),
-                            'date' => date('Y-m-d', $this->customlib->datetostrtotime($date))
+                            'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
+                            'updated_at'=>date('Y-m-d'),
                         );
                     }
                     $insert_id = $this->stuattendence_model->add($arr);
@@ -176,8 +180,6 @@ class Stuattendence extends Admin_Controller {
                             'date' => date('Y-m-d', $this->customlib->datetostrtotime($date))
                         );
                     } else {
-
-
                         $arr = array(
                             'student_session_id' => $value,
                             'attendence_type_id' => $this->input->post('attendencetype' . $value),
@@ -185,6 +187,8 @@ class Stuattendence extends Admin_Controller {
                             'date' => date('Y-m-d', $this->customlib->datetostrtotime($date))
                         );
                     }
+                    // print_r($arr);
+                    // exit;
                     $insert_id = $this->stuattendence_model->add($arr);
                     $absent_config = $this->config_attendance['absent'];
                     $present_config = $this->config_attendance['present'];

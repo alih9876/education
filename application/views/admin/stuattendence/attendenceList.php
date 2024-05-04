@@ -181,7 +181,7 @@
                                                 }else{
                                                     $can_edit=0;
                                                 }
-
+                                            
                                                 ?>
                                                 <div class="alert alert-success"><?php echo $this->lang->line('attendance_already_submitted_you_can_edit_record'); ?></div>
                                                 <?php

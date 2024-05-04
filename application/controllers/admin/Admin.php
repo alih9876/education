@@ -176,12 +176,16 @@ class Admin extends Admin_Controller
 
     public function dashboard()
     {
+       
         $role            = $this->customlib->getStaffRole();
         $role_id         = json_decode($role)->id;
         $data['role_id'] = $role_id;
-
+  
         $staffid       = $this->customlib->getStaffID();
         $notifications = $this->notification_model->getUnreadStaffNotification($staffid, $role_id);
+
+        // print_r($notifications);
+        // exit;
 
         $data['notifications'] = $notifications;
         $input                 = $this->setting_model->getCurrentSessionName();
@@ -479,6 +483,7 @@ class Admin extends Admin_Controller
         if ($getTotalStaff > 0) {$percentTotalStaff_data = ($Staffattendence * 100) / ($getTotalStaff);} else { $percentTotalStaff_data = '0';}
 
         $data['percentTotalStaff_data'] = $percentTotalStaff_data;
+     
         $this->load->view('layout/header', $data);
         $this->load->view('admin/dashboard', $data);
         $this->load->view('layout/footer', $data);
