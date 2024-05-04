@@ -217,10 +217,11 @@
                                                 <?php  if (!empty($resultlist)) { 
                                                     if (!isset($msg)) {
                                                         if ($resultlist[0]['staff_attendance_type_id'] != "") {
+                                                       
                                                             if ($resultlist[0]['staff_attendance_type_id'] != 5) {
                                                                 if(isset($_SESSION['admin']['roles']['Teacher'])){
                                                         ?>           
-                                                <button disabled type="submit" name="search" value="saveattendence" class="btn btn-primary btn-sm pull-right checkbox-toggle"><i class="fa fa-save"></i> <?php echo $this->lang->line('save_attendance'); ?> </button>
+                                                <!-- <button type="submit" name="search" value="saveattendence" class="btn btn-primary btn-sm pull-right checkbox-toggle"><i class="fa fa-save"></i> <?php echo $this->lang->line('save_attendance'); ?> </button> -->
                                             <?php } else{ ?>
                                                 <button type="submit" name="search" value="saveattendence" class="btn btn-primary btn-sm pull-right checkbox-toggle"><i class="fa fa-save"></i> <?php echo $this->lang->line('save_attendance'); ?> </button>
                                      <?php   } }
@@ -229,13 +230,10 @@
                                             
                                         
                                        <?php }}
-                                        else{
-                                            if(isset($_SESSION['admin']['roles']['Teacher'])){
-                                            ?>  <button disabled type="submit" name="search" value="saveattendence" class="btn btn-primary btn-sm pull-right checkbox-toggle"><i class="fa fa-save"></i> <?php echo $this->lang->line('save_attendance'); ?> </button>   
-                                            
-                                     <?php } else{  ?>
-                                        <button type="submit" name="search" value="saveattendence" class="btn btn-primary btn-sm pull-right checkbox-toggle"><i class="fa fa-save"></i> <?php echo $this->lang->line('save_attendance'); ?> </button>   
-                                  <?php   }  }
+                                        else{ ?>
+                                            <button type="submit" name="search" value="saveattendence" class="btn btn-primary btn-sm pull-right checkbox-toggle"><i class="fa fa-save"></i> <?php echo $this->lang->line('save_attendance'); ?> </button>   
+                                         
+                                  <?php     }
                                     }}} ?>
                                         </div>
                                     </div>

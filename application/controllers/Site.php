@@ -44,7 +44,7 @@ $app_name=$app_name[0]['name'];
             $this->auth->is_logged_in(true);
            
         }
-
+   
         $data = array();
         $data['title'] = 'Login';
         $school = $this->setting_model->get();
@@ -61,6 +61,7 @@ $app_name=$app_name[0]['name'];
            $data['name'] = $app_name;
             $this->load->view('admin/login', $data);
         } else {
+       
             $login_post = array(
                 'email' => $this->input->post('username'),
                 'password' => $this->input->post('password')
@@ -73,7 +74,8 @@ $app_name=$app_name[0]['name'];
             } else {
                 $lang_array = array('lang_id' => $setting_result[0]['lang_id'], 'language' => $setting_result[0]['language']);
             }
-            
+          
+
             if ($result) {
                 if ($result->is_active) {
                     if ($result->surname != "") {
@@ -102,18 +104,28 @@ $app_name=$app_name[0]['name'];
                     $this->session->set_userdata('admin', $session_data);
                     $role = $this->customlib->getStaffRole();
                     $role_name = json_decode($role)->name;
+                    $role_id = json_decode($role)->id;
                     $this->customlib->setUserLog($this->input->post('username'), $role_name);
+                 
+                  
 
                     if (isset($_SESSION['redirect_to'])){
-                      
+                     
                         redirect($_SESSION['redirect_to']);
                         // redirect('student/search');
                     }
                     else{
-                        
-                        // redirect('admin/admin/dashboard');
+                     if($role_id == 2){
+                        redirect('admin/admin/dashboard');
+                        print_r( $role_id);
+                        exit;
+                     }
+                     else{
+ 
                         redirect('student/search');
                     }
+                     }
+                     
                 }else {
                     $data['name'] = $app_name;
                     $data['error_message'] = $this->lang->line('your_account_is_disabled_please_contact_to_administrator');
