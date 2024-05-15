@@ -7,9 +7,11 @@
     padding-top: 80px !important;
 }
 
-/* Custom CSS */
 .skin-blue .main-header .navbar {
     background-color: var(--primary) !important;
+    display: flex;
+    height: 5.15vw;
+    align-items: center;
 }
 
 .skin-blue .main-header .logo  {
@@ -22,6 +24,9 @@ span.logo-lg img {
 
 .main-header .sidebar-session {
     color: var(--secondary) !important;
+    width: 60vw !important;
+    text-align: center;
+    font-size: 2vw !important;
 }
 
 .sessionul {
