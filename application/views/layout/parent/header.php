@@ -9,7 +9,7 @@
         <link href="<?php echo base_url(); ?>uploads/school_content/admin_small_logo/<?php $this->setting_model->getAdminsmalllogo(); ?>" rel="shortcut icon" type="image/x-icon">
         <link rel="stylesheet" href="<?php echo base_url(); ?>backend/bootstrap/css/bootstrap.min.css">  
         <!-- <link rel="stylesheet" href="<?php echo base_url(); ?>backend/dist/css/style-main.css"> -->
-
+        <link rel="stylesheet" href="<?php echo base_url(); ?>backend/dist/css/custom.css">
 
         <?php
         $this->load->view('layout/theme');

@@ -1,0 +1,90 @@
+:root{
+    --primary: #0f673e;
+    --secondary: #d58c3f;
+    --tertiary: rgba(25, 135, 84, 0.85);
+}
+.fixed .content-wrapper, .fixed .right-side {
+    padding-top: 80px !important;
+}
+
+/* Custom CSS */
+.skin-blue .main-header .navbar {
+    background-color: var(--primary) !important;
+}
+
+.skin-blue .main-header .logo  {
+    background-color: var(--primary) !important;
+}
+
+span.logo-lg img {
+    width: 76% !important;
+}
+
+.main-header .sidebar-session {
+    color: var(--secondary) !important;
+}
+
+.sessionul {
+    margin: 1.2vw 0 0 0 !important;
+    padding: 1.4vw 0.8vw 0.8vw 0.8vw !important;
+    list-style: none;
+    color: #fff;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    font-size: 1.1vw !important;
+}
+
+.skin-blue .main-header .navbar .sidebar-toggle {
+    color: #fff !important;
+    margin-left: -1vw !important;
+    font-size: 1.2vw !important;
+    margin-top: -0.5vw !important;
+}
+
+.verttop {
+    padding-top: 6vw !important;
+}
+
+.skin-blue .wrapper, .skin-blue .main-sidebar, .skin-blue .left-side {
+    background-color: var(--primary) !important;
+}
+
+.fixedmenu {
+    background-color: var(--primary) !important;
+}
+
+.skin-blue .sidebar-menu>li>.treeview-menu{
+    background-color: var(--tertiary) !important;
+}
+
+.sidebar-mini.sidebar-collapse .main-sidebar {
+    width: 60px !important;text-align: center;
+}
+
+.sidebar-collapse .sessionul {
+    width: 60px !important;
+}
+
+.sidebar-mini.sidebar-collapse .sidebar-menu > li > a {
+    text-align: center;
+}
+
+.skin-blue .sidebar a {
+    padding-left: 0.8vw !important;
+}
+
+.sidebar-mini.sidebar-collapse .main-header .logo {
+    width: 60px !important;
+}
+
+.sidebar-mini.sidebar-collapse .main-header .navbar {
+    margin-left: 60px !important;
+    padding-left: 1.4vw !important;
+}
+
+.sidebar-mini.sidebar-collapse .main-header .logo-mini img {
+    object-fit: contain;
+    width: 5vw;
+    height: 5vw;
+    padding: 0.2vw;
+}

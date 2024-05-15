@@ -8,7 +8,8 @@
 	<meta name="theme-color" content="#424242" />
 	<link href="<?php echo base_url(); ?>uploads/school_content/admin_small_logo/<?php $this->setting_model->getAdminsmalllogo();?>" rel="shortcut icon" type="image/x-icon">
 	<link rel="stylesheet" href="<?php echo base_url(); ?>backend/bootstrap/css/bootstrap.min.css">
-	
+	<link rel="stylesheet" href="<?php echo base_url(); ?>backend/dist/css/custom.css">
+
 	
 	<?php
 	$this->load->view('layout/theme');
@@ -22,7 +23,7 @@
 		<link rel="stylesheet" href="<?php echo base_url(); ?>backend/rtl/dist/css/AdminLTE-rtl.min.css" />
 		<link rel="stylesheet" href="<?php echo base_url(); ?>backend/rtl/dist/css/ss-rtlmain.css">
 		<link rel="stylesheet" href="<?php echo base_url(); ?>backend/rtl/dist/css/skins/_all-skins-rtl.min.css" />
-		
+
 		<?php
 	} else {
 	
