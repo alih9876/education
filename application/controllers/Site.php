@@ -117,12 +117,12 @@ $app_name=$app_name[0]['name'];
                     else{
                      if($role_id == 2){
                         redirect('admin/admin/dashboard');
-                        print_r( $role_id);
-                        exit;
+                        // print_r( $role_id);
+                        // exit;
                      }
                      else{
- 
-                        redirect('student/search');
+                        redirect('admin/admin/dashboard');
+                        // redirect('student/search');
                     }
                      }
                      
