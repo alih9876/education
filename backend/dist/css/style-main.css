@@ -5660,7 +5660,7 @@ table.dataTable thead .sorting:last-child:after {
 }
 
 .table.dataTable thead > tr > th.sorting:last-child {
-    padding-right: 0px !important
+    padding-right: 10px !important;
 }
 
 .btn-group2 {

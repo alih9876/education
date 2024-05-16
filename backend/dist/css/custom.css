@@ -4,7 +4,7 @@
     --tertiary: rgba(25, 135, 84, 0.85);
 }
 .fixed .content-wrapper, .fixed .right-side {
-    padding-top: 80px !important;
+    padding-top: 6vw !important;
 }
 
 .skin-blue .main-header .navbar {
@@ -31,18 +31,18 @@ span.logo-lg img {
 
 .sessionul {
     margin: 1.2vw 0 0 0 !important;
-    padding: 1.4vw 0.8vw 0.8vw 0.8vw !important;
+    padding: 2vw 0 0.8vw 0.8vw !important;
     list-style: none;
     color: #fff;
     border-bottom: none !important;
     box-shadow: none !important;
-    font-size: 1.1vw !important;
+    font-size: 1.4rem !important;
 }
 
 .skin-blue .main-header .navbar .sidebar-toggle {
     color: #fff !important;
     margin-left: -1vw !important;
-    font-size: 1.2vw !important;
+    font-size: 1.8rem !important;
     margin-top: -0.5vw !important;
 }
 
@@ -92,4 +92,129 @@ span.logo-lg img {
     width: 5vw;
     height: 5vw;
     padding: 0.2vw;
+}
+
+.table>thead:first-child>tr:first-child>th {
+    border-top: 0 !important;
+    font-size: 1.4rem !important;
+    background: var(--primary) !important;
+    color: white !important;
+}
+
+input[type=checkbox], input[type=radio] {
+    accent-color: var(--primary) !important;
+}
+
+table.table-bordered.dataTable tbody td {
+    border-bottom-width: 0 !important;
+    outline: none !important;
+    font-size: 1.4rem !important;
+}
+
+.btn-info {
+    background: var(--primary) !important;
+}
+
+.btn-info:hover{
+    background: var(--tertiary) !important;
+}
+
+.form-control {
+    border: 1px solid rgba(147, 175, 160, 0.85) !important;
+    border-radius: 0.5rem !important;
+    height: 3.2rem !important;
+}
+
+.form-control:focus {
+    border: 1px solid var(--primary) !important;
+}
+
+div.dataTables_wrapper div.dataTables_filter input {
+    margin: 1.4rem auto !important;
+    width: 20rem !important;
+    height: 3.2rem !important;
+}
+
+label {
+    font-size: 1.4rem !important;
+}
+
+.navbar-form .input-group>.form-control {
+    width: 100%;
+    border: none !important;
+    border-bottom-right-radius: 0 !important ;
+    border-top-right-radius: 0 !important ;
+    border-bottom-left-radius: 30px !important ;
+    border-top-left-radius: 30px !important ;
+    height: 2.8rem !important;
+}
+
+div.dt-buttons {
+    margin: 1.4rem auto !important;
+}
+
+.dataTables_filter input {
+    border-radius: 0.2rem !important;
+    border: 1px solid rgba(147, 175, 160, 0.85) !important;
+    padding: 0.4rem !important;
+    font-size: 1.4rem !important;
+    height: 3rem !important;
+}
+
+.dataTables_filter input:focus {
+    border: 1px solid var(--primary) !important;
+}
+
+.form-group {
+    font-size: 1.4rem !important;
+}
+
+button.add-chapter {
+    margin: 1vw auto;
+}
+
+button[value="saveattendence"] {
+    margin-top: 0.5vw;
+    margin-left: 0.4vw;
+}
+
+button[value="search_filter"] {
+    background: var(--primary) !important;
+}
+
+button[value="search_full"] {
+    background: var(--primary) !important;
+}
+
+button[value="search"] {
+    background: var(--primary) !important;
+}
+
+body > div.wrapper > div.content-wrapper > section.content > div > div.col-lg-2.col-md-3.col-sm-12.uploadsticky > div:nth-child(3) > div > img{
+    width: 6vw;
+}
+
+.material-switch > label::after {
+    left: 35px !important;
+}
+
+.material-switch > input[type="checkbox"]:checked + label::after{
+    left: 55px !important;
+}
+
+#form1 > div:nth-child(1) > div > div > div > div:nth-child(12) > div > label:nth-child(4){
+    width: 10% !important;
+    text-align: right !important;
+}
+#yes{
+    width: 20% !important;
+    text-align: left !important;
+}
+#form1 > div:nth-child(1) > div > div > div > div:nth-child(12) > div > label:nth-child(6){
+    width: 10% !important;
+    text-align: right !important;
+}
+#no{
+    width: 20% !important;
+    text-align: left !important;
 }
