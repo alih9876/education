@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#424242"/>
     <title>Login : <?php echo $name; ?></title>
+    <link rel="stylesheet" href="<?php echo base_url(); ?>backend/dist/css/login.css">
     <link href="<?php echo base_url(); ?>uploads/school_content/admin_small_logo/<?php $this->setting_model->getAdminsmalllogo(); ?>"
           rel="shortcut icon" type="image/x-icon">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,100,300,500">
@@ -19,7 +20,6 @@
     <style type="text/css">
 
         body {
-            background: linear-gradient(to right, #676767 0, #dadada 100%);
         }
 
         /*.loginbg {background: #455a64;}*/
