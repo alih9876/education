@@ -181,14 +181,38 @@
                                             <label for="exampleInputEmail1">Time & Fees Plans</label>
                                             <select  id="time_fees_plan" name="time_fees_plan" class="form-control" >
                                                 <option value="">Select Plans</option>
-                                                <option value="1">2 Days Madrassah (Tue & Thurs) - £20</option>
-                                                <option value="2">3 Days Madrassah (Mon, Wed & Fri) - £25</option>
-                                                <option value="3">5 Days Madrassah (Mon to Fri) - £40</option>
-                                                <option value="4">Nursery Class (Tue & Thurs) - £10</option>
-                                                <option value="5">Urdu Class (Sat & Sun) - £20</option>
-                                                <option value="6">Weekend Madrassah (Sat & Sun) - TBC</option>
-                                                <option value="7">Arabic Class (Sat & Sun) - £20</option>
-                                                <option value="8">Arabic & Islamic Studies (Tue, Wed & Thursday) - £45</option>
+                                                <option value="1"<?php if (set_value('time_fees_plan') == 1) {
+                                                        echo "selected=selected";
+                                                    }
+                                                    ?>>2 Days Madrassah (Tue & Thurs) - £20</option>
+                                                <option value="2"<?php if (set_value('time_fees_plan') == 2) {
+                                                        echo "selected=selected";
+                                                    }
+                                                    ?>>3 Days Madrassah (Mon, Wed & Fri) - £25</option>
+                                                <option value="3"<?php if (set_value('time_fees_plan') == 3) {
+                                                        echo "selected=selected";
+                                                    }
+                                                    ?>>5 Days Madrassah (Mon to Fri) - £40</option>
+                                                <option value="4"<?php if (set_value('time_fees_plan') == 4) {
+                                                        echo "selected=selected";
+                                                    }
+                                                    ?>>Nursery Class (Tue & Thurs) - £10</option>
+                                                <option value="5"<?php if (set_value('time_fees_plan') == 5) {
+                                                        echo "selected=selected";
+                                                    }
+                                                    ?>>Urdu Class (Sat & Sun) - £20</option>
+                                                <option value="6"<?php if (set_value('time_fees_plan') == 6) {
+                                                        echo "selected=selected";
+                                                    }
+                                                    ?>>Weekend Madrassah (Sat & Sun) - TBC</option>
+                                                <option value="7"<?php if (set_value('time_fees_plan') == 7) {
+                                                        echo "selected=selected";
+                                                    }
+                                                    ?>>Arabic Class (Sat & Sun) - £20</option>
+                                                <option value="8"<?php if (set_value('time_fees_plan') == 8) {
+                                                        echo "selected=selected";
+                                                    }
+                                                    ?>>Arabic & Islamic Studies (Tue, Wed & Thursday) - £45</option>
                                             </select>
                                             <span class="text-danger"><?php echo form_error('time_fees_plan'); ?></span>
                                         </div>
@@ -197,8 +221,14 @@
                                         <div class="form-group">
                                             <label for="exampleInputEmail1">Waiting Status</label><small class="req"> *</small>
                                             <select  id="waiting_status" name="waiting_status" class="form-control" >
-                                                <option value="2">Waiting</option>
-                                                <option value="1">Confirmed</option>
+                                                <option value="2"<?php if (set_value('waiting_status') == 2) {
+                                                        echo "selected=selected";
+                                                    }
+                                                    ?>>Waiting</option>
+                                                <option value="1"<?php if (set_value('waiting_status') == 1) {
+                                                        echo "selected=selected";
+                                                    }
+                                                    ?>>Confirmed</option>
                                             </select>
                                             <span class="text-danger"><?php echo form_error('waiting_status'); ?></span>
                                         </div>
@@ -230,10 +260,18 @@
                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('Fees For Current Month'); ?></label><small class="req"> *</small>
                                     <br>
                                     <label for="yes">Yes</label>
-                                            <input  type="radio" name="for_current_month" id="yes" value="yes">
+                                            <input  type="radio" name="for_current_month" id="yes" value="yes"
+                                            <?php if (set_value('for_current_month') == "yes") {
+                                                        echo "checked=checked";
+                                                    }
+                                            ?>>
 
                                     <label for="no">No</label>
-                                            <input type="radio" name="for_current_month" id="no" value="no" checked>
+                                            <input type="radio" name="for_current_month" id="no" value="no"  
+                                            <?php if (set_value('for_current_month') == "no") {
+                                                        echo "checked=checked";
+                                                    }
+                                            ?>>
                                     </div>
                                 </div>
                                 </div>
@@ -811,22 +849,26 @@
                             <div class="col-md-6">
                             <?php echo "I have collected:"; ?>
                                 <label  for="exampleInputEmail1"  class="checkbox-inline">
-                                    <input type="checkbox" class="checkbox" name="collect[]" value="Standing Order" id="Standing Order"/> Standing Order<br>
+                                    <input type="checkbox" class="checkbox" name="collect[]" value="Standing Order" id="Standing Order"
+                                    /> Standing Order<br>
                                     <span class="text-danger"><?php echo form_error('collect[]'); ?></span>
                                 </label>
 
                                 <label  for="exampleInputEmail1"  class="checkbox-inline">
-                                    <input type="checkbox" class="checkbox" name="collect[]" value="Admission Fee" id="Admission Fee"/> Admission Fee<br>
+                                    <input type="checkbox" class="checkbox" name="collect[]" value="Admission Fee" id="Admission Fee"
+                                    /> Admission Fee<br>
                                     <span class="text-danger"><?php echo form_error('collect[]'); ?></span>
                                 </label>
 
                                 <label  for="exampleInputEmail1"  class="checkbox-inline">
-                                    <input type="checkbox" class="checkbox" name="collect[]" value="Test" id="Test"/> Test<br>
+                                    <input type="checkbox" class="checkbox" name="collect[]" value="Test" id="Test"
+                                   /> Test<br>
                                     <span class="text-danger"><?php echo form_error('collect[]'); ?></span>
                                 </label>
 
                                 <label  for="exampleInputEmail1"  class="checkbox-inline">
-                                    <input type="checkbox" class="checkbox" name="collect[]" value="Application Form" id="Application Form"/> Application Form<br>
+                                    <input type="checkbox" class="checkbox" name="collect[]" value="Application Form" id="Application Form"
+                                   /> Application Form<br>
                                     <span class="text-danger"><?php echo form_error('collect[]'); ?></span>
                                 </label>
                             </div>
@@ -862,7 +904,7 @@
                             <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="exampleInputEmail1"><?php echo "Notes"; ?></label>
-                                        <textarea class="form-control" rows="3" placeholder="" name="notess"></textarea>
+                                        <textarea class="form-control" rows="3" placeholder="" name="notess"><?php echo set_value('notess'); ?></textarea>
                                         <!-- <textarea class="form-control" rows="3" placeholder="" name="previous_school"></textarea> -->
                                         <span class="text-danger"><?php echo form_error('notess'); ?></span>
                                     </div>

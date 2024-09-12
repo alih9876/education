@@ -2428,6 +2428,7 @@ public function endCycle($d1, $months)
 
     public function create()
     {
+      
         if (!$this->rbac->hasPrivilege('student', 'can_add')) {
             access_denied();
         }
@@ -2496,6 +2497,8 @@ public function endCycle($d1, $months)
         $this->form_validation->set_rules('current_address', $this->lang->line('current_address'), 'trim|required|xss_clean');
 
 
+     
+
 
         if (!$this->sch_setting_detail->adm_auto_insert) {
 
@@ -2510,9 +2513,11 @@ public function endCycle($d1, $months)
 
         if ($this->form_validation->run() == false) {
 
+          
             $this->load->view('layout/header', $data);
             $this->load->view('student/studentCreate', $data);
             $this->load->view('layout/footer', $data);
+        
         } else {
 
             $custom_field_post  = $this->input->post("custom_fields[students]");
@@ -2577,7 +2582,7 @@ public function endCycle($d1, $months)
                 'guardian_relation'   => $this->input->post('guardian_relation'),
                 'guardian_phone'      => $this->input->post('guardian_phone'),
                 'guardian_address'    => $this->input->post('guardian_address'),
-
+                'waiting_status'      => $this->input->post('waiting_status'),
                 'time_fees_plan'      => $this->input->post('time_fees_plan'),
                 'guardian_name_2'    => $this->input->post('guardian_name_2'),
                 'guardian_relation_2'    => $this->input->post('guardian_relation_2'),
@@ -3044,10 +3049,12 @@ public function endCycle($d1, $months)
                 // }
 
                 $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('success_message') . '</div>');
-              
+            
+            // redirect('student/search');
                 redirect('student/create');
             } else {
 
+             
                 $data['error_message'] = $this->lang->line('admission_no') . ' ' . $admission_no . ' ' . $this->lang->line('already_exists');
                 $this->load->view('layout/header', $data);
                 $this->load->view('student/studentCreate', $data);

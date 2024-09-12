@@ -40,7 +40,7 @@
                                     </div>
                                 </div>
                             <?php } ?>
-                            <div class="col-md-3">
+                            <div class="col-md-4">
 
                                 <div class="form-group">
                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('role'); ?></label><small class="req"> *</small>
@@ -62,7 +62,7 @@
                                 </div>
                             </div>
                             <?php if ($sch_setting->staff_designation) {  ?>
-                                <div class="col-md-3">
+                                <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="exampleInputEmail1"><?php echo $this->lang->line('designation'); ?></label>
 
@@ -82,7 +82,7 @@
                                     </div>
                                 </div>
                             <?php } if ($sch_setting->staff_department) {  ?>
-                                <div class="col-md-3">
+                                <!-- <div class="col-md-3">
                                     <div class="form-group">
                                         <label for="exampleInputEmail1"><?php echo $this->lang->line('department'); ?></label>
                                         <select id="department" name="department" placeholder="" type="text" class="form-control" >
@@ -99,8 +99,8 @@
                                         </select> 
                                         <span class="text-danger"><?php echo form_error('department'); ?></span>
                                     </div>
-                                </div>
-                                <div class="col-md-3">
+                                </div> -->
+                                <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="exampleInputEmail1"><?php echo 'Payroll'; ?></label>
                                         <select id="payroll_id" name="payroll_id" placeholder="" type="text" class="form-control" >
@@ -121,7 +121,7 @@
                             <?php } ?>
                         </div>
                         <div class="row">
-                            <div class="col-md-3">
+                            <!-- <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="exampleInputEmail1"><?php echo 'Shift' ?></label>
                                     <select id="shift" name="shift_id" placeholder="" type="text" class="form-control" >
@@ -137,8 +137,8 @@
                                         ?>
                                     </select> 
                                 </div>
-                            </div>
-                            <div class="col-md-3">
+                            </div> -->
+                            <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('first_name'); ?></label><small class="req"> *</small>
                                     <input id="firstname" name="name" placeholder="" type="text" class="form-control"  value="<?php echo set_value('name',$staff["name"]); ?>" />
@@ -146,7 +146,7 @@
                                 </div>
                             </div>
                             <?php if ($sch_setting->staff_last_name) {  ?>
-                                <div class="col-md-3">
+                                <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="exampleInputEmail1"><?php echo $this->lang->line('last_name'); ?></label>
                                         <input id="surname" name="surname" placeholder="" type="text" class="form-control"  value="<?php echo set_value('surname',$staff["surname"]); ?>" />
@@ -154,7 +154,7 @@
                                     </div>
                                 </div>
                             <?php } if ($sch_setting->staff_father_name) {  ?>
-                                <div class="col-md-3">
+                                <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="exampleInputEmail1"><?php echo $this->lang->line('father_name'); ?></label>
                                         <input id="father_name" name="father_name" placeholder="" type="text" class="form-control"  value="<?php echo set_value('father_name',$staff["father_name"]); ?>" />
@@ -171,12 +171,12 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label for="exampleInputEmail1">Hours of Work</label>
-                                    <input id="hours_work"  name="hours_work" placeholder="" type="number" class="form-control"  value="<?php echo set_value('hours_work',$staff["hours_work"]) ?>"/>
-                                    <span class="text-danger"><?php echo form_error('hours_work',$staff["father_name"]); ?></span>
+                                    <label for="exampleInputEmail1">Hours of Work Per Week</label>
+                                    <input id="hour_week"  name="hour_week" placeholder="" type="number" class="form-control"  value="<?php echo set_value('hour_week',$staff["hour_week"]) ?>"/>
+                                    <span class="text-danger"><?php echo form_error('hour_week',$staff["hour_week"]); ?></span>
                                 </div>
                             </div>
-                            <div class="col-md-3" style="padding-top: 28px;">
+                            <!-- <div class="col-md-3" style="padding-top: 28px;">
                                 <div class="form-group">
                                     <label for="contract_type">Contract Type :&nbsp;&nbsp;&nbsp;</label>
                                     <label class="radio-inline">
@@ -186,8 +186,8 @@
                                     <input type="radio" name="contract_type_time" value="2" <?php if($staff['contract_type_time']==2){echo 'checked';} ?>>Part Time
                                     </label>
                                 </div>
-                            </div>
-                            <div class="col-md-6" style="padding-top: 28px;">
+                            </div> -->
+                            <!-- <div class="col-md-6" style="padding-top: 28px;">
                                 <div class="form-group">
                                     <label for="contract_type">Teaching Days specified :&nbsp;&nbsp;&nbsp;</label>
                                     <label class="checkbox-inline">
@@ -219,7 +219,7 @@
                                     <input type="checkbox" name="teach_sunday" value="1" <?php if($staff['teach_sunday']==1){echo 'checked';} ?>>Sunday
                                     </label>
                                 </div>
-                            </div>
+                            </div> -->
                             <?php if ($sch_setting->staff_mother_name) {  ?>
                                 <div class="col-md-3">
                                     <div class="form-group">

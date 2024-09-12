@@ -580,7 +580,7 @@ class Staff extends Admin_Controller {
             $father_name = $this->input->post("father_name");
             $national_insurance_no = $this->input->post("national_insurance_no");
             $contract_type_time = $this->input->post("contract_type_time");
-            $hours_work = $this->input->post("hours_work");
+            $hours_work = $this->input->post("hour_week");
             $teach_monday = $this->input->post("teach_monday");
             $teach_tuesday = $this->input->post("teach_tuesday");
             $teach_wednesday = $this->input->post("teach_wednesday");
@@ -633,13 +633,13 @@ class Staff extends Admin_Controller {
                 // 'hours_work' => $hours_work,
                 'hour_week' => $hour_week,
                 'job_title' => $job_title,
-                'teach_monday' => $teach_monday,
-                'teach_tuesday' => $teach_tuesday,
-                'teach_wednesday' => $teach_wednesday,
-                'teach_thursday' => $teach_thursday,
-                'teach_friday' => $teach_friday,
-                'teach_saturday' => $teach_saturday,
-                'teach_sunday' => $teach_sunday,
+                'teach_monday' => 0,
+                'teach_tuesday' => 0,
+                'teach_wednesday' => 0,
+                'teach_thursday' => 0,
+                'teach_friday' => 0,
+                'teach_saturday' => 0,
+                'teach_sunday' => 0,
                 'dob' => date('Y-m-d', $this->customlib->datetostrtotime($dob)),
                 'date_of_leaving' => '',
                 'gender' => $gender,
@@ -1412,7 +1412,7 @@ public function edit($id) {
         $father_name = $this->input->post("father_name");
         $national_insurance_no = $this->input->post("national_insurance_no");
         // $contract_type_time = $this->input->post("contract_type_time");
-        $hour_week = $this->input->post("hour_week");
+        $hour_week = $this->input->post("hours_work");
         $teach_monday = $this->input->post("teach_monday");
         $teach_tuesday = $this->input->post("teach_tuesday");
         $teach_wednesday = $this->input->post("teach_wednesday");
@@ -1453,7 +1453,8 @@ public function edit($id) {
             $this->db->where('id',$id);
             $this->db->update('staff',['biometric_id'=>$bi]);
         }
-
+        // print_r($hour_week);
+        // exit;
         $data1 = array(
             'id' => $id,
             'department' => $department,
@@ -1475,13 +1476,13 @@ public function edit($id) {
             'father_name' => $father_name,
             // 'contract_type_time' => $contract_type_time,
             'hour_week' => $hour_week,
-            'teach_monday' => $teach_monday,
-            'teach_tuesday' => $teach_tuesday,
-            'teach_wednesday' => $teach_wednesday,
-            'teach_thursday' => $teach_thursday,
-            'teach_friday' => $teach_friday,
-            'teach_saturday' => $teach_saturday,
-            'teach_sunday' => $teach_sunday,
+            'teach_monday' => 0,
+            'teach_tuesday' => 0,
+            'teach_wednesday' => 0,
+            'teach_thursday' => 0,
+            'teach_friday' => 0,
+            'teach_saturday' => 0,
+            'teach_sunday' => 0,
             'gender' => $gender,
             'account_title' => $account_title,
             'bank_account_no' => $bank_account_no,

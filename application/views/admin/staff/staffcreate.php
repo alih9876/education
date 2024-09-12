@@ -53,7 +53,7 @@
                                             <?php
                                         }
                                         ?>
-                                        <div class="col-md-3">
+                                        <div class="col-md-4">
 
                                             <div class="form-group">
                                                 <label for="exampleInputEmail1"><?php echo $this->lang->line('role'); ?></label><small class="req"> *</small>
@@ -70,7 +70,7 @@
                                             </div>
                                         </div>
                                         <?php if ($sch_setting->staff_designation) { ?>
-                                            <div class="col-md-3">
+                                            <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('designation'); ?></label>
 
@@ -86,7 +86,7 @@
                                                 </div>
                                             </div>
                                         <?php } if ($sch_setting->staff_department) { ?>
-                                            <div class="col-md-3">
+                                            <!-- <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('department'); ?></label>
                                                     <select id="department" name="department" placeholder="" type="text" class="form-control" >
@@ -99,8 +99,8 @@
                                                     </select> 
                                                     <span class="text-danger"><?php echo form_error('department'); ?></span>
                                                 </div>
-                                            </div>
-                                            <div class="col-md-3">
+                                            </div> -->
+                                            <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="exampleInputEmail1"><?php echo 'Payroll'; ?></label>
                                         <select id="payroll_id" name="payroll_id" placeholder="" type="text" class="form-control" >
@@ -332,7 +332,7 @@
                             </div>
 
 
-                            <div class="row">
+                            <!-- <div class="row">
                             <div class="col-md-6" style="padding-top: 28px;">
                                                 <div class="form-group">
                                                     <label for="contract_type">Teaching Days specified :&nbsp;&nbsp;&nbsp;</label>
@@ -367,7 +367,7 @@
                                                 </div>
                                             </div>
 
-                            </div>
+                            </div> -->
                         </div>   
                     </div>
 
@@ -400,7 +400,7 @@
 </div>
 
 
-<div class="row">
+<!-- <div class="row">
 <div class="col-md-3" style="padding-top: 28px;">
                                                 <div class="form-group">
                                                     <label for="contract_type">Contract Type :&nbsp;&nbsp;&nbsp;</label>
@@ -413,7 +413,7 @@
                                                 </div>
                                             </div>
 
-</div>
+</div> -->
 </div>   
 </div>
 
