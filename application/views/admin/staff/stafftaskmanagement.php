@@ -171,11 +171,11 @@
                             <br/>
                             <label class="radio-inline">
 
-                            <input type="radio" value="2" name="addstatus" readonly><?php echo $status["pending"] ?>
+                            <input type="radio" value="2" name="addstatus1" checked disabled><?php echo $status["pending"] ?>
                             </label>
                             <label class="radio-inline">
 
-                                <input type="radio" value="1"  name="addstatus" readonly>Complete</label>
+                                <input type="radio" value="1"  name="addstatus1" disabled>Complete</label>
                             <label class="radio-inline">
 
                                 <!-- <input type="radio" value="<?php echo "disapprove" ?>"  name="addstatus"><?php echo $status["disapprove"] ?></label> -->
@@ -253,9 +253,10 @@
                             <select name="role" id="role"  class="form-control" onchange="getEmployeeName(this.value)">
                                 <option value="" ><?php echo $this->lang->line('select') ?></option>
                                 <?php foreach ($staffrole as $rolekey => $rolevalue) {
+                                    if($rolevalue["type"] == "Admin" || $rolevalue["type"] == "Super Admin" || $rolevalue["type"] == "Teacher"){
                                     ?>
                                     <option value="<?php echo $rolevalue["id"] ?>"><?php echo $rolevalue["type"] ?></option>
-                                <?php } ?>
+                                <?php }} ?>
                             </select>
                             <span class="text-danger"><?php echo form_error('role'); ?></span>
                         </div>
@@ -309,10 +310,10 @@
                             </label>
                             <label class="radio-inline">
 
-                                <input type="radio" value="1"  name="addstatus" >Complete</label>
+                                <input type="radio" value="1"  name="addstatus">Complete</label>
                             <label class="radio-inline">
 
-                                <!-- <input type="radio" value="<?php echo "disapprove" ?>"  name="addstatus"><?php echo $status["disapprove"] ?></label> -->
+                          
 
 
                             <span class="text-danger"><?php echo form_error('addstatus'); ?></span>
@@ -335,6 +336,14 @@
                             <input type="file" id="file" name="userfile" class="filestyle form-control">
                             <input type="hidden" id="filename" name="filename" > 
                         </div> -->
+
+                        <div class="form-group col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <label>Update</label>
+
+                            <textarea class="form-control" style="resize: none;" rows="4" id="update" name="task_update" placeholder=""></textarea>
+                            <span class="text-danger"><?php echo form_error('task_update'); ?></span>
+
+                        </div>
 
                         
 
@@ -569,7 +578,8 @@
 
 
     function getRecord(id) {
-        $('input:radio[name=addstatus]').attr('checked', false);
+        // $('input:radio[name=addstatus]').attr('checked', false);
+        $('input:radio[name=addstatus1]').attr('checked', false);
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
             url: base_url + 'admin/taskrequest/taskRecord',
@@ -594,10 +604,10 @@
 
                 if (result[0].status == 1) {
 
-                    $('input:radio[name=addstatus]')[1].checked = true;
+                    $('input:radio[name=addstatus1]')[1].checked = true;
 
                 } else if (result[0].status == 2) {
-                    $('input:radio[name=addstatus]')[0].checked = true;
+                    $('input:radio[name=addstatus1]')[0].checked = true;
 
                 } 
 
@@ -917,8 +927,7 @@ $.ajax({
 
         // $('textarea[name="remark"]').text('');
        
-        $('input:radio[name=status]').attr('checked', false);
-
+        $('input:radio[name=addstatus]')[0].checked = true;
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
             url: base_url + 'admin/taskrequest/taskRecord',
@@ -926,7 +935,7 @@ $.ajax({
             data: {id: id},
             dataType: "json",
             success: function (result) {
-                //console.log(result[0].task_desc);
+                console.log(result[0]);
 
                 // leave_from = result.leavefrom;
                 // leave_to = result.leaveto;
@@ -946,17 +955,18 @@ $.ajax({
 
                 $('input[name="task_id"]').val(id);
                 $('textarea[name="task_desc"]').text(result[0].task_desc);
+                $('textarea[name="task_update"]').text(result[0].task_update);
                 // $('textarea[name="remark"]').text(result.admin_remark);
 
                 if (result[0].status == 1) {
+$('input:radio[name=addstatus]')[1].checked = true;
 
-                    $('input:radio[name=addstatus]')[1].checked = true;
+} else if (result[0].status == 2) {
+    console.log("fdsfsd")
+$('input:radio[name=addstatus]')[0].checked = true;
 
-                } else if (result[0].status == 2) {
-                    $('input:radio[name=addstatus]')[0].checked = true;
-
-                } 
-
+} 
+console.log($('input:radio[name=addstatus]')[0])
                 // $('#reservation').daterangepicker({
                 //     startDate: leave_from,
                 //     endDate: leave_to

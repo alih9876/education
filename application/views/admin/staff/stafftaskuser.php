@@ -409,7 +409,8 @@
 
 
     function getRecord(id) {
-        $('input:radio[name=status]').attr('checked', false);
+        // $('input:radio[name=addstatus]').attr('checked', false);
+        $('input:radio[name=addstatus1]').attr('checked', false);
         var base_url = '<?php echo base_url() ?>';
         $.ajax({
             url: base_url + 'admin/taskrequest/taskRecord',

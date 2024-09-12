@@ -146,12 +146,14 @@ class approve_leave extends Admin_Controller {
 
    public function searchByClassSection($class_id,$student_id){
 
+  
     $section_id=$_REQUEST['section_id'];
     $resultlist= $this->student_model->searchByClassSection($class_id,$section_id);
     
     $data['resultlist']=$resultlist;
     $data['select_id']=$student_id;
-	
+    // var_dump( $data['resultlist']);
+    // exit;
     $this->load->view('admin/approve_leave/_student_list',$data);
    }
 

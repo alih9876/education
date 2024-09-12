@@ -193,7 +193,7 @@ if ($value['status'] == 1) {
                                     <div class="form-group">
                                         <label for="pwd"><?php echo $this->lang->line('section'); ?></label>
                                 <select type="text" name="section" id="section_id" onchange="get_student(this.value)" class="form-control ">
-
+                                <option value="" ><?php echo $this->lang->line('select'); ?></option>
                                         </select>
                                     </div>
                                 </div>
@@ -268,8 +268,9 @@ if ($value['status'] == 1) {
 
     $(document).ready(function (e) {
 
-        getSectionByClass("<?php echo $class_id ?>","<?php echo $section_id; ?>");
+   
         setTimeout(() => {
+            getSectionByClass("<?php echo $class_id ?>","<?php echo $section_id; ?>");
             get_section("<?php echo $teacher_class_id ?>");
         }, 1000);
      
@@ -279,6 +280,7 @@ if ($value['status'] == 1) {
     });
 
     function getSectionByClass(class_id,section_id) {
+     
         if (class_id != "") {
          
             $('#secid').html("");
@@ -316,9 +318,10 @@ if ($value['status'] == 1) {
     }
  function get_section(class_id,section_id=null) {
   
+  
     if (class_id != "") {
     
-    $('#secid').html("");
+    $('#section_id').html("");
     var base_url = '<?php echo base_url() ?>';
     var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
     $.ajax({
@@ -340,7 +343,7 @@ if ($value['status'] == 1) {
 
 
 
-    $('#secid').append(div_data);
+    $('#section_id').append(div_data);
 
     }
 
@@ -384,9 +387,11 @@ if ($value['status'] == 1) {
 
         $('#student').html("");
         var class_id=$('#class').val();
-
+     
+     
         $.ajax({
-        url: "<?php echo site_url("admin/approve_leave/searchByClassSection") ?>/"+class_id+"/"+student_id,
+        // url: "<?php echo site_url("admin/approve_leave/searchByClassSection") ?>/"+class_id+"/"+student_id,
+        url: "<?php echo site_url("admin/approve_leave/searchByClassSection") ?>/"+class_id+"/"+id,
         type: "POST",
         data:{section_id:id},
         //contentType: false,
