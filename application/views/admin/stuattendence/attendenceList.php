@@ -119,6 +119,11 @@
                                                 if ($class_id == $class['id']) {
                                                     echo "selected =selected";
                                                 }
+                                                else if($teacher_class_id != null){
+                                                    if($class['id'] == $teacher_class_id){
+                                                        echo "selected =selected";
+                                                    }
+                                                }
                                                 ?>><?php echo $class['class'] ?></option>
                                                         <?php
                                                         $count++;
@@ -390,7 +395,12 @@
                         });
                     }
 
+                setTimeout(() => {
+                    $('#class_id').trigger('change');
+                }, 1000);
+                
                     $(document).on('change', '#class_id', function (e) {
+                   
                         $('#section_id').html("");
                         var class_id = $(this).val();
                         var base_url = '<?php echo base_url() ?>';

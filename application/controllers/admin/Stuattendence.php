@@ -94,7 +94,7 @@ class Stuattendence extends Admin_Controller {
 
 
     $class = $this->class_model->get('', $classteacher = 'yes');
-    
+   
     $userdata = $this->customlib->getUserData();
     $carray = array();
 
@@ -105,13 +105,19 @@ class Stuattendence extends Admin_Controller {
         }
     }
 
+    $data['teacher_class_id'] = null;
+    $data['teacher_section_id'] = null;
     $userdata = $this->customlib->getUserData();
-    
     $role_id = $userdata["role_id"];
-    
-
+    $session_current = $this->setting_model->getCurrentSession();
     if (isset($role_id) && ($userdata["role_id"] == 2) && ($userdata["class_teacher"] == "yes")) {
         if ($userdata["class_teacher"] == 'yes') {
+            $getClassSection = $this->class_model->getTeacherClassSection($session_current , $userdata["id"]);
+            if(!empty($getClassSection)){
+                $data['teacher_class_id'] =   $getClassSection['class_id'];
+                $data['teacher_section_id'] =   $getClassSection['section_id'];
+            }
+
             $carray  = array();
             $class = array();
             $class =$this->teacher_model->get_daywiseattendanceclass($userdata["id"]);
@@ -119,7 +125,8 @@ class Stuattendence extends Admin_Controller {
         } 
 
     }
-
+    // var_dump($data);
+    // exit;
     $data['classlist'] = $class;
     
     $data['class_id'] = "";
@@ -366,8 +373,29 @@ function attendencereport() {
     $role_id = $userdata["role_id"];
     
 
+    // if (isset($role_id) && ($userdata["role_id"] == 2) && ($userdata["class_teacher"] == "yes")) {
+    //     if ($userdata["class_teacher"] == 'yes') {
+    //         $carray  = array();
+    //         $class = array();
+    //         $class =$this->teacher_model->get_daywiseattendanceclass($userdata["id"]);
+            
+    //     } 
+
+    // }
+    
+    $data['teacher_class_id'] = null;
+    $data['teacher_section_id'] = null;
+    $userdata = $this->customlib->getUserData();
+    $role_id = $userdata["role_id"];
+    $session_current = $this->setting_model->getCurrentSession();
     if (isset($role_id) && ($userdata["role_id"] == 2) && ($userdata["class_teacher"] == "yes")) {
         if ($userdata["class_teacher"] == 'yes') {
+            $getClassSection = $this->class_model->getTeacherClassSection($session_current , $userdata["id"]);
+            if(!empty($getClassSection)){
+                $data['teacher_class_id'] =   $getClassSection['class_id'];
+                $data['teacher_section_id'] =   $getClassSection['section_id'];
+            }
+
             $carray  = array();
             $class = array();
             $class =$this->teacher_model->get_daywiseattendanceclass($userdata["id"]);
@@ -375,6 +403,7 @@ function attendencereport() {
         } 
 
     }
+
     $data['classlist'] = $class;
     $data['class_id'] = "";
     $data['section_id'] = "";

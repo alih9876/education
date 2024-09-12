@@ -46,7 +46,27 @@ class approve_leave extends Admin_Controller {
             $data['results'] = $listaudit;
         }
       
-
+        $data['teacher_class_id'] = null;
+        $data['teacher_section_id'] = null;
+        $userdata = $this->customlib->getUserData();
+        $role_id = $userdata["role_id"];
+        $session_current = $this->setting_model->getCurrentSession();
+        if (isset($role_id) && ($userdata["role_id"] == 2) && ($userdata["class_teacher"] == "yes")) {
+            if ($userdata["class_teacher"] == 'yes') {
+                $getClassSection = $this->class_model->getTeacherClassSection($session_current , $userdata["id"]);
+                if(!empty($getClassSection)){
+                    $data['teacher_class_id'] =   $getClassSection['class_id'];
+                    $data['teacher_section_id'] =   $getClassSection['section_id'];
+                }
+    
+                $carray  = array();
+                $class = array();
+                $class =$this->teacher_model->get_daywiseattendanceclass($userdata["id"]);
+                
+            } 
+    
+        }
+        
        
         
         

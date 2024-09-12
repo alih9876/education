@@ -39,6 +39,16 @@ class Class_model extends MY_Model
         return $classlist;
     }
 
+    public function getTeacherClassSection($session , $staff_id){
+        $this->db->select('class_teacher.class_id,class_teacher.section_id')->from('class_teacher');
+            $this->db->where('session_id', $session);
+            $this->db->where('staff_id', $staff_id);
+            $this->db->order_by('id');
+        $query = $this->db->get();
+            $result = $query->row_array();
+            return $result;
+     
+    }
     public function get($id = null, $classteacher = null)
     {
 

@@ -29,7 +29,18 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                     <?php
                                                     foreach ($classlist as $class) {
                                                         ?>
-                                                        <option value="<?php echo $class['id'] ?>" <?php if (set_value('class_id') == $class['id']) echo "selected=selected" ?>><?php echo $class['class'] ?></option>
+                                                        <option value="<?php echo $class['id'] ?>" 
+                                                        <?php 
+                                                        if (set_value('class_id') == $class['id']){
+                                                         echo "selected=selected";
+                                                        }
+                                                         else if($teacher_class_id != null){
+                                                            if($class['id'] == $teacher_class_id){
+                                                                echo "selected =selected";
+                                                            }
+                                                        }
+                                                         ?>
+                                                        ><?php echo $class['class'] ?></option>
                                                         <?php
                                                     }
                                                     ?>
@@ -206,6 +217,9 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
     }
 
     $(document).ready(function () {
+        setTimeout(() => {
+                    $('#class_id').trigger('change');
+                }, 1000);
         var class_id = $('#class_id').val();
         var section_id = '<?php echo set_value('section_id') ?>';
         getSectionByClass(class_id, section_id);

@@ -37,6 +37,11 @@ foreach ($classlist as $class) {
 if ($class_id == $class["id"]) {
         echo "selected";
     }
+    else if($teacher_class_id != null){
+        if($class['id'] == $teacher_class_id){
+            echo "selected =selected";
+        }
+    }
     ?> value="<?php echo $class['id'] ?>"><?php echo $class['class'] ?></option>
                                             <?php
 }
@@ -264,6 +269,10 @@ if ($value['status'] == 1) {
     $(document).ready(function (e) {
 
         getSectionByClass("<?php echo $class_id ?>","<?php echo $section_id; ?>");
+        setTimeout(() => {
+            get_section("<?php echo $teacher_class_id ?>");
+        }, 1000);
+     
 
 
 
@@ -271,6 +280,7 @@ if ($value['status'] == 1) {
 
     function getSectionByClass(class_id,section_id) {
         if (class_id != "") {
+         
             $('#secid').html("");
             var base_url = '<?php echo base_url() ?>';
             var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
@@ -305,8 +315,10 @@ if ($value['status'] == 1) {
         }
     }
  function get_section(class_id,section_id=null) {
+  
     if (class_id != "") {
-    $('#section_id').html("");
+    
+    $('#secid').html("");
     var base_url = '<?php echo base_url() ?>';
     var div_data = '<option value=""><?php echo $this->lang->line('select'); ?></option>';
     $.ajax({
@@ -322,13 +334,13 @@ if ($value['status'] == 1) {
         sel = "selected";
     }
     div_data += "<option value=" + obj.section_id + " " + sel + ">" + obj.section + "</option>";
-
+   
     });
 
 
 
 
-    $('#section_id').append(div_data);
+    $('#secid').append(div_data);
 
     }
 
