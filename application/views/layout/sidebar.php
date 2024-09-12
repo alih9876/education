@@ -105,6 +105,7 @@
 
 								<?php
 							}?>
+								<li class="<?php echo set_Submenu('student/student_incident_list'); ?>"><a href="<?php echo base_url(); ?>student/student_incident_list"><i class="fa fa-angle-double-right"></i> Student Incident </a></li>
 							<li class="<?php echo set_Submenu('student/student_waiting_list'); ?>"><a href="<?php echo base_url(); ?>student/student_waiting_list"><i class="fa fa-angle-double-right"></i> Student Waiting List </a></li>
 							<?php if ($this->rbac->hasPrivilege('student', 'can_add')) {
 								?>
@@ -157,7 +158,7 @@
 								<?php
 							}
 							?>
-							<li class="<?php echo set_Submenu('student/student_incident_list'); ?>"><a href="<?php echo base_url(); ?>student/student_incident_list"><i class="fa fa-angle-double-right"></i> Student Incident </a></li>
+						
 
 
 						</ul>
@@ -166,6 +167,72 @@
 				}
 			}
 
+			if ($this->module_lib->hasActive('student_attendance')) {
+				if (($this->rbac->hasPrivilege('student_attendance', 'can_view') ||
+				     $this->rbac->hasPrivilege('student_attendance_report', 'can_view') ||
+				     $this->rbac->hasPrivilege('attendance_report', 'can_view'))) {
+					?>
+					<li class="treeview <?php echo set_Topmenu('Attendance'); ?>">
+						<a href="#">
+							<i class="fa fa-calendar-check-o ftlayer"></i> <span><?php echo $this->lang->line('attendance'); ?></span> <i class="fa fa-angle-left pull-right"></i>
+						</a>
+						<ul class="treeview-menu">
+							<?php
+							if (!is_subAttendence()) {
+								if ($this->rbac->hasPrivilege('student_attendance', 'can_view')) {
+									?>
+									<li class="<?php echo set_Submenu('stuattendence/index'); ?>"><a href="<?php echo base_url(); ?>admin/stuattendence"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('student_attendance'); ?></a></li>
+									<?php
+								}
+								if ($this->rbac->hasPrivilege('attendance_by_date', 'can_view')) {
+									?>
+									<li class="<?php echo set_Submenu('stuattendence/attendenceReport'); ?>"><a href="<?php echo base_url(); ?>admin/stuattendence/attendencereport"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('attendance_by_date'); ?></a></li>
+									<?php
+								}
+								if ($this->rbac->hasPrivilege('attendance_by_date', 'can_view')) {
+									?>
+									<!-- <li class="<?php echo set_Submenu('stuattendence/battendenceReport'); ?>"><a href="<?php echo base_url(); ?>admin/stuattendence/battendencereport"><i class="fa fa-angle-double-right"></i> <?php echo 'Biometric Logs'/*$this->lang->line('attendance_by_date')*/; ?></a></li> -->
+									<!-- <li class="<?php echo set_Submenu('stuattendence/shifts'); ?>"><a href="<?php echo base_url(); ?>admin/stuattendence/shifts"><i class="fa fa-angle-double-right"></i> <?php echo 'Shifts'/*$this->lang->line('attendance_by_date')*/; ?></a></li> -->
+									<?php
+								}
+							} else {
+								if ($this->rbac->hasPrivilege('student_attendance', 'can_view')) {
+									?>
+									<li class="<?php echo set_Submenu('subjectattendence/index'); ?>"><a href="<?php echo base_url(); ?>admin/subjectattendence"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('period') . " " . $this->lang->line('attendance'); ?></a></li>
+									<?php
+								}
+								if ($this->rbac->hasPrivilege('attendance_by_date', 'can_view')) {
+									?>
+
+
+									<li class="<?php echo set_Submenu('subjectattendence/reportbydate'); ?>"><a href="<?php echo site_url('admin/subjectattendence/reportbydate'); ?>"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('period') . " " . $this->lang->line('attendance') . " " . $this->lang->line('by') . " " . $this->lang->line('date'); ?></a></li>
+
+									<?php
+								} }
+							if($this->rbac->hasPrivilege('approve_leave','can_view')){
+								?>
+
+
+								<li class="<?php echo set_Submenu('Attendance/approve_leave'); ?>"><a href="<?php echo base_url(); ?>admin/approve_leave"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('approve') . " " . $this->lang->line('leave'); ?></a></li>
+							<?php } ?>
+						</ul>
+					</li>
+					<?php
+				}
+				?>
+
+				<?php
+			}
+			
+			if ($this->rbac->hasPrivilege('staff_attendance', 'can_view')) {
+				?>
+				<li class="<?php echo set_Submenu('admin/staffattendance'); ?>"><a href="<?php echo base_url(); ?>admin/staffattendance"><i class="fa fa-angle-double-right"></i>
+						<span>Teacher Attendance</span> </a></li>
+				<?php
+			}
+			 ?>
+			<li class="<?php echo set_Submenu('admin/assigned_tasks'); ?>"><a href="<?php echo base_url(); ?>admin/taskrequest/taskmanagementuser"><i class="fa fa-angle-double-right"></i> <span>Assigned Task</span> </a></li>
+			<?php
 			if ($this->module_lib->hasActive('fees_collection')) {
 				if (($this->rbac->hasPrivilege('collect_fees', 'can_view') ||
 				     $this->rbac->hasPrivilege('search_fees_payment', 'can_view') ||
@@ -301,62 +368,7 @@
 				}
 			}
 
-			if ($this->module_lib->hasActive('student_attendance')) {
-				if (($this->rbac->hasPrivilege('student_attendance', 'can_view') ||
-				     $this->rbac->hasPrivilege('student_attendance_report', 'can_view') ||
-				     $this->rbac->hasPrivilege('attendance_report', 'can_view'))) {
-					?>
-					<li class="treeview <?php echo set_Topmenu('Attendance'); ?>">
-						<a href="#">
-							<i class="fa fa-calendar-check-o ftlayer"></i> <span><?php echo $this->lang->line('attendance'); ?></span> <i class="fa fa-angle-left pull-right"></i>
-						</a>
-						<ul class="treeview-menu">
-							<?php
-							if (!is_subAttendence()) {
-								if ($this->rbac->hasPrivilege('student_attendance', 'can_view')) {
-									?>
-									<li class="<?php echo set_Submenu('stuattendence/index'); ?>"><a href="<?php echo base_url(); ?>admin/stuattendence"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('student_attendance'); ?></a></li>
-									<?php
-								}
-								if ($this->rbac->hasPrivilege('attendance_by_date', 'can_view')) {
-									?>
-									<li class="<?php echo set_Submenu('stuattendence/attendenceReport'); ?>"><a href="<?php echo base_url(); ?>admin/stuattendence/attendencereport"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('attendance_by_date'); ?></a></li>
-									<?php
-								}
-								if ($this->rbac->hasPrivilege('attendance_by_date', 'can_view')) {
-									?>
-									<!-- <li class="<?php echo set_Submenu('stuattendence/battendenceReport'); ?>"><a href="<?php echo base_url(); ?>admin/stuattendence/battendencereport"><i class="fa fa-angle-double-right"></i> <?php echo 'Biometric Logs'/*$this->lang->line('attendance_by_date')*/; ?></a></li> -->
-									<!-- <li class="<?php echo set_Submenu('stuattendence/shifts'); ?>"><a href="<?php echo base_url(); ?>admin/stuattendence/shifts"><i class="fa fa-angle-double-right"></i> <?php echo 'Shifts'/*$this->lang->line('attendance_by_date')*/; ?></a></li> -->
-									<?php
-								}
-							} else {
-								if ($this->rbac->hasPrivilege('student_attendance', 'can_view')) {
-									?>
-									<li class="<?php echo set_Submenu('subjectattendence/index'); ?>"><a href="<?php echo base_url(); ?>admin/subjectattendence"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('period') . " " . $this->lang->line('attendance'); ?></a></li>
-									<?php
-								}
-								if ($this->rbac->hasPrivilege('attendance_by_date', 'can_view')) {
-									?>
-
-
-									<li class="<?php echo set_Submenu('subjectattendence/reportbydate'); ?>"><a href="<?php echo site_url('admin/subjectattendence/reportbydate'); ?>"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('period') . " " . $this->lang->line('attendance') . " " . $this->lang->line('by') . " " . $this->lang->line('date'); ?></a></li>
-
-									<?php
-								} }
-							if($this->rbac->hasPrivilege('approve_leave','can_view')){
-								?>
-
-
-								<li class="<?php echo set_Submenu('Attendance/approve_leave'); ?>"><a href="<?php echo base_url(); ?>admin/approve_leave"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('approve') . " " . $this->lang->line('leave'); ?></a></li>
-							<?php } ?>
-						</ul>
-					</li>
-					<?php
-				}
-				?>
-
-				<?php
-			}
+		
 			if ($this->module_lib->hasActive('examination')) {
 				if (($this->rbac->hasPrivilege('exam_group', 'can_view') ||
 				     $this->rbac->hasPrivilege('exam_result', 'can_view') ||
@@ -543,14 +555,7 @@
 
 			<?php
 			if ($this->module_lib->hasActive('human_resource')) {
-				if ($this->rbac->hasPrivilege('staff_attendance', 'can_view')) {
-					?>
-					<li class="<?php echo set_Submenu('admin/staffattendance'); ?>"><a href="<?php echo base_url(); ?>admin/staffattendance"><i class="fa fa-angle-double-right"></i>
-                            <span>Teacher Attendance</span> </a></li>
-					<?php
-				}
-					?>
-					<li class="<?php echo set_Submenu('admin/assigned_tasks'); ?>"><a href="<?php echo base_url(); ?>admin/taskrequest/taskmanagementuser"><i class="fa fa-angle-double-right"></i> <span>Assigned Task</span> </a></li>
+			?>
 					<?php
 
 				if (($this->rbac->hasPrivilege('staff', 'can_view') ||
