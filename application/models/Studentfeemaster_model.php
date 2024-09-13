@@ -236,22 +236,23 @@ class Studentfeemaster_model extends MY_Model
         return $result;
     }
 
-
-
+//    -- WHERE `student_session_id` = " . $student_session_id . "
+// class_id IN  (" . implode(",", $class_id)." ) )
+// class_sections.class_id IN (" . implode(",", $class_id)." ) "
     public function getFamilyFees($student_session_id_array)
     {
+   
+      
         // GROUP BY `student_fees_master`.`fee_session_group_id`
         $sql= "SELECT `student_fees_master`.*,fee_groups.name FROM `student_fees_master`
         INNER JOIN fee_session_groups on student_fees_master.fee_session_group_id=fee_session_groups.id
         INNER JOIN fee_groups on fee_groups.id=fee_session_groups.fee_groups_id
-     
-        -- WHERE `student_session_id` = " . $student_session_id . "
-        WHERE `student_session_id` IN (" .implode(',',$student_session_id_array) .")
-    
+        WHERE student_session_id IN (" .implode(",",$student_session_id_array).")
         ORDER BY `student_fees_master`.`fee_session_group_id`";
         $query  = $this->db->query($sql);
         $result = $query->result();
-   
+
+      
         if (!empty($result)) {
             foreach ($result as $result_key => $result_value) {
                

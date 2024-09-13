@@ -446,7 +446,7 @@ class Studentfee extends Admin_Controller
 
         $student         = $this->student_model->getByStudentSession($id);
         $data['student'] = $student;
-
+        $family_due_fee = array();
         $family_students         = $this->student_model->getByStudentFamilyNumber($family_number);
         $data['family_students'] = $family_students;
         $student_session_id_array = array();
@@ -454,9 +454,15 @@ class Studentfee extends Admin_Controller
             $student_session_id_array[] = $student['student_session_id'];
         }
         $count_array = count($student_session_id_array);
-        $family_due_fee = $this->studentfeemaster_model->getFamilyFees($student_session_id_array);
+        if($count_array > 0){
+            $family_due_fee = $this->studentfeemaster_model->getFamilyFees($student_session_id_array);
+        }
+   
+  
         $student_discount = 0;
         $array_1 = array();
+
+    if(!empty($family_due_fee)){
         foreach ($family_due_fee as $key => $fee) {
             foreach ($fee->fees as $fee_key => $fee_value) {
                 if($fee_value->student_discount && isset($fee_value->student_discount)){
@@ -469,6 +475,7 @@ class Studentfee extends Admin_Controller
                 
             }
         }
+    }
         $feeSessionGroupIds = array_column($array_1, 'fee_session_group_id');
         $fee_session_counts = array_count_values($feeSessionGroupIds);
         // print_r( $student_discount);
