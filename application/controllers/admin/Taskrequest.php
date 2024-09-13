@@ -282,6 +282,34 @@ class Taskrequest extends Admin_Controller {
 
 
 
+    function viewTaskNotes() {
+
+        $task_id = $this->input->post("id");
+        $main_result_array = array();
+        $result = $this->taskrequest_model->get_notes_by_task_id($task_id);
+        if(!empty($result)){
+            foreach ($result as $key => $value) {
+                $user_id = $value['created_by'];
+                $getUser = $this->staff_model->get_name_by_id($user_id);
+                if(!empty($getUser)){
+                    $created_user_name = $getUser['name'].' '.$getUser['surname'];
+                }
+                $main_result_array[] =[
+                    'note_content' => $value['notes'],
+                    'created_by' => $created_user_name,
+                    'created_datetime' => date('d-m-Y h:i:a',strtotime($value['created_at'])),
+                ];
+             
+            }
+        }
+      
+      
+       
+        echo json_encode($main_result_array);
+    }
+
+    
+
 
 
 
@@ -631,6 +659,52 @@ class Taskrequest extends Admin_Controller {
             $array = array('status' => 'success', 'error' => '', 'message' => $this->lang->line('success_message'));
         // }
 
+        echo json_encode($array);
+    }
+
+
+
+
+
+    
+
+    function addTaskNote() {
+
+      
+      
+        $task_id = $this->input->post("note_task_id");
+        $content = $this->input->post("note_content");
+        
+        $userdata = $this->customlib->getUserData();
+        $role_id = $userdata["role_id"];
+        $user_id = $userdata["id"];
+        $name = $userdata["name"].' '.$userdata["surname"];
+
+        $this->form_validation->set_rules('note_content', "Note Content", 'trim|required|xss_clean');
+
+        if ($this->form_validation->run() == FALSE) {
+          
+
+            $msg = array(
+                'note_content' => form_error('note_content'),
+            );
+
+            $array = array('status' => 'fail', 'error' => $msg, 'message' => '');
+        } else {
+         
+            $data = array(
+                'task_id' => $task_id,
+                'notes' => $content,
+                'created_at' => date ("Y-m-d H:i:s"),
+                'created_by' => $user_id,
+            );
+        
+                $this->taskrequest_model->addTaskNoteRequest($data);
+                $array = array('status' => 'success', 'error' => '', 'message' => $this->lang->line('success_message'));
+            // }
+    
+        
+        }
         echo json_encode($array);
     }
 

@@ -833,6 +833,25 @@ public function getStaffRole($id = null)
 
 
 
+public function get_name_by_id($user_id = null)
+{
+
+   
+
+    $this->db->select('staff.id,staff.name, staff.surname')->from('staff');
+ 
+        $this->db->where('id', $user_id);
+        $this->db->order_by('id');
+   
+    $query = $this->db->get();
+    return $query->row_array();
+    
+}
+
+
+
+
+
 
 
 

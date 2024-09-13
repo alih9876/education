@@ -68,15 +68,24 @@
 
                                                         <!-- <div class="fee_detail_popover" style="display: none"><?php //echo $this->lang->line('submitted_by'); ?>: <?php //echo $value['applied_by']; ?></div></td> -->
                                                     <td class="pull-right no-print">
-                                                        <a data-placement="left" href="#leavedetails" onclick="getRecord('<?php echo $value["id"] ?>')" role="button" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('view'); ?>" ><i class="fa fa-reorder"></i></a>
-
-                                                        <?php //if ($value["applied_by"] == $this->customlib->getAdminSessionUserName()) { ?>
-                                                            <?php
-                                                            //if ($this->rbac->hasPrivilege('approve_leave_request', 'can_edit')) {
+                                                    <?php
+                                                            if ($this->rbac->hasPrivilege('assigned_task_notes', 'can_view')) {
                                                                 ?> 
+                                                    <a data-placement="left" href="#viewtasknotes" onclick="viewNotes('<?php echo $value["id"] ?>')" role="button" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo "View Notes"; ?>" ><i class="fa fa-eye"></i></a>
+                                                    <?php
+                                                            }
+                                                                ?> 
+
+                                                    <?php
+                                                            if ($this->rbac->hasPrivilege('assigned_task_notes', 'can_add')) {
+                                                                ?> 
+                                                    <a data-placement="left" href="#addtasknote" onclick="addNote('<?php echo $value["id"] ?>')" role="button" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo "Add Note"; ?>" ><i class="fa fa-plus"></i></a>
+                                                    <?php
+                                                            }
+                                                                ?> 
+                                                        <a data-placement="left" href="#leavedetails" onclick="getRecord('<?php echo $value["id"] ?>")" role="button" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('view'); ?>" ><i class="fa fa-reorder"></i></a>
                                                                 <a data-placement="left" href="#addleave" onclick="editRecord('<?php echo $value["id"] ?>')" role="button" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>" ><i class="fa fa-pencil"></i></a>
-                                                            <?php //} ?>                             
-                                                        <?php //} ?>
+                                                                                   
                                                     </td>
 
                                                 </tr>
@@ -347,6 +356,92 @@
     </div>
 </div>
 
+
+<div id="addnote" class="modal fade " role="dialog" style="overflow:auto">
+    <div class="modal-dialog modal-dialog2 modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title"><?php echo $this->lang->line('add'); ?>&nbsp;<?php echo "Note"; ?></h4>
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <form role="form" id="addnote_form" method="post" enctype="multipart/form-data" action="">
+
+                      
+                     
+
+                        <input type="hidden" name="note_task_id" id="note_task_id">
+                        <div class="form-group col-xs-12 col-sm-12 col-md-12 col-lg-12" id="reason">
+                            <label>Note Content</label>
+
+                       
+                            <textarea class="form-control" id="note_content" name="note_content" placeholder=""></textarea>
+                            <span class="text-danger"><?php echo form_error('note_content'); ?></span>
+
+                        </div>
+                     
+
+                        
+
+
+                        <div class="clearfix"></div>
+
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <button type="submit" class="btn btn-primary submit_addLeave pull-right" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Processing"> <?php echo $this->lang->line('save'); ?></button>
+                            <input type="reset"  name="resetbutton" id="resetbutton" style="display:none">
+                            <button type="button" style="display: none;" id="clearform" onclick="clearForm(this.form)" class="btn btn-primary submit_addLeave pull-right" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Processing"> <?php echo $this->lang->line('clear'); ?></button>
+
+                        </div>
+
+
+
+
+                    </form>                  
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<div id="viewnotes" class="modal fade " role="dialog" >
+    <div class="modal-dialog modal-dialog2 modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title"><?php echo $this->lang->line('view'); ?>&nbsp;<?php echo "Notes"; ?></h4>
+            </div>
+            <div style="max-height:500px;overflow:auto" class="modal-body">
+
+                <div class="row">
+            
+                      
+                  <ul id="itemList">
+                    <!-- <li>
+                    111111111111111111
+                    </li> -->
+                  
+                  </ul>
+</div>
+                        
+
+
+                        <div class="clearfix"></div>
+
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <input type="reset"  name="resetbutton" id="resetbutton" style="display:none">
+                            <button type="button" style="display: none;" id="clearform" onclick="clearForm(this.form)" class="btn btn-primary submit_addLeave pull-right" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Processing"> <?php echo $this->lang->line('clear'); ?></button>
+
+          
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <script type="text/javascript">
     /*--dropify--*/
     $(document).ready(function () {
@@ -407,7 +502,36 @@
 
 
 
+    function viewNotes(id) {
 
+  var base_url = '<?php echo base_url() ?>';
+  $.ajax({
+            url: base_url + 'admin/taskrequest/viewTaskNotes',
+            type: 'POST',
+            data: {id: id},
+            dataType: "json",
+            success: function (result) {
+                var noteList = $('#itemList');
+                noteList.empty(); // Clear any existing items
+                if (result.length === 0) {
+          noteList.append('<h4 align="center">No Task Notes Available.</h4>'); // Message if no data is returned
+        } else {
+          // Loop through the response and append each item to the UL
+          $.each(result, function(index, note) {
+            noteList.append('<li>' + '<div style="margin:5px"><strong>Content:</strong> ' + note.note_content + '</div>' + '<div style="margin:5px"><strong>Created By:</strong> ' + note.created_by + '</div>' +'<div style="margin:5px"><strong>Date Time:</strong> ' + note.created_datetime + '</div>'+ '</li>'); // Adjust according to your data structure
+            noteList.append('<br>'); // Adjust according to your data structure
+          });
+        }
+                console.log(result)
+            }
+        });
+        $('#viewnotes').modal({
+            show: true,
+            backdrop: 'static',
+            keyboard: false
+        });
+
+    }
     function getRecord(id) {
         // $('input:radio[name=addstatus]').attr('checked', false);
         $('input:radio[name=addstatus1]').attr('checked', false);
@@ -503,6 +627,36 @@
 
 
     $(document).ready(function (e) {
+        $("#addnote_form").on('submit', (function (e) {
+            e.preventDefault();
+            $.ajax({
+                url: "<?php echo site_url("admin/taskrequest/addTaskNote") ?>",
+                type: "POST",
+                data: new FormData(this),
+                dataType: 'json',
+                contentType: false,
+                cache: false,
+                processData: false,
+                success: function (data)
+                {
+                    //alert(data);
+                    if (data.status == "fail") {
+
+                        var message = "";
+                        $.each(data.error, function (index, value) {
+
+                            message += value;
+                        });
+                        errorMsg(message);
+                    } else {
+
+                        successMsg(data.message);
+                        window.location.reload(true);
+                    }
+                }
+            });
+         
+        }));
         $("#addtask_form").on('submit', (function (e) {
 
             e.preventDefault();
@@ -607,8 +761,18 @@
 
         });
     }
-    function editRecord(id) {
+    function addNote(id) {
 
+      
+        $('input[name="note_task_id"]').val(id);
+        $('#addnote').modal({
+            show: true,
+            backdrop: 'static',
+            keyboard: false
+        });
+    }
+    function editRecord(id) {
+        alert(id);
         // var leave_from = '05/01/2018';
         // var leave_to = '05/10/2018';
         

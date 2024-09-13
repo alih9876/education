@@ -78,6 +78,18 @@ class Taskrequest_model extends MY_model {
 
 
 
+	public function get_notes_by_task_id($task_id = null) {
+        //echo $id; exit;
+        if ($task_id != null) {
+            $this->db->where("staff_task_notes.task_id", $task_id);
+        }
+
+        $query = $this->db->select('staff_task_notes.*')->order_by("staff_task_notes.id", "desc")->get("staff_task_notes");
+        //print_r($query->result_array()); exit;
+        return $query->result_array();
+    }
+
+
 
 
 
@@ -187,7 +199,55 @@ class Taskrequest_model extends MY_model {
 
 
 
-    
+    function addTaskNoteRequest($data){
+		$this->db->trans_start(); # Starting Transaction
+        $this->db->trans_strict(false); # See Note 01. If you wish can remove as well
+        //=======================Code Start===========================
+        if (isset($data['id'])) {
+
+            $this->db->where("id", $data["id"]);
+            $this->db->update("staff_task_notes", $data);
+			$message      = UPDATE_RECORD_CONSTANT." On staff_task_notes id ".$data['id'];
+			$action       = "Update";
+			$record_id    = $data['id'];
+			$this->log($message, $record_id, $action);
+			//======================Code End==============================
+
+			$this->db->trans_complete(); # Completing transaction
+			/*Optional*/
+
+			if ($this->db->trans_status() === false) {
+				# Something went wrong.
+				$this->db->trans_rollback();
+				return false;
+
+			} else {
+				//return $return_value;
+			}
+        } else {
+
+            $this->db->insert("staff_task_notes", $data);
+			$id = $this->db->insert_id();		
+			$message      = INSERT_RECORD_CONSTANT." On staff_task_notes id ".$id;
+			$action       = "Insert";
+			$record_id    = $id;
+			$this->log($message, $record_id, $action);
+			//echo $this->db->last_query();die;
+			//======================Code End==============================
+
+			$this->db->trans_complete(); # Completing transaction
+			/*Optional*/
+
+			if ($this->db->trans_status() === false) {
+				# Something went wrong.
+				$this->db->trans_rollback();
+				return false;
+
+			} else {
+				//return $return_value;
+			}
+        }
+    }
     function addTaskRequest($data) {
 		$this->db->trans_start(); # Starting Transaction
         $this->db->trans_strict(false); # See Note 01. If you wish can remove as well
