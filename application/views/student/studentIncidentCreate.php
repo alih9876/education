@@ -226,6 +226,9 @@
                     </div>
 
 
+                    <?php
+							if ($this->rbac->hasPrivilege('student_incident_management', 'can_add')) {
+								?>
                     <div class="bozero">
                             <h4 class="pagetitleh2">Management Use</h4>
                         <div class="around10">
@@ -285,6 +288,9 @@
                                     
                         </div>
                     </div>
+                    <?php  } ?>
+
+                    
                     <div class="box-footer">
                         <button type="submit" class="btn btn-info pull-right"><?php echo $this->lang->line('save'); ?></button>
                     </div>

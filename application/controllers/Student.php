@@ -811,7 +811,7 @@ class Student extends Admin_Controller
 
 
     public function student_incident_view1($id){
-        if (!$this->rbac->hasPrivilege('student', 'can_view')) {
+        if (!$this->rbac->hasPrivilege('student_incident', 'can_view')) {
             access_denied();
         }
 
@@ -4376,6 +4376,9 @@ public function endCycle($d1, $months)
         // if (!$this->rbac->hasPrivilege('class_timetable', 'can_view')) {
         //     access_denied();
         // }
+        if (!$this->rbac->hasPrivilege('student_incident', 'can_add')) {
+            access_denied();
+        }
 
         $this->session->set_userdata('top_menu', 'Student Information');
         $this->session->set_userdata('sub_menu', 'student/student_incident_list');
@@ -4588,6 +4591,9 @@ public function endCycle($d1, $months)
 
     public function student_incident_edit($id)
     {
+        if (!$this->rbac->hasPrivilege('student_incident', 'can_edit')) {
+            access_denied();
+        }
         $student_incident = $this->student_model->student_incident_get($id);
         
         $this->session->set_userdata('top_menu', 'Student Information');

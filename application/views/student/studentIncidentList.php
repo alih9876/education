@@ -23,11 +23,16 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                     <div class="box box-primary">
                         <div class="box-header with-border">
                             <h3 class="box-title"><i class="fa fa-search"></i>Student Incident Report List</h3>
+                            <?php
+							if ($this->rbac->hasPrivilege('student_incident', 'can_add')) {
+								?>
                             <div class="box-tools pull-right">
                                 <a href="<?php echo base_url(); ?>student/student_incident_create" class="btn btn-primary btn-sm"  data-toggle="tooltip" title="Add Student Incident Report" >
                                     <i class="fa fa-plus"></i> <?php echo $this->lang->line('add'); ?>
                                 </a>
                             </div>
+
+                            <?php  } ?>
                         </div>
                         <div class="flash_message">
 <?php if ($this->session->flashdata('msg')) {?>
@@ -83,20 +88,30 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                     <!-- <?php
                                     //if ($this->rbac->hasPrivilege('student', 'can_edit')) {
                                         ?> -->
+                                               <?php
+							if ($this->rbac->hasPrivilege('student_incident', 'can_edit')) {
+								?>
                                         <a href="<?php echo base_url(); ?>student/student_incident_edit/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
                                             <i class="fa fa-pencil"></i>
                                         </a>
-
-
+                                <?php }  ?>
+                                        <?php
+							if ($this->rbac->hasPrivilege('student_incident', 'can_view')) {
+								?>
                                         <a href="<?php echo base_url(); ?>student/student_incident_view1/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="View">
                                             <i class="fa fa-reorder"></i>
                                         </a>
-
+                                        <?php }  ?>
                                         <!-- <?php
                                     //} ?> -->
+
+                            <?php
+							if ($this->rbac->hasPrivilege('student_incident', 'can_delete')) {
+								?>
                                     <a data-placement="left" href="<?php echo base_url(); ?>student/delete_incident/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
                                         <i class="fa fa-remove"></i>
                                     </a>
+                                    <?php }  ?>
                                 </td>
                             </tr>
                             <?php
