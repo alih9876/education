@@ -167,7 +167,7 @@
                                             <span class="text-danger"><?php echo form_error('class_id'); ?></span>
                                         </div>
                                     </div>
-                                    <div class="col-md-3">
+                                    <!-- <div class="col-md-3">
                                         <div class="form-group">
                                             <label for="exampleInputEmail1"><?php echo $this->lang->line('section'); ?></label><small class="req"> *</small>
                                             <select  id="section_id" name="section_id" class="form-control" >
@@ -175,8 +175,8 @@
                                             </select>
                                             <span class="text-danger"><?php echo form_error('section_id'); ?></span>
                                         </div>
-                                    </div>
-                                    <div class="col-md-3">
+                                    </div> -->
+                                    <!-- <div class="col-md-3">
                                         <div class="form-group">
                                             <label for="exampleInputEmail1">Time & Fees Plans</label>
                                             <select  id="time_fees_plan" name="time_fees_plan" class="form-control" >
@@ -216,7 +216,7 @@
                                             </select>
                                             <span class="text-danger"><?php echo form_error('time_fees_plan'); ?></span>
                                         </div>
-                                    </div>
+                                    </div> -->
                                     <div class="col-md-3">
                                         <div class="form-group">
                                             <label for="exampleInputEmail1">Waiting Status</label><small class="req"> *</small>
@@ -267,7 +267,7 @@
                                             ?>>
 
                                     <label for="no">No</label>
-                                            <input type="radio" name="for_current_month" id="no" value="no"  
+                                            <input type="radio" name="for_current_month" id="no" value="no"  checked
                                             <?php if (set_value('for_current_month') == "no") {
                                                         echo "checked=checked";
                                                     }

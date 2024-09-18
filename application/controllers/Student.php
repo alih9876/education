@@ -2475,7 +2475,7 @@ public function endCycle($d1, $months)
         $this->form_validation->set_rules('lastname', $this->lang->line('last_name'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('mobileno', $this->lang->line('mobile_no'), 'trim|required|xss_clean');
        
-        $this->form_validation->set_rules('time_fees_plan','Time & Fees Plans', 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('time_fees_plan','Time & Fees Plans', 'trim|required|xss_clean');
         //$this->form_validation->set_rules('guardian_is', $this->lang->line('guardian'), 'trim|required|xss_clean');
         //$this->form_validation->set_rules('gender', $this->lang->line('gender'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('dob', $this->lang->line('date_of_birth'), 'trim|required|xss_clean');
@@ -2536,8 +2536,21 @@ public function endCycle($d1, $months)
                 }
             }
             $class_id   = $this->input->post('class_id');
-            $section_id = $this->input->post('section_id');
+            
+            $section_id = null;
+            $getSections =   $this->classsection_model->getDefaultSection();
+            if(!empty($getSections)){
+                foreach ($getSections as $key => $get_section) {
+                    $section_id = $get_section['id'];
+                }
+            }
+            else{
+                $getSectionsID = $this->classsection_model->addDefaultSection(['section'=>'A','is_active'=>'no']);
+                $section_id = $getSectionsID;
+            }
 
+            // $section_id = $this->input->post('section_id');
+          
 
          
             //$fees_discount = $this->input->post('fees_discount');
@@ -2583,12 +2596,13 @@ public function endCycle($d1, $months)
                 'guardian_phone'      => $this->input->post('guardian_phone'),
                 'guardian_address'    => $this->input->post('guardian_address'),
                 'waiting_status'      => $this->input->post('waiting_status'),
-                'time_fees_plan'      => $this->input->post('time_fees_plan'),
+                // 'time_fees_plan'      => $this->input->post('time_fees_plan'),
+                'time_fees_plan'      => 25,
                 'guardian_name_2'    => $this->input->post('guardian_name_2'),
                 'guardian_relation_2'    => $this->input->post('guardian_relation_2'),
                 'guardian_phone_2'    => $this->input->post('guardian_phone_2'),
                 'guardian_email_2'    => $this->input->post('guardian_email_2'),
-                'sort_code'    => $this->input->post('sort_code'),
+                'sort_code'    => '',
                 'prev_amount_of_time'    => $this->input->post('prev_amount_of_time'),
                 'reason_left'    => $this->input->post('reason_left'),
                 'vehroute_id'         => $vehroute_id,
@@ -2596,6 +2610,7 @@ public function endCycle($d1, $months)
                 'note'                => $this->input->post('note'),
                 'is_active'           => 'yes',
             );
+         
             $house            = $this->input->post('house');
             $family_number            = $this->input->post('family_number');
             $blood_group      = $this->input->post('blood_group');
@@ -2748,13 +2763,21 @@ public function endCycle($d1, $months)
             $data_setting['adm_update_status'] = $this->sch_setting_detail->adm_update_status;
             $admission_no                      = 0;
 
+            // print_r($section_id);
+            // exit;
+
             if ($this->sch_setting_detail->adm_auto_insert) {
                 if ($this->sch_setting_detail->adm_update_status) {
 
                     $admission_no = $this->sch_setting_detail->adm_prefix . $this->sch_setting_detail->adm_start_from;
 
                     $last_student         = $this->student_model->lastRecord();
-                    $last_admission_digit = str_replace($this->sch_setting_detail->adm_prefix, "", $last_student->admission_no);
+                    if($last_student){
+                        $last_admission_digit = str_replace($this->sch_setting_detail->adm_prefix, "", $last_student->admission_no);
+                    }
+                    else{
+                        $last_admission_digit = 1;
+                    }
 
                     $admission_no         = $this->sch_setting_detail->adm_prefix . sprintf("%0" . $this->sch_setting_detail->adm_no_digit . "d", $last_admission_digit + 1);
                     $data_insert['admission_no'] = $admission_no;
@@ -2842,8 +2865,7 @@ public function endCycle($d1, $months)
                 // }
                 $student_session_id=$this->student_model->add_student_session($data_new);
 
-               
-              
+            
          
                 $monthsArray = array();
                 $for_current_month = $this->input->post('for_current_month');
@@ -3174,7 +3196,7 @@ public function endCycle($d1, $months)
         // $this->form_validation->set_rules('guardian_is', $this->lang->line('guardian'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('dob', $this->lang->line('date_of_birth'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
-        $this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
 
         $this->form_validation->set_rules('gender', $this->lang->line('gender'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('guardian_name', $this->lang->line('guardian_name'), 'trim|required|xss_clean');
@@ -3225,7 +3247,20 @@ public function endCycle($d1, $months)
             $total_siblings  = count($siblings);
 
             $class_id       = $this->input->post('class_id');
-            $section_id     = $this->input->post('section_id');
+            
+
+            $section_id = null;
+            $getSections =   $this->classsection_model->getDefaultSection();
+            if(!empty($getSections)){
+                foreach ($getSections as $key => $get_section) {
+                    $section_id = $get_section['id'];
+                }
+            }
+            else{
+                $getSectionsID = $this->classsection_model->addDefaultSection(['section'=>'A','is_active'=>'no']);
+                $section_id = $getSectionsID;
+            }
+            // $section_id     = $this->input->post('section_id');
             $hostel_room_id = $this->input->post('hostel_room_id');
             $fees_discount  = $this->input->post('fees_discount');
             $vehroute_id    = $this->input->post('vehroute_id');
@@ -3262,7 +3297,8 @@ public function endCycle($d1, $months)
                 'ifsc_code'           => $this->input->post('ifsc_code'),
                 'guardian_occupation' => $this->input->post('guardian_occupation'),
                 'guardian_email'      => $this->input->post('guardian_email'),
-                'time_fees_plan'      => $this->input->post('time_fees_plan'),
+                // 'time_fees_plan'      => $this->input->post('time_fees_plan'),
+                'time_fees_plan'      => 25,
                 'waiting_status'      => $this->input->post('waiting_status'),
                 'guardian_email_2'      => $this->input->post('guardian_email_2'),
                 'gender'              => $this->input->post('gender'),
@@ -3270,7 +3306,8 @@ public function endCycle($d1, $months)
                 'guardian_relation'   => $this->input->post('guardian_relation'),
                 'guardian_phone'      => $this->input->post('guardian_phone'),
                 'guardian_address'    => $this->input->post('guardian_address'),
-                'sort_code'    => $this->input->post('sort_code'),
+                // 'sort_code'    => $this->input->post('sort_code'),
+                  'sort_code'    => '',
                 'guardian_name_2'       => $this->input->post('guardian_name_2'),
                 'guardian_relation_2'   => $this->input->post('guardian_relation_2'),
                 'guardian_phone_2'      => $this->input->post('guardian_phone_2'),

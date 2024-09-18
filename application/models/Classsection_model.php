@@ -29,6 +29,130 @@ class Classsection_model extends MY_Model
         return $query->result_array();
     }
 
+
+    public function getDefaultSection()
+    {
+        $this->db->select('sections.*');
+        $this->db->from('sections');
+        $this->db->where('sections.section', 'A');
+        $this->db->or_where('sections.section', 'a');
+        $this->db->order_by('sections.id');
+        $query = $this->db->get();
+        return $query->result_array();
+    }
+
+
+
+    public function getClassSection($class_id)
+    {
+        $this->db->select('class_sections.*');
+        $this->db->from('class_sections');
+        $this->db->where('class_sections.class_id', $class_id);
+        $this->db->order_by('class_sections.id');
+        $query = $this->db->get();
+        return $query->result_array();
+    }
+
+
+
+
+    public function addDefaultSection($data = [])
+    {
+        $this->db->trans_start(); # Starting Transaction
+        $this->db->trans_strict(false); # See Note 01. If you wish can remove as well
+        //=======================Code Start===========================
+            $this->db->insert('sections', $data);
+            $section_id = $this->db->insert_id();
+							
+			$message      = INSERT_RECORD_CONSTANT." On sections id ".$section_id;
+			$action       = "Insert";
+			$record_id    = $section_id;
+			$this->log($message, $record_id, $action);
+			//======================Code End==============================
+
+			$this->db->trans_complete(); # Completing transaction
+			/*Optional*/
+
+			if ($this->db->trans_status() === false) {
+				# Something went wrong.
+				$this->db->trans_rollback();
+				return false;
+
+			} else {
+                $this->db->trans_commit();
+                return $record_id;
+			}
+
+    }
+
+
+
+
+    public function addClassSection($data = [])
+    {
+        $this->db->trans_start(); # Starting Transaction
+        $this->db->trans_strict(false); # See Note 01. If you wish can remove as well
+        //=======================Code Start===========================
+            $this->db->insert('class_sections', $data);
+            $class_section_id = $this->db->insert_id();
+							
+			$message      = INSERT_RECORD_CONSTANT." On class_sections id ".$class_section_id;
+			$action       = "Insert";
+			$record_id    = $class_section_id;
+			$this->log($message, $record_id, $action);
+			//======================Code End==============================
+
+			$this->db->trans_complete(); # Completing transaction
+			/*Optional*/
+
+			if ($this->db->trans_status() === false) {
+				# Something went wrong.
+				$this->db->trans_rollback();
+				return false;
+
+			} else {
+                $this->db->trans_commit();
+                return $record_id;
+			}
+
+    }
+
+
+
+
+
+    public function updateClassSection($data = [])
+    {
+        $this->db->trans_start(); # Starting Transaction
+        $this->db->trans_strict(false); # See Note 01. If you wish can remove as well
+        if (isset($data['id'])) {
+            $this->db->where('id', $data['id']);
+            $this->db->update('class_sections', $data);
+            $class_section_id = $data['id'];
+			$message      = UPDATE_RECORD_CONSTANT." On class_sections id ".$data['id'];
+			$action       = "Update";
+			$record_id    = $data['id'];
+			$this->log($message, $record_id, $action);
+			//======================Code End==============================
+
+			$this->db->trans_complete(); # Completing transaction
+			/*Optional*/
+
+			if ($this->db->trans_status() === false) {
+				# Something went wrong.
+				$this->db->trans_rollback();
+				return false;
+
+			} else {
+                $this->db->trans_commit();
+				return $class_section_id;
+			}
+        }
+
+    }
+
+
+
     public function update($data)
     {
 
@@ -37,6 +161,61 @@ class Classsection_model extends MY_Model
             $this->db->update('classes', $data);
         }
     }
+
+
+    public function updateWithClassSection($data , $sections)
+    {
+
+        $this->db->trans_start(); # Starting Transaction
+        $this->db->trans_strict(false); # See Note 01. If you wish can remove as well
+        if (isset($data['id'])) {
+            $this->db->where('id', $data['id']);
+            $this->db->update('classes', $data);
+            $class_id = $data['id'];
+			$message      = UPDATE_RECORD_CONSTANT." On classes id ".$data['id'];
+			$action       = "Update";
+			$record_id    = $data['id'];
+			$this->log($message, $record_id, $action);
+			//======================Code End==============================
+
+			$this->db->trans_complete(); # Completing transaction
+			/*Optional*/
+
+			if ($this->db->trans_status() === false) {
+				# Something went wrong.
+				$this->db->trans_rollback();
+				return false;
+
+			} else {
+                $this->db->trans_commit();
+				return $class_id;
+			}
+        } else {
+            $this->db->insert('classes', $data);
+            $class_id = $this->db->insert_id();
+							
+			$message      = INSERT_RECORD_CONSTANT." On classes id ".$class_id;
+			$action       = "Insert";
+			$record_id    = $class_id;
+			$this->log($message, $record_id, $action);
+			//======================Code End==============================
+
+			$this->db->trans_complete(); # Completing transaction
+			/*Optional*/
+
+			if ($this->db->trans_status() === false) {
+				# Something went wrong.
+				$this->db->trans_rollback();
+				return false;
+
+			} else {
+                $this->db->trans_commit();
+				return $record_id;
+			}
+        }
+
+    }
+
 
     public function add($data, $sections)
     {

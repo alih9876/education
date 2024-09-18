@@ -72,7 +72,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 <span class="text-danger"><?php echo form_error('class_id'); ?></span>
                                             </div>
                                         </div>
-                                        <div class="col-md-3">
+                                        <!-- <div class="col-md-3">
                                             <div class="form-group">
                                                 <label for="exampleInputEmail1"><?php echo $this->lang->line('section'); ?></label><small class="req"> *</small>
                                                 <select  id="section_id" name="section_id" class="form-control" >
@@ -80,9 +80,9 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 </select>
                                                 <span class="text-danger"><?php echo form_error('section_id'); ?></span>
                                             </div>
-                                        </div>
+                                        </div> -->
 
-                                        <div class="col-md-3">
+                                        <!-- <div class="col-md-3">
                                         <div class="form-group">
                                             <label for="exampleInputEmail1">Time & Fees Plans</label>
                                             <select  id="time_fees_plan" name="time_fees_plan" class="form-control" >
@@ -98,7 +98,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             </select>
                                             <span class="text-danger"><?php echo form_error('time_fees_plan'); ?></span>
                                         </div>
-                                    </div>
+                                    </div> -->
 
                                   
 

@@ -129,9 +129,9 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             <li class="list-group-item listnoback">
                                 <b><?php echo $this->lang->line('class'); ?></b> <a class="pull-right text-aqua"><?php echo $student['class'] . " (" . $session . ")"; ?></a>
                             </li>
-                            <li class="list-group-item listnoback">
+                            <!-- <li class="list-group-item listnoback">
                                 <b><?php echo $this->lang->line('section'); ?></b> <a class="pull-right text-aqua"><?php echo $student['section']; ?></a>
-                            </li>
+                            </li> -->
                             <?php if ($sch_setting->rte) { ?>
                             <li class="list-group-item listnoback">
                                 <b><?php echo $this->lang->line('rte'); ?></b> <a class="pull-right text-aqua"><?php echo $student['rte']; ?></a>
@@ -173,10 +173,10 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                             <li class="list-group-item">
                                                 <b><?php echo $this->lang->line('class'); ?></b> <a class="pull-right text-aqua"><?php echo $sibling_value->class; ?></a>
                                             </li> 
-                                            <li class="list-group-item">
+                                            <!-- <li class="list-group-item">
                                                 <b><?php echo $this->lang->line('section'); ?></b> <a class="pull-right text-aqua"><?php echo $sibling_value->section; ?></a>
 
-                                            </li>
+                                            </li> -->
 
                                         </ul>
                                     </div>

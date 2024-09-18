@@ -24,18 +24,36 @@ class Classes extends Admin_Controller {
             array('class_exists', array($this->class_model, 'class_exists'))
                 )
         );
-        $this->form_validation->set_rules('sections[]', $this->lang->line('section'), 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('sections[]', $this->lang->line('section'), 'trim|required|xss_clean');
 
         if ($this->form_validation->run() == FALSE) {
             
         } else {
+         
             $class = $this->input->post('class');
+         
             $send_sms = $this->input->post('send_sms');
             $class_array = array(
                 'class' => $this->input->post('class'),
                 'send_sms' => $this->input->post('send_sms')
             );
-            $sections = $this->input->post('sections');
+          
+            $sections = array();
+            // $sections = $this->input->post('sections');
+            $getSections =   $this->classsection_model->getDefaultSection();
+            if(!empty($getSections)){
+                foreach ($getSections as $key => $get_section) {
+                    $sections[] = $get_section['id'];
+                }
+                $sections = array_unique($sections);
+            }
+            else{
+                $getSectionsID = $this->classsection_model->addDefaultSection(['section'=>'A','is_active'=>'no']);
+                $sections[] = $getSectionsID;
+                $sections = array_unique($sections);
+            }
+            // print_r($sections);
+            // exit;
             $this->classsection_model->add($class_array, $sections);
             $this->session->set_flashdata('msg', '<div class="alert alert-success text-left">'.$this->lang->line('success_message').'</div>');
             redirect('classes');
@@ -80,7 +98,7 @@ class Classes extends Admin_Controller {
             array('class_exists', array($this->class_model, 'class_exists'))
                 )
         );
-        $this->form_validation->set_rules('sections[]', $this->lang->line('sections'), 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('sections[]', $this->lang->line('sections'), 'trim|required|xss_clean');
 
 
         if ($this->form_validation->run() == FALSE) {
@@ -95,47 +113,68 @@ class Classes extends Admin_Controller {
             $this->load->view('class/classEdit', $data);
             $this->load->view('layout/footer', $data);
         } else {
-
-            $sections = $this->input->post('sections');
-            $prev_sections = $this->input->post('prev_sections');
-            $route_id = $this->input->post('route_id');
-            $class_id = $this->input->post('pre_class_id');
-            if (!isset($prev_sections)) {
-                $prev_sections = array();
-            }
-            $add_result = array_diff($sections, $prev_sections);
-            $delete_result = array_diff($prev_sections, $sections);
-
-            if (!empty($add_result)) {
-                $vehicle_batch_array = array();
-                $class_array = array(
-                    'id' => $class_id,
-                    'class' => $this->input->post('class'),
-                    'send_sms' => $this->input->post('send_sms')
-                );
-                foreach ($add_result as $vec_add_key => $vec_add_value) {
-
-                    $vehicle_batch_array[] = $vec_add_value;
+    $class_id = $this->input->post('pre_class_id');
+            // $sections = $this->input->post('sections');
+            $sections = array();
+            // $sections = $this->input->post('sections');
+            $getSections =   $this->classsection_model->getDefaultSection();
+            if(!empty($getSections)){
+                foreach ($getSections as $key => $get_section) {
+                    $sections[] = $get_section['id'];
+                    $section_id = $get_section['id'];
                 }
-                $this->classsection_model->add($class_array, $vehicle_batch_array);
-            } else {
-                $class_array = array(
-                    'id' => $class_id,
-                    'class' => $this->input->post('class'),
-                    'send_sms' => $this->input->post('send_sms')
-                );
-                $this->classsection_model->update($class_array);
+                $sections = array_unique($sections);
             }
-
-            if (!empty($delete_result)) {
-                $classsection_delete_array = array();
-                foreach ($delete_result as $vec_delete_key => $vec_delete_value) {
-
-                    $classsection_delete_array[] = $vec_delete_value;
+            else{
+                $getSectionsID = $this->classsection_model->addDefaultSection(['section'=>'A','is_active'=>'no']);
+                $sections[] = $getSectionsID;
+                $section_id = $getSectionsID;
+                $sections = array_unique($sections);
+            }
+       
+            $class_array = array(
+                'id' => $class_id,
+                'class' => $this->input->post('class'),
+                'send_sms' => $this->input->post('send_sms')
+            );
+            $this->classsection_model->updateWithClassSection($class_array,$sections);
+          
+            $getClassSection =   $this->classsection_model->getClassSection($class_id);
+            if(!empty($getClassSection)){
+                foreach ($getClassSection as $key => $value) {
+                    $getClassSectionsID = $this->classsection_model->updateClassSection(['id'=>$value['id'],'class_id'=>$class_id,'section_id'=>$section_id ,'is_active'=>'no']);    
                 }
-
-                $this->classsection_model->remove($class_id, $classsection_delete_array);
             }
+            else{
+                if(!empty($getSections)){
+                    foreach ($getSections as $key => $get_section) {
+                        $getClassSectionsID = $this->classsection_model->addClassSection(['class_id'=>$class_id,'section_id'=>$get_section ,'is_active'=>'no']);    
+                    }
+                }
+               
+             
+            }
+
+            // print_r($getClassSection);
+            // exit;
+            // $prev_sections = $this->input->post('prev_sections');
+            // $route_id = $this->input->post('route_id');
+        
+            // if (!isset($prev_sections)) {
+            //     $prev_sections = array();
+            // }
+            // $add_result = array_diff($sections, $prev_sections);
+            // $delete_result = array_diff($prev_sections, $sections);
+
+            // if (!empty($delete_result)) {
+            //     $classsection_delete_array = array();
+            //     foreach ($delete_result as $vec_delete_key => $vec_delete_value) {
+
+            //         $classsection_delete_array[] = $vec_delete_value;
+            //     }
+
+            //     $this->classsection_model->remove($class_id, $classsection_delete_array);
+            // }
 
             $this->session->set_flashdata('msg', '<div class="alert alert-success text-left">'.$this->lang->line('update_message').'</div>');
             redirect('classes/index');

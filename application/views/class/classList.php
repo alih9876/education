@@ -42,7 +42,7 @@
                                     <input autofocus="" id="class" name="send_sms" placeholder="" type="checkbox"  value="1" />
                                 </div>
 
-                                <div class="form-group">
+                                <!-- <div class="form-group">
                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('sections'); ?></label><small class="req"> *</small>
 
 
@@ -59,7 +59,7 @@
                                     ?>
 
                                     <span class="text-danger"><?php echo form_error('sections[]'); ?></span>
-                                </div>
+                                </div> -->
 
                             </div><!-- /.box-body -->
 

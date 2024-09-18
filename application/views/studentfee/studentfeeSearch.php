@@ -21,7 +21,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                     <form role="form" action="<?php echo site_url('studentfee/search') ?>" method="post" class="">
                                         <?php echo $this->customlib->getCSRF(); ?>
 
-                                        <div class="col-sm-6">
+                                        <div class="col-sm-12">
                                             <div class="form-group">
                                                 <label><?php echo $this->lang->line('class'); ?></label><small class="req">  *</small>
                                                 <select autofocus="" id="class_id" name="class_id" class="form-control" >
@@ -48,7 +48,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 <span class="text-danger"><?php echo form_error('class_id'); ?></span>
                                             </div> 
                                         </div>
-                                        <div class="col-sm-6">
+                                        <div style="display:none" class="col-sm-6">
                                             <div class="form-group">
                                                 <label><?php echo $this->lang->line('section'); ?></label>
                                                 <select  id="section_id" name="section_id" class="form-control" >
