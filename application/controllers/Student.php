@@ -822,6 +822,7 @@ class Student extends Admin_Controller
 
         $data['title']         = 'Student Incident Report Details';
         $form               = $this->student_model->get3($id);
+      
         //  var_dump($student);
         // $gradeList             = $this->grade_model->get();
         // $studentSession        = $this->student_model->getStudentSession($id);
@@ -865,7 +866,8 @@ class Student extends Admin_Controller
         //     $data['reason_data'] = $this->disable_reason_model->get($student['dis_reason']);
         // }
 
-        
+        // print_r($data);
+        // exit;
 
         $this->load->view('layout/header', $data);
         $this->load->view('student/studentincidentform', $data);
