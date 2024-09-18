@@ -561,7 +561,7 @@ class Student extends Admin_Controller
         $data['month_years']         =  $monthsAndYears;
         $this->form_validation->set_rules('teacher_id', "Teacher", 'trim|required|xss_clean');
         $this->form_validation->set_rules('student_id', "Student", 'trim|required|xss_clean');
-        $this->form_validation->set_rules('month_year', "Month/Year", 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('month_year', "Month/Year", 'trim|required|xss_clean');
         $this->form_validation->set_rules('student_session_id', "Student Session ID", 'trim|required|xss_clean');
         $this->form_validation->set_rules('progress', "Progress", 'trim|required|xss_clean');
       
@@ -575,7 +575,10 @@ class Student extends Admin_Controller
             $student_id = $this->input->post('student_id');
             $student_session_id = $this->input->post('student_session_id');
             $teacher_id = $this->input->post('teacher_id');
-            $month_year = $this->input->post('month_year');
+            // $month_year = $this->input->post('month_year');
+            $month_year = date('m-Y');
+            // print_r($month_year);
+            // exit;
             $check_entry = $this->student_model->checkAlreadyProgressExists($student_id,$teacher_id,$month_year);
             if(!empty($check_entry) && $check_entry){
                 $given_id = $check_entry['id'];
@@ -590,7 +593,7 @@ class Student extends Admin_Controller
                 'student_id'           => $this->input->post('student_id'),
                 'student_session_id'           => $this->input->post('student_session_id'),
                 'teacher_id'           => $this->input->post('teacher_id'),
-                'month_year'           => $this->input->post('month_year'),
+                'month_year'           => $month_year,
                 'progress'           => $this->input->post('progress'),
                 'date'           => date('Y-m-d'),
             );
@@ -600,7 +603,8 @@ class Student extends Admin_Controller
 
             if ($parent_email != null) {
                 // $this->_CI->mailer->send_mail($send_to, $subject, $msg);
-                $month_year = $this->input->post('month_year');
+                // $month_year = $this->input->post('month_year');
+                $month_year = date('m-Y');
                 if($month_year){
                     $temp = explode('-',$month_year);
                     $month_number = $temp[0];
@@ -724,7 +728,7 @@ class Student extends Admin_Controller
 
         $this->form_validation->set_rules('teacher_id', "Teacher", 'trim|required|xss_clean');
         $this->form_validation->set_rules('student_id', "Student", 'trim|required|xss_clean');
-        $this->form_validation->set_rules('month_year', "Month/Year", 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('month_year', "Month/Year", 'trim|required|xss_clean');
         $this->form_validation->set_rules('student_session_id', "Student Session ID", 'trim|required|xss_clean');
         $this->form_validation->set_rules('progress', "Progress", 'trim|required|xss_clean');
       
@@ -738,7 +742,8 @@ class Student extends Admin_Controller
             $student_id = $this->input->post('student_id');
             $student_session_id = $this->input->post('student_session_id');
             $teacher_id = $this->input->post('teacher_id');
-            $month_year = $this->input->post('month_year');
+            // $month_year = $this->input->post('month_year');
+            $month_year = date('m-Y');
             $old_month_year = $progress_report['month_year'];
             if($month_year != $old_month_year){
             $check_entry = $this->student_model->checkAlreadyProgressExists($student_id,$teacher_id,$month_year);
@@ -757,7 +762,7 @@ class Student extends Admin_Controller
                 'student_id'           => $this->input->post('student_id'),
                 'student_session_id'           => $this->input->post('student_session_id'),
                 'teacher_id'           => $this->input->post('teacher_id'),
-                'month_year'           => $this->input->post('month_year'),
+                'month_year'           => $month_year,
                 'progress'           => $this->input->post('progress'),
                 'date'           => date('Y-m-d'),
             );

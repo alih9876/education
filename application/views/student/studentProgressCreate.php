@@ -96,7 +96,7 @@
                                         </div>
 
 
-                                        <div class="row">
+                                        <!-- <div class="row">
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label for="exampleInputEmail1"><?php echo "Month/Year"; ?></label><small class="req"> *</small>
@@ -111,7 +111,7 @@
                                                     <span class="text-danger"><?php echo form_error('month_year'); ?></span>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div> -->
 
                                       
                                         <div class="row">
