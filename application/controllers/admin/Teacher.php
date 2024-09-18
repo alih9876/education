@@ -355,7 +355,7 @@ class Teacher extends Admin_Controller
                 array('class_exists', array($this->class_model, 'class_teacher_exists')),
             )
         );
-        $this->form_validation->set_rules('section', $this->lang->line('section'), 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('section', $this->lang->line('section'), 'trim|required|xss_clean');
         $this->form_validation->set_rules('teachers[]', $this->lang->line('teacher'), 'trim|required|xss_clean');
 
         if ($this->form_validation->run() == false) {
@@ -363,7 +363,21 @@ class Teacher extends Admin_Controller
         } else {
 
             $class    = $this->input->post("class");
-            $section  = $this->input->post("section");
+
+            $section = null;
+            // $sections = $this->input->post('sections');
+            $getSections =   $this->classsection_model->getDefaultSection();
+            if(!empty($getSections)){
+                foreach ($getSections as $key => $get_section) {
+                    $section = $get_section['id'];
+                }
+            }
+            else{
+                $getSectionsID = $this->classsection_model->addDefaultSection(['section'=>'A','is_active'=>'no']);
+                $section = $getSectionsID;
+            }
+
+            // $section  = $this->input->post("section");
             $teachers = $this->input->post("teachers");
 
             $i = 0;
@@ -372,14 +386,16 @@ class Teacher extends Admin_Controller
                 $classteacherid = $this->input->post("classteacherid");
                 if (isset($classteacherid)) {
 
-                    $data = array('id' => $classteacherid[$i],
+                    $data = array(
+                        'id' => $classteacherid[$i],
                         'class_id'         => $class,
                         'section_id'       => $section,
                         'staff_id'         => $teachers[$i],
                         'session_id'       => $this->current_session,
                     );
                 } else {
-                    $data = array('class_id' => $class,
+                    $data = array(
+                        'class_id' => $class,
                         'section_id'             => $section,
                         'staff_id'               => $teachers[$i],
                         'session_id'             => $this->current_session,

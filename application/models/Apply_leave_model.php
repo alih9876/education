@@ -123,9 +123,9 @@ $this->db->select('student_applyleave.*,students.firstname,students.lastname,sta
         }
     }
 
-    public function get_studentsessionId($class_id,$section_id,$student_id){
+    public function get_studentsessionId($class_id,$section_id = null,$student_id){
         $where['class_id']=$class_id;
-        $where['section_id']=$section_id;
+        // $where['section_id']=$section_id;
         $where['student_id']=$student_id;
 
        return $this->db->select('id')->from('student_session')->where($where)->get()->row_array();

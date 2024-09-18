@@ -83,7 +83,7 @@
                                                     <?php
                                                             }
                                                                 ?> 
-                                                        <a data-placement="left" href="#leavedetails" onclick="getRecord('<?php echo $value["id"] ?>")" role="button" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('view'); ?>" ><i class="fa fa-reorder"></i></a>
+                                                        <a data-placement="left" href="#leavedetails" onclick="getRecord('<?php echo $value["id"] ?>')" role="button" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('view'); ?>" ><i class="fa fa-reorder"></i></a>
                                                                 <a data-placement="left" href="#addleave" onclick="editRecord('<?php echo $value["id"] ?>')" role="button" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>" ><i class="fa fa-pencil"></i></a>
                                                                                    
                                                     </td>
@@ -569,7 +569,7 @@
 
             }
         });
-
+     
         $('#leavedetails').modal({
             show: true,
             backdrop: 'static',
@@ -772,7 +772,7 @@
         });
     }
     function editRecord(id) {
-        alert(id);
+   
         // var leave_from = '05/01/2018';
         // var leave_to = '05/10/2018';
         

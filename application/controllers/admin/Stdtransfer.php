@@ -24,7 +24,7 @@ class Stdtransfer extends Admin_Controller {
         $feecategory = $this->feecategory_model->get();
         $data['feecategorylist'] = $feecategory;
         $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
-        $this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
         if ($this->form_validation->run() == FALSE) {
             $this->load->view('layout/header', $data);
             $this->load->view('admin/stdtransfer/stdtransfer', $data);
@@ -48,23 +48,35 @@ class Stdtransfer extends Admin_Controller {
         $this->form_validation->set_error_delimiters('', '');
         $this->form_validation->set_rules('session_id', $this->lang->line('session'), 'required|trim|xss_clean');
         $this->form_validation->set_rules('class_promote_id', $this->lang->line('class'), 'required|trim|xss_clean');
-        $this->form_validation->set_rules('section_promote_id', $this->lang->line('section'), 'required|trim|xss_clean');
+        // $this->form_validation->set_rules('section_promote_id', $this->lang->line('section'), 'required|trim|xss_clean');
         if ($this->form_validation->run() == false) {
             $errors = array(
                 'session_id' => form_error('session_id'),
                 'class_promote_id' => form_error('class_promote_id'),
-                'section_promote_id' => form_error('section_promote_id')
+                // 'section_promote_id' => form_error('section_promote_id')
             );
             echo json_encode(array('status' => 'fail', 'msg' => $errors));
         } else {
             $student_list = $this->input->post('student_list');
             foreach ($student_list as $key => $value) {
+                $promoted_section = null;
+                $getSections =   $this->classsection_model->getDefaultSection();
+                if(!empty($getSections)){
+                    foreach ($getSections as $key => $get_section) {
+                        $promoted_section = $get_section['id'];
+                    }
+                }
+                else{
+                    $getSectionsID = $this->classsection_model->addDefaultSection(['section'=>'A','is_active'=>'no']);
+                    $promoted_section = $getSectionsID;
+                }
+
                 $student_id = $value;
                 $result = $this->input->post('result_' . $value);
                 $session_status = $this->input->post('next_working_' . $value);
                 if ($result == "pass" && $session_status == "countinue") {
                     $promoted_class = $this->input->post('class_promote_id');
-                    $promoted_section = $this->input->post('section_promote_id');
+                    // $promoted_section = $this->input->post('section_promote_id');
                     $promoted_session = $this->input->post('session_id');
                     $data_new = array(
                         'student_id' => $student_id,
@@ -78,7 +90,7 @@ class Stdtransfer extends Admin_Controller {
                 } elseif ($result == "fail" && $session_status == "countinue") {
                     $promoted_session = $this->input->post('session_id');
                     $class_post = $this->input->post('class_post');
-                    $promoted_section = $this->input->post('section_promote_id');
+                    // $promoted_section = $this->input->post('section_promote_id');
                     $section_post = $this->input->post('section_post');
                     $data_new = array(
                         'student_id' => $student_id,

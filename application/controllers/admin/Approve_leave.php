@@ -37,7 +37,7 @@ class approve_leave extends Admin_Controller {
 
     }
     $this->form_validation->set_rules('class_id', $this->lang->line('class'),'trim|required|xss_clean');
-    $this->form_validation->set_rules('section_id', $this->lang->line('section'),'trim|required|xss_clean');
+    // $this->form_validation->set_rules('section_id', $this->lang->line('section'),'trim|required|xss_clean');
         if ($this->form_validation->run() == FALSE) {
 
         }else{
@@ -144,7 +144,7 @@ class approve_leave extends Admin_Controller {
         echo json_encode($array);
 	}
 
-   public function searchByClassSection($class_id,$student_id){
+   public function searchByClassSection($class_id,$student_id = null){
 
   
     $section_id=$_REQUEST['section_id'];

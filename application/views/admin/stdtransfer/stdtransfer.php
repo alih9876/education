@@ -20,7 +20,7 @@
                         <div class="box-body">
                             <?php echo $this->customlib->getCSRF(); ?>
                             <div class="row">
-                                <div class="col-md-6">                                   
+                                <div class="col-md-12">                                   
                                     <div class="form-group">
                                         <label for="exampleInputEmail1"><?php echo $this->lang->line('class'); ?></label><small class="req"> *</small>
                                         <select autofocus="" id="class_id" name="class_id" class="form-control" >
@@ -37,7 +37,7 @@
                                         <span class="text-danger"><?php echo form_error('class_id'); ?></span>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div style="display:none" class="col-md-6">
                                     <div class="form-group">
                                         <label for="exampleInputEmail1"><?php echo $this->lang->line('section'); ?></label><small class="req"> *</small>
                                         <select  id="section_id" name="section_id" class="form-control" >
@@ -67,7 +67,7 @@
                     <div class="box-body">
                         <form action="#" method="post" accept-charset="utf-8" class="promote_form">
                             <div class="row">
-                                <div class="col-md-4">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="exampleInputEmail1"><?php echo $this->lang->line('promote_in_session'); ?> </label><small class="req"> *</small>
                                         <select  id="session_id" name="session_id" class="form-control" >
@@ -84,7 +84,7 @@
                                         <span class="text-danger" id="session_id_error"></span>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="exampleInputEmail1"><?php echo $this->lang->line('class'); ?></label><small class="req"> *</small>
                                         <select  id="class_promote_id" name="class_promote_id" class="form-control" >
@@ -101,7 +101,7 @@
                                         <span class="text-danger" id="class_promote_id_error"></span>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <!-- <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="exampleInputEmail1"><?php echo $this->lang->line('section'); ?></label><small class="req"> *</small>
                                         <select  id="section_promote_id" name="section_promote_id" class="form-control" >
@@ -109,7 +109,7 @@
                                         </select>
                                         <span class="text-danger" id="section_promote_id_error"></span>
                                     </div>
-                                </div>
+                                </div> -->
                             </div>
                             <div class="table-responsive">    
                                 <table class="table table-striped">

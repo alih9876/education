@@ -50,7 +50,7 @@ if ($class_id == $class["id"]) {
                                 <span class="class_id_error text-danger"><?php echo form_error('class_id'); ?></span>
                             </div>
                         </div>
-                        <div class="col-md-3 col-lg-3 col-sm-6">
+                        <div style="display:none" class="col-md-3 col-lg-3 col-sm-6">
                             <div class="form-group">
                                 <label><?php echo $this->lang->line('section'); ?></label><small class="req"> *</small>
                                 <select  id="secid" name="section_id" class="form-control" >
@@ -86,7 +86,7 @@ if ($class_id == $class["id"]) {
                                     <tr>
                                         <th><?php echo $this->lang->line('student_name') ?></th>
                                         <th><?php echo $this->lang->line('class'); ?></th>
-                                        <th><?php echo $this->lang->line('section'); ?></th>
+                                        <!-- <th><?php echo $this->lang->line('section'); ?></th> -->
                                          <th><?php echo $this->lang->line('apply') . " " . $this->lang->line('date'); ?></th>
                                         <th><?php echo $this->lang->line('from') . " " . $this->lang->line('date'); ?></th>
                                         <th><?php echo $this->lang->line('to') . " " . $this->lang->line('date'); ?></th>
@@ -104,7 +104,7 @@ foreach ($results as $value) {
                                         <tr>
                                             <td><?php echo $value['firstname'] . " " . $value['lastname']; ?></td>
                                             <td><?php echo $value['class']; ?></td>
-                                            <td><?php echo $value['section']; ?></td>
+                                            <!-- <td><?php echo $value['section']; ?></td> -->
                                             <td><?php echo date($this->customlib->getSchoolDateFormat(), strtotime($value['apply_date'])); ?></td>
                                             <td><?php echo date($this->customlib->getSchoolDateFormat(), strtotime($value['from_date'])); ?></td>
                                              <td><?php echo date($this->customlib->getSchoolDateFormat(), strtotime($value['to_date'])); ?></td>
@@ -176,7 +176,7 @@ if ($value['status'] == 1) {
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="pwd"><?php echo $this->lang->line('class'); ?></label>
-                                        <select type="text" onchange="get_section(this.value)" name="class" id="class" class="form-control ">
+                                        <select type="text" onchange="get_student(this.value)" name="class" id="class" class="form-control ">
                                             <option value="" ><?php echo $this->lang->line('select'); ?></option>
                                             <?php foreach ($classlist as $value) {
     ?>
@@ -189,14 +189,14 @@ if ($value['status'] == 1) {
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-sm-4">
+                                <!-- <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="pwd"><?php echo $this->lang->line('section'); ?></label>
                                 <select type="text" name="section" id="section_id" onchange="get_student(this.value)" class="form-control ">
                                 <option value="" ><?php echo $this->lang->line('select'); ?></option>
                                         </select>
                                     </div>
-                                </div>
+                                </div> -->
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="pwd"><?php echo $this->lang->line('student'); ?></label><small class="req"> *</small>
@@ -372,7 +372,8 @@ if ($value['status'] == 1) {
                 $('#class').val(res.class_id);
                 $('#title').html('<?php echo $this->lang->line('edit') . " " . $this->lang->line('leave'); ?>');
                 get_section(res.class_id,res.section_id);
-                get_student(res.section_id,res.stud_id);
+                // get_student(res.section_id,res.stud_id);
+                get_student(res.class_id,res.stud_id,res.section_id);
                 $('#homework_docs').modal({
                 backdrop: 'static',
                 keyboard: false,
@@ -391,9 +392,9 @@ if ($value['status'] == 1) {
      
         $.ajax({
         // url: "<?php echo site_url("admin/approve_leave/searchByClassSection") ?>/"+class_id+"/"+student_id,
-        url: "<?php echo site_url("admin/approve_leave/searchByClassSection") ?>/"+class_id+"/"+id,
+        url: "<?php echo site_url("admin/approve_leave/searchByClassSection") ?>/"+id,
         type: "POST",
-        data:{section_id:id},
+        data:{class_id:id},
         //contentType: false,
         //cache: false,
         //processData: true,

@@ -133,7 +133,7 @@ class Stuattendence extends Admin_Controller {
     $data['section_id'] = "";
     $data['date'] = "";
     $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
-    $this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
+    // $this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
     if ($this->form_validation->run() == FALSE) {
         $this->load->view('layout/header', $data);
         $this->load->view('admin/stuattendence/attendenceList', $data);
@@ -409,7 +409,7 @@ function attendencereport() {
     $data['section_id'] = "";
     $data['date'] = "";
     $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
-    $this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
+    // $this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
     $this->form_validation->set_rules('date', $this->lang->line('date'), 'trim|required|xss_clean');
     if ($this->form_validation->run() == FALSE) {
 

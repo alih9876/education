@@ -49,7 +49,7 @@
                                     <span class="text-danger"><?php echo form_error('class'); ?></span>
                                 </div>
 
-                                <div class="form-group">
+                                <!-- <div class="form-group">
                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('section'); ?></label><small class="req"> *</small>
 
 
@@ -58,7 +58,7 @@
                                     </select>
 
                                      <span class="text-danger"><?php echo form_error('section'); ?></span>
-                                </div>
+                                </div> -->
 
                                 <div class="form-group">
                                     <label for="exampleInputEmail1"><?php echo $this->lang->line('class_teacher'); ?></label><small class="req"> *</small>
