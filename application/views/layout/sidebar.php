@@ -85,6 +85,10 @@
 			if ($this->module_lib->hasActive('student_information')) {
 				if (($this->rbac->hasPrivilege('student', 'can_view') ||
 				     $this->rbac->hasPrivilege('student', 'can_add') ||
+					 $this->rbac->hasPrivilege('student_incident', 'can_add') ||
+					 $this->rbac->hasPrivilege('student_incident', 'can_view') ||
+					 $this->rbac->hasPrivilege('student_waiting', 'can_add') ||
+					 $this->rbac->hasPrivilege('student_waiting', 'can_view') ||
 				     $this->rbac->hasPrivilege('student_history', 'can_view') ||
 				     $this->rbac->hasPrivilege('student_categories', 'can_view') ||
 				     $this->rbac->hasPrivilege('student_houses', 'can_view') ||
@@ -105,8 +109,21 @@
 
 								<?php
 							}?>
+
+						<?php
+							if ($this->rbac->hasPrivilege('student_incident', 'can_view')) {
+								?>
 								<li class="<?php echo set_Submenu('student/student_incident_list'); ?>"><a href="<?php echo base_url(); ?>student/student_incident_list"><i class="fa fa-angle-double-right"></i> Student Incident </a></li>
+								<?php
+							}?>
+
+						<?php
+							if ($this->rbac->hasPrivilege('student_waiting', 'can_view')) {
+								?>
 							<li class="<?php echo set_Submenu('student/student_waiting_list'); ?>"><a href="<?php echo base_url(); ?>student/student_waiting_list"><i class="fa fa-angle-double-right"></i> Student Waiting List </a></li>
+							<?php
+							}?>
+							
 							<?php if ($this->rbac->hasPrivilege('student', 'can_add')) {
 								?>
 

@@ -769,7 +769,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                 <div class="tshadow bozero">
                                     <h3 class="pagetitleh2"><?php echo $this->lang->line('miscellaneous_details'); ?></h3>
                                     <div class="around10">
-                                        <?php if ($sch_setting->bank_account_no) {?>
+                                        <!-- <?php if ($sch_setting->bank_account_no) {?>
                                             <div class="row">
                                                 <div class="col-md-4">
                                                     <div class="form-group">
@@ -793,7 +793,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                     </div>
                                                 </div>
                                             </div>
-                                        <?php }?>
+                                        <?php }?> -->
                                         <div class="row">
                                             <?php if ($sch_setting->national_identification_no) {?>
                                                 <div class="col-md-4">
@@ -889,7 +889,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                     <div class="row">
                                 <div class="col-md-12">
                                   
-                                <div class="row">
+                                <!-- <div class="row">
                                     
                                 <div class="col-md-3">
                                     
@@ -899,7 +899,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                     <span class="text-danger"><?php echo form_error('gp'); ?></span>
                                                 </div>
                                 </div>
-                                </div>
+                                </div> -->
                                 </div>
                                 </div>
                             </div>

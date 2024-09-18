@@ -586,7 +586,7 @@
                                     <div class="row">
                                 <div class="col-md-12">
                                   
-                                <div class="row">
+                                <!-- <div class="row">
                                     
                                 <div class="col-md-3">
                                     
@@ -596,7 +596,7 @@
                                                     <span class="text-danger"><?php echo form_error('gp'); ?></span>
                                                 </div>
                                 </div>
-                                </div>
+                                </div> -->
                                 </div>
                                 </div>
                             </div>
@@ -741,7 +741,7 @@
                                 <div class="tshadow mb25 bozero">
                                     <h4 class="pagetitleh2"><?php echo $this->lang->line('miscellaneous_details'); ?>
                                 </h4>
-                                <?php if ($sch_setting->bank_account_no) { ?>
+                                <!-- <?php if ($sch_setting->bank_account_no) { ?>
                                     <div class="row around10">
                                         <div class="col-md-4">
                                             <div class="form-group">
@@ -765,10 +765,10 @@
                                             </div>
                                         </div>
                                     </div>
-                                <?php } ?>
+                                <?php } ?> -->
                                 <div class="row around10">
                                    <?php //if ($sch_setting->national_identification_no) { ?>
-                                    <div class="col-md-4">
+                                    <!-- <div class="col-md-4">
                                         <div class="form-group">
                                             <label for="exampleInputEmail1">
                                                 Account Holder's Name
@@ -776,8 +776,8 @@
                                             <input id="bank_account_holder_name" name="bank_account_holder_name" placeholder="" type="text" class="form-control"  value="<?php echo set_value('bank_account_holder_name'); ?>" />
                                             <span class="text-danger"><?php echo form_error('bank_account_holder_name'); ?></span>
                                         </div>
-                                    </div>
-                                    <div class="col-md-4">
+                                    </div> -->
+                                    <!-- <div class="col-md-4">
                                         <div class="form-group">
                                             <label for="exampleInputEmail1">
                                                 Account Holder's Address
@@ -785,7 +785,7 @@
                                             <input id="bank_account_holder_address" name="bank_account_holder_address" placeholder="" type="text" class="form-control"  value="<?php echo set_value('bank_account_holder_address'); ?>" />
                                             <span class="text-danger"><?php echo form_error('bank_account_holder_address'); ?></span>
                                         </div>
-                                    </div>
+                                    </div> -->
                                 <?php //} if ($sch_setting->local_identification_no) { ?>
                                     <!-- <div class="col-md-4">
                                         <div class="form-group">
