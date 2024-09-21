@@ -136,7 +136,7 @@ class Feegroup_model extends MY_Model {
 
 
     function getActiveFeeGroups($session_id,$month_number = null) {
-        $this->db->select('fee_groups.*')->from('fee_groups');
+        $this->db->select('fee_groups.*,fee_groups_feetype.id AS `fee_groups_feetype_id`')->from('fee_groups');
         $this->db->join('fee_groups_feetype', 'fee_groups_feetype.fee_groups_id = fee_groups.id');
         $this->db->where('fee_groups_feetype.session_id', $session_id);
         $this->db->where('fee_groups.month_number', $month_number);

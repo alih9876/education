@@ -2871,6 +2871,7 @@ public function endCycle($d1, $months)
                 //     $this->db->update('students',['biometric_id'=>$bi]);
                 // }
                 $student_session_id=$this->student_model->add_student_session($data_new);
+                // $student_session_id= 1660;
 
             
          
@@ -2913,11 +2914,20 @@ public function endCycle($d1, $months)
                     }
                   
                 }
+             
                 if(!empty($monthsArray)){
+                   
                     foreach ($monthsArray as $key => $month_number) {
                         $fee_group                   = $this->feegroup_model->getActiveFeeGroups($session,$month_number);
+                      
                         if($fee_group){
                             $fee_group_id = $fee_group['id'];
+                            $fee_group_feetype_id = $fee_group['fee_groups_feetype_id'];
+                            $insert_array_2 = array(
+                                'id'   => $fee_group_feetype_id,
+                                'amount' => 25,
+                            );
+                            $inserted_fee_id_2 = $this->feegrouptype_model->add($insert_array_2);
                             $fee_session_group = $this->feesessiongroup_model->getFeeSessionGroupID($fee_group_id,$session);
                             if(!empty($fee_session_group)){
                                 $fee_session_group_id = $fee_session_group['id'];
