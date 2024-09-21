@@ -4838,6 +4838,40 @@ public function endCycle($d1, $months)
 
 
 
+    public function getWitnessData(){
+        $incident_id = $this->input->get('incident_id');
+        $witness_data      = $this->student_model->student_incident_get_witness($incident_id);
+        $output_array = array();
+        if($witness_data){
+            $output_array = [
+                'witness_name' => $witness_data['witness_name'],
+                'witness_phone' => $witness_data['witness_phone'],
+                'witness_name_2' => $witness_data['witness_name_2'],
+                'witness_phone_2' => $witness_data['witness_phone_2'],
+                'witness_name_3' => $witness_data['witness_name_3'],
+                'witness_phone_3' => $witness_data['witness_phone_3'],
+                'witness_name_4' => $witness_data['witness_name_4'],
+                'witness_phone_4' => $witness_data['witness_phone_4'],
+            ];
+        }
+        else{
+            $output_array = [
+                'witness_name' => null,
+                'witness_phone' => null,
+                'witness_name_2' => null,
+                'witness_phone_2' => null,
+                'witness_name_3' => null,
+                'witness_phone_3' => null,
+                'witness_name_4' => null,
+                'witness_phone_4' => null,
+            ];
+        }
+        echo json_encode($output_array);
+        // print_r($student_data);
+        // exit;
+    }
+
+
     public function studentprogressreport()
     {
 

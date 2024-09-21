@@ -151,6 +151,15 @@
                         <div class="around10">
                             <div class="row">
                                 <div class="col-md-12">
+                                <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Incident ID</label>
+                                                <input id="incident_id" name="incident_id" placeholder="" type="number" class="form-control"  value="<?php echo set_value('incident_id'); ?>" />
+                                                <span class="text-danger"><?php echo form_error('incident_id'); ?></span>
+                                            </div>
+                                        </div>
+                                </div>
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="form-group">
@@ -372,6 +381,43 @@
 
 
     $(document).ready(function () {
+
+        $(document).on('change keyup', '#incident_id', function (e) {
+            var incident_id = $(this).val();
+        
+            $.ajax({
+                    type: "GET",
+                    url: base_url + "student/getWitnessData",
+                    data: {
+                        'incident_id': incident_id,
+                },
+                    dataType: "json",
+                //     beforeSend: function(){
+                //        $('#section_id').addClass('dropdownloading');
+                //    },
+                   success: function (data) {
+                    $('#witness_name').val(data.witness_name);
+                    $('#witness_phone').val(data.witness_phone);
+                    $('#witness_name_2').val(data.witness_name_2);
+                    $('#witness_phone_2').val(data.witness_phone_2);
+                    $('#witness_name_3').val(data.witness_name_3);
+                    $('#witness_phone_3').val(data.witness_phone_3);
+                    $('#witness_name_4').val(data.witness_name_4);
+                    $('#witness_phone_4').val(data.witness_phone_4);
+                    // if(data.family_count == 2){
+                    //     $('#discount_box').css('display','block');
+                    // }
+                    // else{
+                    //     $('#discount_box').css('display','none');
+                    // } 
+                },
+            //     complete: function(){
+            //       $('#section_id').removeClass('dropdownloading');
+            //   }
+          });
+        });  
+
+        
         var date_format = '<?php echo $result = strtr($this->customlib->getSchoolDateFormat(), ['d' => 'dd', 'm' => 'mm', 'Y' => 'yyyy']) ?>';
         var class_id = $('#class_id').val();
         var section_id = '<?php echo set_value('section_id', 0) ?>';

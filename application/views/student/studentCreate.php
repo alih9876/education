@@ -1092,9 +1092,9 @@
             //       $('#section_id').removeClass('dropdownloading');
             //   }
           });
-           
+        });  
 
-        });
+     
 
 
         var date_format = '<?php echo $result = strtr($this->customlib->getSchoolDateFormat(), ['d' => 'dd', 'm' => 'mm', 'Y' => 'yyyy']) ?>';

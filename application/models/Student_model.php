@@ -630,6 +630,16 @@ class Student_model extends MY_Model
 
 
 
+    public function student_incident_get_witness($incident_id = null)
+    {
+        $this->db->select('*')->from('student_incidents');
+            $this->db->where('student_incidents.id', $incident_id);
+            $this->db->order_by('student_incidents.id', 'asc');
+        $query = $this->db->get();
+        return $query->row_array();
+    }
+
+
 
 
 
