@@ -473,6 +473,80 @@ class Taskrequest extends Admin_Controller {
 
 
 
+        function editTask() {
+
+        //print_r($_POST); exit;
+        $role = $this->input->post("edit_role");
+        $empid = $this->input->post("edit_empname");
+        $deadline_date = $this->input->post("edit_deadline_date");
+        // $leavetype = $this->input->post("leave_type");
+
+        $task_desc = $this->input->post("edit_task_desc");
+        //$remark = $this->input->post("remark");
+        $status = $this->input->post("editstatus");
+        $task_id = $this->input->post("edit_task_id");
+        $update=$this->input->post("edit_task_update");
+
+        $this->form_validation->set_rules('edit_role', $this->lang->line('role'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('edit_empname', $this->lang->line('name'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('edit_deadline_date', 'Deadline Date', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('edit_task_desc', 'Task Description', 'trim|required|xss_clean');
+        $this->form_validation->set_rules('edit_task_update', 'Update', 'trim|required|xss_clean');
+        // $this->form_validation->set_rules('leavedates', $this->lang->line('leave_from_date'), 'trim|required|xss_clean');
+        //  $this->form_validation->set_rules('leave_type', $this->lang->line('leave') . " " . $this->lang->line('type') , 'trim|required|xss_clean');
+
+        if ($this->form_validation->run() == FALSE) {
+          
+
+            $msg = array(
+                'role' => form_error('edit_role'),
+                'empname' => form_error('edit_empname'),
+                'deadline_date' => form_error('edit_deadline_date'),
+                'task_desc' => form_error('edit_task_desc'),
+                'task_update' => form_error('edit_task_update'),
+                //  'leave_type' => form_error('leave_type'),
+            );
+
+            $array = array('status' => 'fail', 'error' => $msg, 'message' => '');
+        } else {
+
+            if (!empty($task_id)) {
+
+
+                $data = array(
+                    'id' => $task_id,
+                    'role_id' => $role,
+                    'staff_id' => $empid,
+                    'deadline_date' => date('Y-m-d', strtotime($deadline_date)),
+                    'task_desc' => $task_desc,
+                    'task_update' => $update,
+                    'status' => $status
+                );
+            } else {
+
+                $data = array(
+                    'role_id' => $role,
+                    'staff_id' => $empid,
+                    'deadline_date' => date('Y-m-d', strtotime($deadline_date)),
+                    'task_desc' => $task_desc,
+                    'task_update' => $update,
+                    'status' => $status
+                );
+            }
+
+
+            $this->taskrequest_model->addTaskRequest($data);
+            $array = array('status' => 'success', 'error' => '', 'message' => $this->lang->line('success_message'));
+        }
+
+        echo json_encode($array);
+    }
+
+
+
+
+
+
 
 
 
