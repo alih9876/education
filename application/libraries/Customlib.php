@@ -1107,6 +1107,14 @@ class Customlib
         return $result;
     }
 
+
+    public function countpendingTask($id)
+    {
+        $result = $this->CI->calendar_model->countpendingTask($id);
+        return $result;
+    }
+
+
     public function getincompleteTask($id)
     {
 

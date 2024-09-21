@@ -65,6 +65,16 @@ class Calendar_model extends CI_Model {
         return $query->num_rows();
     }
 
+
+    function countpendingTask($id) {
+
+     
+        $query = $this->db->where("staff_id", $id)->where("status", 2)->get("staff_task");
+
+        return $query->num_rows();
+    }
+
+
     function getincompleteTask($id) {
 
 

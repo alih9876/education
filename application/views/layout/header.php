@@ -171,7 +171,9 @@
 											<i class="fa fa-check-square-o"></i>
 											<?php
 											$userdata = $this->customlib->getUserData();
-											$count    = $this->customlib->countincompleteTask($userdata["id"]);
+											// $count    = $this->customlib->countincompleteTask($userdata["id"]);
+											$count    = $this->customlib->countpendingTask($userdata["id"]);
+										
 											if ($count > 0) {
 												?>
 
@@ -180,7 +182,7 @@
 										</a>
 										<ul class="dropdown-menu menuboxshadow">
 
-											<li class="todoview plr10 ssnoti"><?php echo $this->lang->line('today_you_have'); ?> <?php echo $count; ?> <?php echo $this->lang->line('pending_task'); ?><a href="<?php echo base_url() ?>admin/calendar/events" class="pull-right pt0"><?php echo $this->lang->line('view'); ?> <?php echo $this->lang->line('all'); ?></a></li>
+											<li class="todoview plr10 ssnoti"><?php echo $this->lang->line('today_you_have'); ?> <?php echo $count; ?> <?php echo $this->lang->line('pending_task'); ?><a href="<?php echo base_url() ?>admin/taskrequest/taskmanagement" class="pull-right pt0"><?php echo $this->lang->line('view'); ?> <?php echo $this->lang->line('all'); ?></a></li>
 											<li>
 												<ul class="todolist">
 													<?php
