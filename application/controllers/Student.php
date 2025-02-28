@@ -2525,7 +2525,8 @@ public function endCycle($d1, $months)
             $this->load->view('student/studentCreate', $data);
             $this->load->view('layout/footer', $data);
         
-        } else {
+        }
+         else {
 
             $custom_field_post  = $this->input->post("custom_fields[students]");
             $custom_value_array = array();
@@ -2800,7 +2801,7 @@ public function endCycle($d1, $months)
             } else {
                 $data_insert['admission_no'] = $this->input->post('admission_no');
             }
-            // var_dump("Ali");
+         
             if ($insert) {
                 $insert_id = $this->student_model->add($data_insert, $data_setting);
                 // if (!empty($custom_value_array)) {
@@ -3091,7 +3092,8 @@ public function endCycle($d1, $months)
             
             // redirect('student/search');
                 redirect('student/create');
-            } else {
+            } 
+            else {
 
              
                 $data['error_message'] = $this->lang->line('admission_no') . ' ' . $admission_no . ' ' . $this->lang->line('already_exists');
@@ -4163,7 +4165,8 @@ public function endCycle($d1, $months)
                 'student[]' => form_error('student[]'),
             );
             $array = array('status' => 0, 'error' => $msg, 'message' => '');
-        } else {
+        } else 
+        {
             $students = $this->input->post('student');
 
             foreach ($students as $student_key => $student_value) {

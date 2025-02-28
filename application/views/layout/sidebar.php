@@ -249,7 +249,12 @@
 			}
 			 ?>
 			<li class="<?php echo set_Submenu('admin/assigned_tasks'); ?>"><a href="<?php echo base_url(); ?>admin/taskrequest/taskmanagementuser"><i class="fa fa-angle-double-right"></i> <span>Assigned Task</span> </a></li>
-			<?php
+			<?php 
+			if ($this->rbac->hasPrivilege('assign_class_teacher', 'can_view')) {
+								?>
+								<li class="<?php echo set_Submenu('admin/teacher/assign_class_teacher'); ?>"><a href="<?php echo base_url(); ?>admin/teacher/assign_class_teacher"><i class="fa fa-angle-double-right"></i> <?php echo $this->lang->line('assign_class_teacher'); ?></a></li>
+								<?php
+							}
 			if ($this->module_lib->hasActive('fees_collection')) {
 				if (($this->rbac->hasPrivilege('collect_fees', 'can_view') ||
 				     $this->rbac->hasPrivilege('search_fees_payment', 'can_view') ||

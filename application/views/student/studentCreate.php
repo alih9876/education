@@ -48,7 +48,7 @@
 
 
 
-                    <form id="form1" action="<?php echo site_url('student/create') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8" enctype="multipart/form-data">
+            <form id="form1" action="<?php echo site_url('student/create') ?>"  id="employeeform" name="employeeform" method="post" accept-charset="utf-8" enctype="multipart/form-data">
                        <?php //echo validation_errors(); ?>
                        <div class="">
                           <div class="bozero">
@@ -61,7 +61,7 @@
 <?php }?>
                                         </div>
                                 <?php if (isset($error_message)) {  ?>
-                                    <div class="alert alert-warning"><?php echo $error_message; ?></div>
+                                    <div class="alert alert-warning error_message"><?php echo $error_message; ?></div>
                                 <?php } ?>
                                 <?php echo $this->customlib->getCSRF(); ?>
                                 <!-- <input type="hidden" name="sibling_name" value="<?php //echo set_value('sibling_name'); ?>" id="sibling_name_next">
@@ -978,7 +978,7 @@
         </div>
     </div>
     <div class="box-footer">
-        <button type="submit" class="btn btn-info pull-right"><?php echo $this->lang->line('save'); ?></button>
+        <button type="submit" class="btn btn-info pull-right" id="submit_btn"><?php echo $this->lang->line('save'); ?></button>
     </div>
 </form>
 </div>
@@ -1060,6 +1060,18 @@
 
 
     $(document).ready(function () {
+
+    $('#form1').on('submit', function(e) {
+        // Disable the button to prevent multiple clicks
+        $('#submit_btn').prop('disabled', true).text('Processing...');
+        // Allow form submission
+    });
+
+
+    if ($('.error_message').length > 0) { 
+        $('#submit_btn').prop('disabled', false).text('Save'); 
+    }
+
 
         $(document).on('change keyup', '#family_number', function (e) {
             var family_no = $(this).val();

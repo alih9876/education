@@ -251,7 +251,8 @@ if(checkCount == 0)
 {
    alert("<?php echo $this->lang->line('atleast_one_student_should_be_select'); ?>");
    
-}else{
+}
+else{
  if (confirm("<?php echo $this->lang->line('are_you_sure_delete_record'); ?>")) {
 
         var form = $(this);
@@ -264,7 +265,7 @@ if(checkCount == 0)
             data: form.serialize(), // serializes the form's elements.
             dataType: "JSON", // serializes the form's elements.
             beforeSend: function () {
-
+                $('#load').prop('disabled', true).text('Please wait...');
                 submit_button.button('loading');
             },
             success: function (data)
@@ -286,11 +287,13 @@ if(checkCount == 0)
                 }
             },
             error: function (xhr) { // if error occured
+                $('#load').prop('disabled', false).text('Delete');
                 submit_button.button('reset');
                 alert("Error occured.please try again");
 
             },
             complete: function () {
+                $('#load').prop('disabled', false).text('Delete');
                 submit_button.button('reset');
             }
         });
