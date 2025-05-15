@@ -589,32 +589,21 @@ class Student extends Admin_Controller
             }
             // print_r( $check_entry);
             // exit;
-            $data_insert = array(
-                'student_id'           => $this->input->post('student_id'),
-                'student_session_id'           => $this->input->post('student_session_id'),
-                'teacher_id'           => $this->input->post('teacher_id'),
-                'month_year'           => $month_year,
-                'progress'           => $this->input->post('progress'),
-                'date'           => date('Y-m-d'),
-            );
-
-      
-          
-
-            if ($parent_email != null) {
-                // $this->_CI->mailer->send_mail($send_to, $subject, $msg);
-                // $month_year = $this->input->post('month_year');
-                $month_year = date('m-Y');
+            $progress_in = $this->input->post('progress_in');
+            $surat_name = $this->input->post('surat_name');
+            $ayat_number = $this->input->post('ayat_number');
+            $lesson_number = $this->input->post('lesson_number');
+            $month_year = date('m-Y');
                 if($month_year){
                     $temp = explode('-',$month_year);
                     $month_number = $temp[0];
                     $year_number = $temp[1];
                     $fullMonthName = date('F', mktime(0, 0, 0, $month_number, 1));
                 }
-                $subject = "Student Progress Report(".$fullMonthName.' '.$year_number.')';
-                // print_r($subject);
-                // exit;
-                $msg = '
+
+            if($progress_in == 1){
+                $progressIn = 'Quran';
+                         $msg = '
                 <!DOCTYPE html>
 <html>
 <head>
@@ -624,15 +613,85 @@ class Student extends Admin_Controller
     <h4>Teacher Name: '.$teacher_name.'</h4>
     <h4>Student Name: '.$student_name.'</h4>
     <h4>Progress: '.$this->input->post('progress').'</h4>
+    <h4>Progress In: '.$progressIn.'</h4>
+    <h4>Surat: '.$surat_name.'</h4>
+    <h4>Ayat Number: '.$ayat_number.'</h4>
     <h4>For Month: '.$fullMonthName.'</h4>
     <h4>For year: '.$year_number.'</h4>
     <p>Thank you</p>
 </body>
 </html>
 ';
+
+
+            }
+            else{
+                $progressIn = 'Qaida';
+                  $msg = '
+                <!DOCTYPE html>
+<html>
+<head>
+    <title>Student Progress Report</title>
+</head>
+<body>
+    <h4>Teacher Name: '.$teacher_name.'</h4>
+    <h4>Student Name: '.$student_name.'</h4>
+    <h4>Progress: '.$this->input->post('progress').'</h4>
+    <h4>Progress In: '.$progressIn.'</h4>
+    <h4>Lesson Number: '.$lesson_number.'</h4>
+    <h4>For Month: '.$fullMonthName.'</h4>
+    <h4>For year: '.$year_number.'</h4>
+    <p>Thank you</p>
+</body>
+</html>
+';
+            }
+        
+            $data_insert = array(
+                'student_id'           => $this->input->post('student_id'),
+                'student_session_id'           => $this->input->post('student_session_id'),
+                'teacher_id'           => $this->input->post('teacher_id'),
+                'month_year'           => $month_year,
+                'progress'           => $this->input->post('progress'),
+                'progress_in'           => $progress_in,
+                'surat_name'           => $surat_name,
+                'ayat_number'           => $ayat_number,
+                'lesson_number'           => $lesson_number,
+                'date'           => date('Y-m-d'),
+            );
+
+      
+      
+   
+            if ($parent_email != null) {
+                // $this->_CI->mailer->send_mail($send_to, $subject, $msg);
+                // $month_year = $this->input->post('month_year');
+              
+                $subject = "Student Progress Report(".$fullMonthName.' '.$year_number.')';
+            
+//                 $msg = '
+//                 <!DOCTYPE html>
+// <html>
+// <head>
+//     <title>Student Progress Report</title>
+// </head>
+// <body>
+//     <h4>Teacher Name: '.$teacher_name.'</h4>
+//     <h4>Student Name: '.$student_name.'</h4>
+//     <h4>Progress: '.$this->input->post('progress').'</h4>
+//     <h4>For Month: '.$fullMonthName.'</h4>
+//     <h4>For year: '.$year_number.'</h4>
+//     <p>Thank you</p>
+// </body>
+// </html>
+// ';
+
+
+
+    
+
                 $response=$this->mailer->send_mail($parent_email, $subject, $msg);
-                // print_r($response);
-                // exit;
+           
             }
                 $insert_id = $this->student_model->addStudentProgress($data_insert);
   
@@ -757,6 +816,14 @@ class Student extends Admin_Controller
         }
 
       
+
+           $progress_in = $this->input->post('progress_in');
+            $surat_name = $this->input->post('surat_name');
+            $ayat_number = $this->input->post('ayat_number');
+            $lesson_number = $this->input->post('lesson_number');
+         
+
+
             $data_insert = array(
                 'id'=>$id,
                 'student_id'           => $this->input->post('student_id'),
@@ -764,6 +831,10 @@ class Student extends Admin_Controller
                 'teacher_id'           => $this->input->post('teacher_id'),
                 'month_year'           => $month_year,
                 'progress'           => $this->input->post('progress'),
+                    'progress_in'           => $progress_in,
+                'surat_name'           => $surat_name,
+                'ayat_number'           => $ayat_number,
+                'lesson_number'           => $lesson_number,
                 'date'           => date('Y-m-d'),
             );
 
