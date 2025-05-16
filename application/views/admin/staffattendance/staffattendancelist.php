@@ -1,4 +1,11 @@
 
+
+<?php
+if (!isset($user_type_id)) {
+    $user_type_id = "Teacher"; // default value
+}
+?>
+
 <style type="text/css">
     .radio {
         padding-left: 20px; }
@@ -249,7 +256,9 @@
                                                     <th><?php echo $this->lang->line('name'); ?></th>
                                                     <th><?php echo $this->lang->line('role'); ?></th>
                                                     <th><?php echo $this->lang->line('attendance'); ?></th>
-                                                    <th><?php echo $this->lang->line('time'); ?></th>
+                                                    <!-- <th><?php echo $this->lang->line('time'); ?></th> -->
+                                                    <th><?php echo 'Att Time'; ?></th>
+                                                    <th><?php echo 'Time'; ?></th>
                                                     <th><?php echo $this->lang->line('note'); ?></th>
 
                                                 </tr>
@@ -315,9 +324,27 @@
                                                             ?>
 
                                                         </td>
-                                                        <td><?php echo !empty($value['check_time']) ? date('h:i:s a', strtotime($value['check_time'])) : 'N/A';?></td>
+
+                                                        
+                                                        <td>
+                                                            <?php
+                                                                if($value['attendance_date']){
+                                                                    $datetime = new DateTime($value['attendance_date'], new DateTimeZone('UTC'));
+                                                                    $datetime->setTimezone(new DateTimeZone('Europe/London'));
+                                                                    echo $datetime->format('d-m-Y H:i:s');
+                                                                }
+                                                                else{
+                                                                    echo null;
+                                                                }
+                                                             
+                                                            ?>
+                                                        </td>
+                                                        <td>
+                                                            <?php echo !empty($value['check_time']) ? date('h:i:s a', strtotime($value['check_time'])) : 'N/A';?></td>
                                                         <?php if ($value["date"] == 'xxx') { ?> 
-                                                            <td><input type="text" name="remark<?php echo $value["staff_id"] ?>" ></td>
+                                                            <td><input type="text" name="remark<?php echo $value["staff_id"] ?>" >
+                                                        
+                                                        </td>
                                                         <?php } else { ?>
 
                                                             <td><input type="text" name="remark<?php echo $value["staff_id"] ?>" value="<?php echo $value["remark"]; ?>" ></td>

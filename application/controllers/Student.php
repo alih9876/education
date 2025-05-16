@@ -3784,6 +3784,7 @@ public function endCycle($d1, $months)
             $search_text = $this->input->post('search_text');
             $resultlist          = $this->student_model->searchStudentFullText($search_text, $carray);
             $data['resultlist']  = $resultlist;
+         
             $this->load->view('layout/header', $data);
             $this->load->view('student/studentSearch', $data);
             $this->load->view('layout/footer', $data);

@@ -1059,10 +1059,9 @@ class Student_model extends MY_Model
         $userdata = $this->customlib->getUserData();
         $staff_id = $userdata['id'];
 
-
         $i = 1;
         $custom_fields = $this->customfield_model->get_custom_fields('students', 1);
-
+      
         $field_var_array = array();
         if (!empty($custom_fields)) {
             foreach ($custom_fields as $custom_fields_key => $custom_fields_value) {
@@ -1074,7 +1073,7 @@ class Student_model extends MY_Model
         }
 
         $field_variable = implode(',', $field_var_array);
-
+ 
         if (($userdata["role_id"] == 2) && ($userdata["class_teacher"] == "yes")) {
             if (!empty($carray)) {
 
@@ -1104,6 +1103,10 @@ class Student_model extends MY_Model
         $this->db->or_like('students.roll_no', $searchterm);
         $this->db->or_like('students.admission_no', $searchterm);
         $this->db->group_end();
+
+        // Add this line to group by student ID
+        $this->db->group_by('students.id');
+
         $this->db->order_by('students.id');
         $query = $this->db->get();
         // echo $this->db->last_query();die;

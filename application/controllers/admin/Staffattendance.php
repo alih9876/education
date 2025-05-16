@@ -51,6 +51,7 @@ class Staffattendance extends Admin_Controller {
 
     function index() {
 
+        
         if (!($this->rbac->hasPrivilege('staff_attendance', 'can_view') )) {
             access_denied();
         }
@@ -62,19 +63,40 @@ class Staffattendance extends Admin_Controller {
         $user_type = $this->staff_model->getStaffRole();
 
         $data['classlist'] = $user_type;
+      
         $data['class_id'] = "";
         $data['section_id'] = "";
         $data['date'] = "";
+
+
         $user_type_id = $this->input->post('user_id');
         $data["user_type_id"] = $user_type_id;
+
+
+
+        $date = $this->input->post('date');
+
+        // Set default if not submitted
+        if (empty($user_type_id)) {
+            $user_type_id = 'Teacher'; // Default role
+        }
+        if (empty($date)) {
+            $date = date('d-m-Y'); // Default to today in d-m-Y if that’s what your form expects
+        }
+        $data["user_type_id"] = $user_type_id;
+        $data["date"] = $date;
+
+
+
         if (!(isset($user_type_id))) {
-            // print_r("YESSSSSSSSSSS");
-            // exit;
+          
             $this->load->view('layout/header', $data);
             $this->load->view('admin/staffattendance/staffattendancelist', $data);
             $this->load->view('layout/footer', $data);
+           
         } else {
          
+        
             $user_type = $this->input->post('user_id');
             $date = $this->input->post('date');
             $user_list = $this->staffattendancemodel->get();
@@ -178,7 +200,7 @@ class Staffattendance extends Admin_Controller {
             // print_r($resultlist);
             // exit;
             $this->load->view('layout/header', $data);
-            // print_r($data);exit;
+       
             $this->load->view('admin/staffattendance/staffattendancelist', $data);
             $this->load->view('layout/footer', $data);
         }
