@@ -158,6 +158,7 @@ if (!isset($user_type_id)) {
                                             <?php echo $this->lang->line('date'); ?>
                                         </label>
                                         <input  name="date" placeholder="" type="text" class="form-control date"  value="<?php echo set_value('date', date($this->customlib->getSchoolDateFormat())); ?>" readonly="readonly"/>
+                                            <!-- <input  name="date" placeholder="" type="text" class="form-control date"  value="<?php echo set_value('date', date($this->customlib->getSchoolDateFormat())); ?>"/> -->
                                         <span class="text-danger"><?php echo form_error('date'); ?></span>
                                     </div>
                                 </div>
@@ -211,7 +212,7 @@ if (!isset($user_type_id)) {
                                     <?php
                                 }
                                 ?>
-                                <form action="<?php echo site_url('admin/staffattendance/index') ?>" method="post">
+                                <form id="attendanceForm" action="<?php echo site_url('admin/staffattendance/index') ?>" method="post">
                                     <?php echo $this->customlib->getCSRF(); ?>
                                     <div class="mailbox-controls">
                                         <span class="button-checkbox">
@@ -280,7 +281,15 @@ if (!isset($user_type_id)) {
                                                             <?php echo $value['employee_id']; ?>
                                                         </td>
                                                         <td>
-                                                            <?php echo $value['name'] . " " . $value['surname']; ?>
+                                                            <!-- <?php echo $value['name'] . " " . $value['surname']; ?> -->
+                                                            <?php 
+                                                                $name = $value['name'] . " " . $value['surname']; 
+                                                                if (empty($value['staff_attendance_type_id'])) {
+                                                                    echo "<span style='color:red;'>$name</span>";
+                                                                } else {
+                                                                    echo $name;
+                                                                }
+                                                            ?>
                                                         </td>
                                                         <td><?php echo $value['user_type']; ?></td>
 
@@ -289,39 +298,38 @@ if (!isset($user_type_id)) {
                                                             $c = 1;
                                                             $count = 0;
 
-                                                            foreach ($attendencetypeslist as $key => $type) {
-
-                                                                if ($type['key_value'] != "H") {
-                                                                    $att_type = str_replace(" ", "_", strtolower($type['type']));
-                                                                    if ($value["date"] != "xxx") {
-                                                                        // echo "attendencetype".$value['staff_id']; 
+                                                       
+                                                                foreach ($attendencetypeslist as $key => $type) {
+                                                                    if ($type['key_value'] != "H") {
+                                                                        $att_type = str_replace(" ", "_", strtolower($type['type']));
+                                                                        $has_record = !empty($value['staff_attendance_type_id']);  // check if attendance is marked
+                                                                    
                                                                         ?>
                                                                         <div class="radio radio-info radio-inline">
-                                                                        <!-- <input <?php if ($value['staff_attendance_type_id'] == $type['id']) echo "checked"; ?>  type="radio" id="attendencetype<?php echo $value['staff_id'] . "-" . $count; ?>" value="<?php echo $type['id'] ?>" name="attendencetype<?php echo $value['staff_id'].$akey.$count; ?>"> -->
-                                                                            <input <?php if ($value['staff_attendance_type_id'] == $type['id']) echo "checked"; ?>  type="radio" id="attendencetype<?php echo $value['staff_id'] . "-" . $count; ?>" value="<?php echo $type['id'] ?>" name="attendencetype<?php echo $value['staff_id']; ?>">
+                                                                            <input 
+                                                                                type="radio"
+                                                                                class="attendance-radio"
+                                                                                data-staff-id="<?php echo $value['staff_id']; ?>"
+                                                                                id="attendencetype<?php echo $value['staff_id'] . "-" . $count; ?>"
+                                                                                value="<?php echo $type['id']; ?>"
+                                                                                name="attendencetype<?php echo $value['staff_id']; ?>"
+                                                                                <?php 
+                                                                                    // Check only if staff has a record
+                                                                                    if ($has_record && $value['staff_attendance_type_id'] == $type['id']) {
+                                                                                        echo "checked";
+                                                                                    }
+                                                                                ?>
+                                                                            >
                                                                             <label for="attendencetype<?php echo $value['staff_id'] . "-" . $count; ?>">
-                                                                                <?php echo $type['type']; ?> 
+                                                                                <?php echo $type['type']; ?>
                                                                             </label>
                                                                         </div>
                                                                         <?php
-                                                                    }else {
-                                                                        ?>
-
-                                                                        <div class="radio radio-info radio-inline">
-                                                                            <input <?php if (($c == 1) && ($resultlist[0]['staff_attendance_type_id'] != 5)) echo "checked"; ?> type="radio" id="attendencetype<?php echo $value['staff_id'] . "-" . $count; ?>" value="<?php echo $type['id'] ?>" name="attendencetype<?php echo $value['staff_id']; ?>" >
-                                                                            <label for="attendencetype<?php echo $value['staff_id'] . "-" . $count; ?>"> 
-                                                                                <?php echo $type['type']; ?> 
-                                                                            </label>
-
-                                                                        </div>
-
-                                                                        <?php
+                                                                        $count++;
                                                                     }
-                                                                    $c++;
-                                                                    $count++;
                                                                 }
-                                                            }
-                                                            ?>
+                                                                ?>
+                                                         
 
                                                         </td>
 
@@ -374,7 +382,37 @@ if (!isset($user_type_id)) {
             </div>
 
             <script type="text/javascript">
+            
+$(document).ready(function () {
+    // $('#attendanceForm').submit(function(e) {
+    //     let isValid = true;
+    //     let errorMessage = '';
+
+    //     // Get all staff IDs
+    //     const staffIds = [];
+    //     $('.attendance-radio').each(function() {
+    //         const staffId = $(this).data('staff-id');
+    //         if (staffIds.indexOf(staffId) === -1) {
+    //             staffIds.push(staffId);
+    //         }
+    //     });
+
+    //     // Check each staff ID group
+    //     staffIds.forEach(function(staffId) {
+    //         if ($('input[name="attendencetype' + staffId + '"]:checked').length === 0) {
+    //             isValid = false;
+    //             errorMessage += 'Please select attendance for staff ID ' + staffId + '\n';
+    //         }
+    //     });
+
+    //     if (!isValid) {
+    //         alert(errorMessage);
+    //         e.preventDefault();
+    //     }
+    // });
+});
                 $(document).ready(function () {
+            
                     $.extend($.fn.dataTable.defaults, {
                         searching: false,
                         ordering: true,
@@ -387,6 +425,8 @@ if (!isset($user_type_id)) {
                     table.buttons('.export').remove();
                 });
             </script>       
+    
+
             <script type="text/javascript">
 
 

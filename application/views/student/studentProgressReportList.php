@@ -59,7 +59,13 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 <!-- <th><?php //echo $this->lang->line('class'); ?></th> -->
                                                 <th><?php echo $this->lang->line('Teacher Name'); ?></th>
                                                 <!-- <th><?php echo $this->lang->line('Progress'); ?></th> -->
+                                                <th><?php echo $this->lang->line('Date'); ?></th>
                                                 <th><?php echo $this->lang->line('Month/Year'); ?></th>
+                                                <th><?php echo $this->lang->line('Progress In'); ?></th>
+                                                <th><?php echo $this->lang->line('Hadith'); ?></th>
+                                                <th><?php echo $this->lang->line('Islamic Studies'); ?></th>
+                                                <th><?php echo $this->lang->line('Lesson Number'); ?></th>
+                                             
                                             
 
                                         <th class="text-right"><?php echo $this->lang->line('action'); ?></th>
@@ -91,13 +97,39 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                              <!-- <td>
                                                  <?php echo $report['progress'];?>                                 
                                              </td> -->
+                                               <td>
+                                              
+                                                 <?php echo date('d-m-Y',strtotime($report['date']));?>    
+                                                </td>
+
                                              <td>
                                                  <!-- <?php    echo date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($report['date']));?>                                  -->
                                                  <?php echo $report['month_year'];?>    
                                                 </td>
                                    
                                
+                                                <td>
+                                                    <?php
+                                                        if($report['progress_in'] == 1){
+                                                            echo 'Quran Memorization';
+                                                        }
+                                                        else{
+                                                            echo 'Qaida';
+                                                        }
+                                                    ?>
+                                                </td>
 
+
+                                                <td>
+                                                     <?php echo $report['hadith'];?>    
+                                                </td>
+
+                                                 <td>
+                                                     <?php echo $report['islamic_studies'];?>    
+                                                </td>
+                                                 <td>
+                                                     <?php echo $report['lesson_number'];?>    
+                                                </td>
                                 <td class="pull-right">
                                 <?php
                                     if ($this->rbac->hasPrivilege('student_progress_report', 'can_view')) {

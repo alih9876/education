@@ -124,7 +124,7 @@
 
                                                     <?php
                                                         if($progress_report['progress_in'] == 1){
-                                                            $progressIn = 'Quran';
+                                                            $progressIn = 'Quran Memorization';
                                                         }
                                                         else{
                                                              $progressIn = 'Qaida';
@@ -143,10 +143,10 @@
                                             <div class="row">
                                             <div class="col-md-3">
                                                     <div class="form-group">
-                                                        <label for="exampleInputEmail1"><?php echo "Surat:"; ?></label><small class="req"> </small>
+                                                        <label for="exampleInputEmail1"><?php echo "Hadith:"; ?></label><small class="req"> </small>
 
-                                                         <input id="surat_name" name="surat_name" placeholder="" type="text" class="form-control"  value="<?php echo $progress_report['surat_name']; ?>" readonly />
-                                                        <span class="text-danger"><?php echo form_error('surat_name'); ?></span>
+                                                         <input id="hadith" name="hadith" placeholder="" type="text" class="form-control"  value="<?php echo $progress_report['hadith']; ?>" readonly />
+                                                        <span class="text-danger"><?php echo form_error('hadith'); ?></span>
                                                     </div>
                                                 </div>
                                                         
@@ -156,10 +156,10 @@
                                             <div class="row">
                                             <div class="col-md-3">
                                                     <div class="form-group">
-                                                        <label for="exampleInputEmail1"><?php echo "Ayat Number:"; ?></label><small class="req"> </small>
+                                                        <label for="exampleInputEmail1"><?php echo "Islamic Studies:"; ?></label><small class="req"> </small>
 
-                                                         <input id="ayat_number" name="ayat_number" placeholder="" type="text" class="form-control"  value="<?php echo $progress_report['ayat_number']; ?>" readonly />
-                                                        <span class="text-danger"><?php echo form_error('ayat_number'); ?></span>
+                                                         <input id="islamic_studies" name="islamic_studies" placeholder="" type="text" class="form-control"  value="<?php echo $progress_report['islamic_studies']; ?>" readonly />
+                                                        <span class="text-danger"><?php echo form_error('islamic_studies'); ?></span>
                                                     </div>
                                                 </div>
                                                         
@@ -168,6 +168,19 @@
 
 
                                         <?php  } else{   ?>
+
+                                            <div class="row">
+                                            <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label for="exampleInputEmail1"><?php echo "Hadith:"; ?></label><small class="req"> </small>
+
+                                                         <input id="hadith_2" name="hadith_2" placeholder="" type="text" class="form-control"  value="<?php echo $progress_report['hadith']; ?>" readonly />
+                                                        <span class="text-danger"><?php echo form_error('hadith_2'); ?></span>
+                                                    </div>
+                                                </div>
+                                                        
+                                            </div>
+
 
                                             <div class="row">
                                             <div class="col-md-3">

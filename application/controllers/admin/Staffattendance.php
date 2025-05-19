@@ -75,13 +75,14 @@ class Staffattendance extends Admin_Controller {
 
 
         $date = $this->input->post('date');
-
+     
         // Set default if not submitted
         if (empty($user_type_id)) {
             $user_type_id = 'Teacher'; // Default role
         }
         if (empty($date)) {
-            $date = date('d-m-Y'); // Default to today in d-m-Y if that’s what your form expects
+            // $date = date('d-m-Y'); // Default to today in d-m-Y if that’s what your form expects
+            $date = date('d.m.Y'); // Default to today in d-m-Y if that’s what your form expects
         }
         $data["user_type_id"] = $user_type_id;
         $data["date"] = $date;
@@ -97,8 +98,8 @@ class Staffattendance extends Admin_Controller {
         } else {
          
         
-            $user_type = $this->input->post('user_id');
-            $date = $this->input->post('date');
+            // $user_type = $this->input->post('user_id');
+            // $date = $this->input->post('date');
             $user_list = $this->staffattendancemodel->get();
             $data['userlist'] = $user_list;
             $data['class_id'] = $user_list;
@@ -112,63 +113,72 @@ class Staffattendance extends Admin_Controller {
 
             if ($search == "saveattendence") {
                
-                $user_type_ary = $this->input->post('student_session');
              
+                $user_type_ary = $this->input->post('student_session');
+              
                 $absent_student_list = array();
                 $isEdit = 0;
                 foreach ($user_type_ary as $key => $value) {
-                    $checkForUpdate = $this->input->post('attendendence_id' . $value);
-                 
-                    if ($checkForUpdate != 0) {
-                        $isEdit = 1;
-                        if (isset($holiday)) {
-                            $arr = array(
-                                'id' => $checkForUpdate,
-                                'staff_id' => $value,
-                                'staff_attendance_type_id' => 5,
-                                'remark' => $this->input->post("remark" . $value),
-                                'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
-                                'updated_at'=>date('Y-m-d'),
+                  
+                
+                    if($this->input->post('attendencetype' . $value)){
+                         
+                        $checkForUpdate = $this->input->post('attendendence_id' . $value);
+                       
+                        if ($checkForUpdate != 0) {
+                            $isEdit = 1;
+                            if (isset($holiday)) {
+                                $arr = array(
+                                    'id' => $checkForUpdate,
+                                    'staff_id' => $value,
+                                    'staff_attendance_type_id' => 5,
+                                    'remark' => $this->input->post("remark" . $value),
+                                    'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
+                                    'updated_at'=>date('Y-m-d'),
 
-                            );
-                        } else {
-                            $arr = array(
-                                'id' => $checkForUpdate,
-                                'staff_id' => $value,
-                                'staff_attendance_type_id' => $this->input->post('attendencetype' . $value),
-                                'remark' => $this->input->post("remark" . $value),
-                                'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
-                                'updated_at'=>date('Y-m-d'),
-                            );
-                        }
-                   
-                        $insert_id = $this->staffattendancemodel->add($arr);
-                     
-                    } else {
-                        if (isset($holiday)) {
-                            $arr = array(
-                                'staff_id' => $value,
-                                'staff_attendance_type_id' => 5,
-                                'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
-                                'created_at'=>date('Y-m-d h:i:s'),
-                                'remark' => ''
-                            );
-                        } else {
-                            $arr = array(
-                                'staff_id' => $value,
-                                'staff_attendance_type_id' => $this->input->post('attendencetype' . $value),
-                                'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
-                                'created_at'=>date('Y-m-d h:i:s'),
-                                'remark' => $this->input->post("remark" . $value),
-                            );
-                        }
-                    
-                        $insert_id = $this->staffattendancemodel->add($arr);
-                        $absent_config = $this->config_attendance['absent'];
-                        if ($arr['staff_attendance_type_id'] == $absent_config) {
-                            $absent_student_list[] = $value;
+                                );
+                            } else {
+                                $arr = array(
+                                    'id' => $checkForUpdate,
+                                    'staff_id' => $value,
+                                    'staff_attendance_type_id' => $this->input->post('attendencetype' . $value),
+                                    'remark' => $this->input->post("remark" . $value),
+                                    'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
+                                    'updated_at'=>date('Y-m-d'),
+                                );
+                            }
+                        
+                            $insert_id = $this->staffattendancemodel->add($arr);
+                        
+                        } 
+                        else {
+                            
+                            if (isset($holiday)) {
+                                $arr = array(
+                                    'staff_id' => $value,
+                                    'staff_attendance_type_id' => 5,
+                                    'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
+                                    'created_at'=>date('Y-m-d h:i:s'),
+                                    'remark' => ''
+                                );
+                            } else {
+                                $arr = array(
+                                    'staff_id' => $value,
+                                    'staff_attendance_type_id' => $this->input->post('attendencetype' . $value),
+                                    'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
+                                    'created_at'=>date('Y-m-d h:i:s'),
+                                    'remark' => $this->input->post("remark" . $value),
+                                );
+                            }
+                       
+                            $insert_id = $this->staffattendancemodel->add($arr);
+                            $absent_config = $this->config_attendance['absent'];
+                            if ($arr['staff_attendance_type_id'] == $absent_config) {
+                                $absent_student_list[] = $value;
+                            }
                         }
                     }
+                
                 }
 
                 $absent_config = $this->config_attendance['absent'];
@@ -193,12 +203,13 @@ class Staffattendance extends Admin_Controller {
          
             $attendencetypes = $this->attendencetype_model->getStaffAttendanceType();
             $data['attendencetypeslist'] = $attendencetypes;
-            // print_r(date('Y-m-d', $this->customlib->datetostrtotime($date)));
-            // exit;
-            $resultlist = $this->staffattendancemodel->searchAttendenceUserType($user_type, date('Y-m-d', $this->customlib->datetostrtotime($date)));
+          
+            // $resultlist = $this->staffattendancemodel->searchAttendenceUserType($user_type, date('Y-m-d', $this->customlib->datetostrtotime($date)));
+            // $data['resultlist'] = $resultlist;
+            $resultlist = $this->staffattendancemodel->searchAttendenceUserType($user_type_id, date('Y-m-d', $this->customlib->datetostrtotime($date)));
             $data['resultlist'] = $resultlist;
-            // print_r($resultlist);
-            // exit;
+
+       
             $this->load->view('layout/header', $data);
        
             $this->load->view('admin/staffattendance/staffattendancelist', $data);

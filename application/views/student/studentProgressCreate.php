@@ -211,6 +211,23 @@ $surah_list = [
 
                                       
                                         <div class="row">
+                                       <div class="col-md-3">
+                                            <div class="form-group">
+                                            <label for="attendance_date">Date</label><small class="req"> *</small>
+                                            <input 
+                                                type="text" 
+                                                required
+                                                name="date" 
+                                                id="attendance_date" 
+                                                class="form-control datepicker" 
+                                                value="<?php echo isset($date) ? $date : date('d-m-Y'); ?>" 
+                                                autocomplete="off"
+                                            >
+                                        </div>
+                                         </div>
+                                           </div>
+
+                                        <div class="row">
                                         <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label for="exampleInputEmail1"><?php echo "Progress:"; ?></label><small class="req"> *</small>
@@ -226,7 +243,7 @@ $surah_list = [
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>Progress In:</label><small class="req"> *</small><br>
-                                                    <label><input type="radio" name="progress_in" value="1" onclick="toggleFields()" required /> Quran</label>
+                                                    <label><input type="radio" name="progress_in" value="1" onclick="toggleFields()" required /> Quran Memorization</label>
                                                     <label style="margin-left: 10px;"><input type="radio" name="progress_in" value="2" onclick="toggleFields()" /> Qaida</label>
                                                     <span class="text-danger"><?php echo form_error('progress_in'); ?></span>
                                                 </div>
@@ -235,7 +252,7 @@ $surah_list = [
 
 
                                               <!-- Quran Fields -->
-                                            <div class="col-md-3 quran-fields" style="display:none;">
+                                            <!-- <div class="col-md-3 quran-fields" style="display:none;">
                                                 <div class="form-group">
                                                     <label>Surah Name:</label>
                                                     <select class="form-control" name="surat_name" id="surat_name">
@@ -245,20 +262,34 @@ $surah_list = [
                                                         <?php endforeach; ?>
                                                     </select>
                                                 </div>
-                                            </div>
+                                            </div> -->
+
+                                             <div class="col-md-3 quran-fields" style="display:none;">
+                                                    <div class="form-group">
+                                                        <label>Hadith:</label>
+                                                        <input type="text" class="form-control" name="hadith" id="hadith" />
+                                                    </div>
+                                               </div>
 
 
 
                                               <div class="col-md-3 quran-fields" style="display:none;">
                                                     <div class="form-group">
-                                                        <label>Ayat Number:</label>
-                                                        <input type="number" class="form-control" name="ayat_number" id="ayat_number" />
+                                                        <label>Islamic Studies:</label>
+                                                        <input type="text" class="form-control" name="islamic_studies" id="islamic_studies" />
                                                     </div>
                                                </div>
 
 
 
 
+
+                                               <div class="col-md-3 qaida-fields" style="display:none;">
+                                                    <div class="form-group">
+                                                        <label>Hadith:</label>
+                                                        <input type="text" class="form-control" name="hadith_2" id="hadith_2" />
+                                                    </div>
+                                               </div>
 
                                                <!-- Qaida Fields -->
                                                 <div class="col-md-3 qaida-fields" style="display:none;">
@@ -381,23 +412,40 @@ $surah_list = [
 
 <script type="text/javascript">
 
+$(document).ready(function () {
+       $('.datepicker').datepicker({
+        format: 'dd-mm-yyyy',
+        autoclose: true,
+        todayHighlight: true
+    });
+});
 
 function toggleFields() {
     const selected = document.querySelector('input[name="progress_in"]:checked').value;
     const quranFields = document.querySelectorAll('.quran-fields');
     const qaidaFields = document.querySelectorAll('.qaida-fields');
-    const suratName = document.getElementById('surat_name');
-    const ayatNumber = document.getElementById('ayat_number');
+
+    // const suratName = document.getElementById('surat_name');
+    // const ayatNumber = document.getElementById('ayat_number');
+    // const lessonNumber = document.getElementById('lesson_number');
+
+    const hadith = document.getElementById('hadith');
+    const islamicStudies = document.getElementById('islamic_studies');
+
+    const hadith_2 = document.getElementById('hadith_2');
     const lessonNumber = document.getElementById('lesson_number');
+
 
     if (selected === "1") {
         quranFields.forEach(el => el.style.display = 'block');
         qaidaFields.forEach(el => el.style.display = 'none');
          // Add required to Quran fields
-        suratName.setAttribute('required', 'required');
-        ayatNumber.setAttribute('required', 'required');
+        hadith.setAttribute('required', 'required');
+        islamicStudies.setAttribute('required', 'required');
 
         // Remove required from Qaida field
+        hadith_2.removeAttribute('required');
+        hadith_2.value = '';
         lessonNumber.removeAttribute('required');
         lessonNumber.value = '';
     } else {
@@ -405,12 +453,13 @@ function toggleFields() {
         qaidaFields.forEach(el => el.style.display = 'block');
          // Add required to Qaida field
         lessonNumber.setAttribute('required', 'required');
+        hadith_2.setAttribute('required', 'required');
 
         // Remove required from Quran fields
-        suratName.removeAttribute('required');
-        ayatNumber.removeAttribute('required');
-        suratName.value = '';
-        ayatNumber.value = '';
+        hadith.removeAttribute('required');
+        islamicStudies.removeAttribute('required');
+        hadith.value = '';
+        islamicStudies.value = '';
     }
 }
 

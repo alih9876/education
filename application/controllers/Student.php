@@ -579,21 +579,26 @@ class Student extends Admin_Controller
             $month_year = date('m-Y');
             // print_r($month_year);
             // exit;
-            $check_entry = $this->student_model->checkAlreadyProgressExists($student_id,$teacher_id,$month_year);
-            if(!empty($check_entry) && $check_entry){
-                $given_id = $check_entry['id'];
-                $given_student_id = $check_entry['student_id'];
-                $given_student_session_id = $check_entry['student_session_id'];
-                $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('Progress Report Already Added For Given Month! ') . '</div>');
-                redirect('student/progress_edit/'.$given_id.'/'.$given_student_id.'/'.$given_student_session_id);
-            }
+            // $check_entry = $this->student_model->checkAlreadyProgressExists($student_id,$teacher_id,$month_year);
+            // if(!empty($check_entry) && $check_entry){
+            //     $given_id = $check_entry['id'];
+            //     $given_student_id = $check_entry['student_id'];
+            //     $given_student_session_id = $check_entry['student_session_id'];
+            //     $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('Progress Report Already Added For Given Month! ') . '</div>');
+            //     redirect('student/progress_edit/'.$given_id.'/'.$given_student_id.'/'.$given_student_session_id);
+            // }
             // print_r( $check_entry);
             // exit;
+            $formDate = $this->input->post('date');
+            $formattedDate = date('Y-m-d',strtotime($formDate));
+            $formattedMonthYear = date('m-Y',strtotime($formDate));
+       
             $progress_in = $this->input->post('progress_in');
-            $surat_name = $this->input->post('surat_name');
-            $ayat_number = $this->input->post('ayat_number');
+            $hadith = $this->input->post('hadith');
+            $islamic_studies = $this->input->post('islamic_studies');
             $lesson_number = $this->input->post('lesson_number');
-            $month_year = date('m-Y');
+            $hadith_2 = $this->input->post('hadith_2');
+            $month_year = $formattedMonthYear;
                 if($month_year){
                     $temp = explode('-',$month_year);
                     $month_number = $temp[0];
@@ -602,7 +607,7 @@ class Student extends Admin_Controller
                 }
 
             if($progress_in == 1){
-                $progressIn = 'Quran';
+                $progressIn = 'Quran Memorization';
                          $msg = '
                 <!DOCTYPE html>
 <html>
@@ -614,8 +619,8 @@ class Student extends Admin_Controller
     <h4>Student Name: '.$student_name.'</h4>
     <h4>Progress: '.$this->input->post('progress').'</h4>
     <h4>Progress In: '.$progressIn.'</h4>
-    <h4>Surat: '.$surat_name.'</h4>
-    <h4>Ayat Number: '.$ayat_number.'</h4>
+    <h4>Hadith: '.$hadith.'</h4>
+    <h4>Islamic Studies: '.$islamic_studies.'</h4>
     <h4>For Month: '.$fullMonthName.'</h4>
     <h4>For year: '.$year_number.'</h4>
     <p>Thank you</p>
@@ -638,6 +643,7 @@ class Student extends Admin_Controller
     <h4>Student Name: '.$student_name.'</h4>
     <h4>Progress: '.$this->input->post('progress').'</h4>
     <h4>Progress In: '.$progressIn.'</h4>
+    <h4>Hadith: '.$hadith_2.'</h4>
     <h4>Lesson Number: '.$lesson_number.'</h4>
     <h4>For Month: '.$fullMonthName.'</h4>
     <h4>For year: '.$year_number.'</h4>
@@ -647,6 +653,12 @@ class Student extends Admin_Controller
 ';
             }
         
+            if($progress_in == 1){
+                $Finalhadith = $hadith;
+            }   
+            else{
+                $Finalhadith = $hadith_2; 
+            }
             $data_insert = array(
                 'student_id'           => $this->input->post('student_id'),
                 'student_session_id'           => $this->input->post('student_session_id'),
@@ -654,10 +666,10 @@ class Student extends Admin_Controller
                 'month_year'           => $month_year,
                 'progress'           => $this->input->post('progress'),
                 'progress_in'           => $progress_in,
-                'surat_name'           => $surat_name,
-                'ayat_number'           => $ayat_number,
+                'hadith'           => $Finalhadith,
+                'islamic_studies'           => $islamic_studies,
                 'lesson_number'           => $lesson_number,
-                'date'           => date('Y-m-d'),
+                'date'           => $formattedDate,
             );
 
       
@@ -669,22 +681,22 @@ class Student extends Admin_Controller
               
                 $subject = "Student Progress Report(".$fullMonthName.' '.$year_number.')';
             
-//                 $msg = '
-//                 <!DOCTYPE html>
-// <html>
-// <head>
-//     <title>Student Progress Report</title>
-// </head>
-// <body>
-//     <h4>Teacher Name: '.$teacher_name.'</h4>
-//     <h4>Student Name: '.$student_name.'</h4>
-//     <h4>Progress: '.$this->input->post('progress').'</h4>
-//     <h4>For Month: '.$fullMonthName.'</h4>
-//     <h4>For year: '.$year_number.'</h4>
-//     <p>Thank you</p>
-// </body>
-// </html>
-// ';
+                        //                 $msg = '
+                        //                 <!DOCTYPE html>
+                        // <html>
+                        // <head>
+                        //     <title>Student Progress Report</title>
+                        // </head>
+                        // <body>
+                        //     <h4>Teacher Name: '.$teacher_name.'</h4>
+                        //     <h4>Student Name: '.$student_name.'</h4>
+                        //     <h4>Progress: '.$this->input->post('progress').'</h4>
+                        //     <h4>For Month: '.$fullMonthName.'</h4>
+                        //     <h4>For year: '.$year_number.'</h4>
+                        //     <p>Thank you</p>
+                        // </body>
+                        // </html>
+                        // ';
 
 
 
@@ -802,28 +814,39 @@ class Student extends Admin_Controller
             $student_session_id = $this->input->post('student_session_id');
             $teacher_id = $this->input->post('teacher_id');
             // $month_year = $this->input->post('month_year');
-            $month_year = date('m-Y');
+            $progress_in = $this->input->post('progress_in');
+            $hadith = $this->input->post('hadith');
+            $islamic_studies = $this->input->post('islamic_studies');
+            $lesson_number = $this->input->post('lesson_number');
+            $hadith_2 = $this->input->post('hadith_2');
+            $formDate = $this->input->post('date');
+            $formattedDate = date('Y-m-d',strtotime($formDate));
+            $formattedMonthYear = date('m-Y',strtotime($formDate));
+            $month_year = $formattedMonthYear;
+          
+            // $month_year = date('m-Y');
             $old_month_year = $progress_report['month_year'];
-            if($month_year != $old_month_year){
-            $check_entry = $this->student_model->checkAlreadyProgressExists($student_id,$teacher_id,$month_year);
-            if(!empty($check_entry) && $check_entry){
-                $given_id = $check_entry['id'];
-                $given_student_id = $check_entry['student_id'];
-                $given_student_session_id = $check_entry['student_session_id'];
-                $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('Progress Report Already Added For Given Month! ') . '</div>');
-                redirect('student/progress_edit/'.$given_id.'/'.$given_student_id.'/'.$given_student_session_id);
-            }
-        }
+            // if($month_year != $old_month_year){
+            // $check_entry = $this->student_model->checkAlreadyProgressExists($student_id,$teacher_id,$month_year);
+            //     if(!empty($check_entry) && $check_entry){
+            //         $given_id = $check_entry['id'];
+            //         $given_student_id = $check_entry['student_id'];
+            //         $given_student_session_id = $check_entry['student_session_id'];
+            //         $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('Progress Report Already Added For Given Month! ') . '</div>');
+            //         redirect('student/progress_edit/'.$given_id.'/'.$given_student_id.'/'.$given_student_session_id);
+            //     }
+            // }
 
       
 
-           $progress_in = $this->input->post('progress_in');
-            $surat_name = $this->input->post('surat_name');
-            $ayat_number = $this->input->post('ayat_number');
-            $lesson_number = $this->input->post('lesson_number');
          
-
-
+            if($progress_in == 1){
+                $Finalhadith = $hadith;
+            }   
+            else{
+                $Finalhadith = $hadith_2; 
+            }
+        
             $data_insert = array(
                 'id'=>$id,
                 'student_id'           => $this->input->post('student_id'),
@@ -832,10 +855,10 @@ class Student extends Admin_Controller
                 'month_year'           => $month_year,
                 'progress'           => $this->input->post('progress'),
                     'progress_in'           => $progress_in,
-                'surat_name'           => $surat_name,
-                'ayat_number'           => $ayat_number,
+                'hadith'           => $Finalhadith,
+                'islamic_studies'           => $islamic_studies,
                 'lesson_number'           => $lesson_number,
-                'date'           => date('Y-m-d'),
+                'date'           => $formattedDate,
             );
 
 
