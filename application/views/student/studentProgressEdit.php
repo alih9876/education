@@ -291,6 +291,21 @@ $surah_list = [
                                                 </div>
                                             </div> -->
 
+                                              <div class="col-md-3 quran-fields" style="display:none;">
+                                                    <div class="form-group">
+                                                        <label>Quran Memorization:</label>
+                                                        <input type="number" class="form-control" name="quran_memorization" id="quran_memorization" value="<?php echo htmlspecialchars($progress_report['quran_memorization']); ?>" />
+                                                    </div>
+                                               </div>
+
+                                              <div class="col-md-3 quran-fields" style="display:none;">
+                                                    <div class="form-group">
+                                                        <label>Nazra:</label>
+                                                        <input type="number" class="form-control" name="surat_name" id="surat_name" value="<?php echo htmlspecialchars($progress_report['surat_name']); ?>" />
+                                                    </div>
+                                               </div>
+
+
 
                                               <div class="col-md-3 quran-fields" style="display:none;">
                                                     <div class="form-group">
@@ -457,10 +472,12 @@ function toggleFields() {
     const quranFields = document.querySelectorAll('.quran-fields');
     const qaidaFields = document.querySelectorAll('.qaida-fields');
 
-    // const suratName = document.getElementById('surat_name');
+   
     // const ayatNumber = document.getElementById('ayat_number');
     // const lessonNumber = document.getElementById('lesson_number');
 
+    const quranMemorization = document.getElementById('quran_memorization');
+    const suratName = document.getElementById('surat_name');
     const hadith = document.getElementById('hadith');
     const islamicStudies = document.getElementById('islamic_studies');
 
@@ -472,6 +489,9 @@ function toggleFields() {
         quranFields.forEach(el => el.style.display = 'block');
         qaidaFields.forEach(el => el.style.display = 'none');
          // Add required to Quran fields
+
+        quranMemorization.setAttribute('required', 'required');
+        suratName.setAttribute('required', 'required');
         hadith.setAttribute('required', 'required');
         islamicStudies.setAttribute('required', 'required');
 
@@ -490,8 +510,12 @@ function toggleFields() {
         // Remove required from Quran fields
         hadith.removeAttribute('required');
         islamicStudies.removeAttribute('required');
+        suratName.removeAttribute('required');
+        quranMemorization.removeAttribute('required');
         hadith.value = '';
         islamicStudies.value = '';
+        suratName.value = '';
+        quranMemorization.value = '';
     }
 }
 

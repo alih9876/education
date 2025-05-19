@@ -63,6 +63,8 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 <th><?php echo $this->lang->line('Month/Year'); ?></th>
                                                 <th><?php echo $this->lang->line('Progress In'); ?></th>
                                                 <th><?php echo $this->lang->line('Hadith'); ?></th>
+                                                <th><?php echo $this->lang->line('Quran Memorization'); ?></th>
+                                                <th><?php echo $this->lang->line('Nazra'); ?></th>
                                                 <th><?php echo $this->lang->line('Islamic Studies'); ?></th>
                                                 <th><?php echo $this->lang->line('Lesson Number'); ?></th>
                                              
@@ -111,7 +113,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 <td>
                                                     <?php
                                                         if($report['progress_in'] == 1){
-                                                            echo 'Quran Memorization';
+                                                            echo 'Quran';
                                                         }
                                                         else{
                                                             echo 'Qaida';
@@ -124,6 +126,12 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                      <?php echo $report['hadith'];?>    
                                                 </td>
 
+                                                <td>
+                                                     <?php echo $report['quran_memorization'];?>    
+                                                </td>
+                                                 <td>
+                                                     <?php echo $report['surat_name'];?>    
+                                                </td>
                                                  <td>
                                                      <?php echo $report['islamic_studies'];?>    
                                                 </td>

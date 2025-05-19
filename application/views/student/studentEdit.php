@@ -225,6 +225,28 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                         </div>
                                     </div>
 
+
+
+                                       <div class="col-md-3">
+                                    <div class="form-group">
+                                    <label for="exampleInputEmail1"><?php echo $this->lang->line('Special Need'); ?></label>
+                                    <br>
+                                    <label for="yes">Yes</label>
+                                            <input  type="radio" name="special_need" id="1" value="1"
+                                            <?php if ($student['special_need'] == 1) {
+                                                        echo "checked=checked";
+                                                    }
+                                            ?>>
+
+                                    <label for="no">No</label>
+                                            <input type="radio" name="special_need" id="0" value="0" 
+                                            <?php if ($student['special_need'] == 0) {
+                                                        echo "checked=checked";
+                                                    }
+                                            ?>>
+                                    </div>
+                                    </div>
+
                                 </div>
                                 <div class="row">
                                     <?php if ($sch_setting->admission_date) {?>

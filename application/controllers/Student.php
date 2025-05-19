@@ -594,6 +594,8 @@ class Student extends Admin_Controller
             $formattedMonthYear = date('m-Y',strtotime($formDate));
        
             $progress_in = $this->input->post('progress_in');
+            $quran_memorization = $this->input->post('quran_memorization');
+            $surat_name = $this->input->post('surat_name');
             $hadith = $this->input->post('hadith');
             $islamic_studies = $this->input->post('islamic_studies');
             $lesson_number = $this->input->post('lesson_number');
@@ -619,6 +621,8 @@ class Student extends Admin_Controller
     <h4>Student Name: '.$student_name.'</h4>
     <h4>Progress: '.$this->input->post('progress').'</h4>
     <h4>Progress In: '.$progressIn.'</h4>
+    <h4>Quran Memorization: '.$quran_memorization.'</h4>
+    <h4>Nazra: '.$surat_name.'</h4>
     <h4>Hadith: '.$hadith.'</h4>
     <h4>Islamic Studies: '.$islamic_studies.'</h4>
     <h4>For Month: '.$fullMonthName.'</h4>
@@ -666,6 +670,8 @@ class Student extends Admin_Controller
                 'month_year'           => $month_year,
                 'progress'           => $this->input->post('progress'),
                 'progress_in'           => $progress_in,
+                'quran_memorization'           => $quran_memorization,
+                'surat_name'           => $surat_name,
                 'hadith'           => $Finalhadith,
                 'islamic_studies'           => $islamic_studies,
                 'lesson_number'           => $lesson_number,
@@ -815,6 +821,8 @@ class Student extends Admin_Controller
             $teacher_id = $this->input->post('teacher_id');
             // $month_year = $this->input->post('month_year');
             $progress_in = $this->input->post('progress_in');
+            $quran_memorization = $this->input->post('quran_memorization');
+            $surat_name = $this->input->post('surat_name');
             $hadith = $this->input->post('hadith');
             $islamic_studies = $this->input->post('islamic_studies');
             $lesson_number = $this->input->post('lesson_number');
@@ -855,6 +863,8 @@ class Student extends Admin_Controller
                 'month_year'           => $month_year,
                 'progress'           => $this->input->post('progress'),
                     'progress_in'           => $progress_in,
+                'quran_memorization'           => $quran_memorization,
+                'surat_name'           => $surat_name,
                 'hadith'           => $Finalhadith,
                 'islamic_studies'           => $islamic_studies,
                 'lesson_number'           => $lesson_number,
@@ -2666,12 +2676,16 @@ public function endCycle($d1, $months)
                 $hostel_room_id = 0;
             }
 
+                  $special_need = $this->input->post('special_need');
+
+
             $data_insert = array(
                 'firstname'           => $this->input->post('firstname'),
                 'rte'                 => $this->input->post('rte'),
                 'state'               => $this->input->post('state'),
                 'reading_ability'             => $this->input->post('reading'),
                 'quran_memorized'              => $this->input->post('memory'),
+                'special_need' => $special_need,
                 'other_notes'              => $this->input->post('notess'),
                 'issue'              => $this->input->post('issue'),
                 'gp'              => $this->input->post('gp'),
@@ -2972,6 +2986,7 @@ public function endCycle($d1, $months)
          
                 $monthsArray = array();
                 $for_current_month = $this->input->post('for_current_month');
+          
                 if($for_current_month == "no"){
                     $session_detail                   = $this->session_model->get($session);
                     $session_from = $session_detail['from'];
@@ -3272,7 +3287,7 @@ public function endCycle($d1, $months)
         // exit;
         $genderList      = $this->customlib->getGender();
         $data['student'] = $student;
-
+     
         $data['adm_auto_insert'] = $this->sch_setting_detail->adm_auto_insert;
         $data['genderList']      = $genderList;
         $session                 = $this->setting_model->getCurrentSession();
@@ -3391,6 +3406,7 @@ public function endCycle($d1, $months)
                 'gp'           => $this->input->post('gp'),
                 'reading_ability'           => $this->input->post('reading'),
                 'quran_memorized'           => $this->input->post('memory'),
+                'special_need'           => $this->input->post('special_need'),
                 'other_notes'           => $this->input->post('notess'),
                 'rte'                 => $this->input->post('rte'),
                 'state'               => $this->input->post('state'),

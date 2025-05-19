@@ -124,7 +124,7 @@
 
                                                     <?php
                                                         if($progress_report['progress_in'] == 1){
-                                                            $progressIn = 'Quran Memorization';
+                                                            $progressIn = 'Quran';
                                                         }
                                                         else{
                                                              $progressIn = 'Qaida';
@@ -140,6 +140,35 @@
 
 
                                         <?php if($progress_report['progress_in'] == 1){  ?>
+
+                                            <div class="row">
+                                            <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label for="exampleInputEmail1"><?php echo "Quran Memorization:"; ?></label><small class="req"> </small>
+
+                                                         <input id="quran_memorization" name="quran_memorization" placeholder="" type="text" class="form-control"  value="<?php echo $progress_report['quran_memorization']; ?>" readonly />
+                                                        <span class="text-danger"><?php echo form_error('quran_memorization'); ?></span>
+                                                    </div>
+                                                </div>
+                                                        
+                                            </div>
+
+
+
+                                              <div class="row">
+                                            <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label for="exampleInputEmail1"><?php echo "Nazra:"; ?></label><small class="req"> </small>
+
+                                                         <input id="surat_name" name="surat_name" placeholder="" type="text" class="form-control"  value="<?php echo $progress_report['surat_name']; ?>" readonly />
+                                                        <span class="text-danger"><?php echo form_error('surat_name'); ?></span>
+                                                    </div>
+                                                </div>
+                                                        
+                                            </div>
+
+
+
                                             <div class="row">
                                             <div class="col-md-3">
                                                     <div class="form-group">
