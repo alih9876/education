@@ -246,6 +246,7 @@
                                                 <tbody>
                                                     <?php
                                                     $row_count = 1;
+                                                    $isPresentDefault = ($value['date'] == 'xxx');
                                                     foreach ($resultlist as $key => $value) {
                                                         ?>
                                                         <tr>
@@ -282,39 +283,38 @@
                                                                 <?php
                                                                 $c = 1;
                                                                 $count = 0;
+                                                                $isPresentDefault = ($value['date'] == 'xxx');
                                                                 foreach ($attendencetypeslist as $key => $type) { 
                                                                     if ($type['key_value'] != "H") {
                                                                         $att_type = str_replace(" ", "_", strtolower($type['type']));
                                                                         if ($value['date'] != "xxx") {
+                                                                       
                                                                             ?>
+                                                                            
                                                                             <div class="radio radio-info radio-inline">
-                                                                                <input <?php if ($value['attendence_type_id'] == $type['id']) echo "checked"; ?> type="radio" id="attendencetype<?php echo $value['student_session_id'] . "-" . $count; ?>" value="<?php echo $type['id'] ?>" name="attendencetype<?php echo $value['student_session_id']; ?>" >
-																				
+                                                                                <input <?php if ($value['attendence_type_id'] == $type['id']) echo "checked"; ?> 
+                                                                                    type="radio" 
+                                                                                    id="attendencetype<?php echo $value['student_session_id'] . "-" . $count; ?>" 
+                                                                                    value="<?php echo $type['id'] ?>" 
+                                                                                    name="attendencetype<?php echo $value['student_session_id']; ?>" 
+                                                                                    onchange="toggleEarlyLeave(<?php echo $value['student_session_id']; ?>, this.value, {'Present': '1', 'Absent': '2', 'Late': '3', 'Permitted Absence': '4', 'Holiday': '5'})">
                                                                                 <label for="attendencetype<?php echo $value['student_session_id'] . "-" . $count; ?>">
-                                                                                <?php echo $type['type']; ?> 
+                                                                                    <?php echo $type['type']; ?> 
                                                                                 </label>
-																				
                                                                             </div>
                                                                             <?php
                                                                         }else {
                                                                             
                                                                             ?>
                                                                             <div class="radio radio-info radio-inline">
-                                                                                <?php
-                                                                                if ($sch_setting->biometric) {
-                                                                                    ?>
-                                                                                    <input <?php if ($att_type == "absent") echo "checked"; ?> type="radio" id="attendencetype<?php echo $value['student_session_id'] . "-" . $count; ?>" value="<?php echo $type['id'] ?>" name="attendencetype<?php echo $value['student_session_id']; ?>" >
-                                                                                    <?php
-                                                                                }else {
-                                                                                    ?>
-                                                                                    <input <?php if ($c == 1) echo "checked"; ?> type="radio" id="attendencetype<?php echo $value['student_session_id'] . "-" . $count; ?>" value="<?php echo $type['id'] ?>" name="attendencetype<?php echo $value['student_session_id']; ?>" >
-                                                                                    <?php
-                                                                                }
-                                                                                ?>
-
-
+                                                                                <input <?php if ($att_type == "present" && $c == 1) echo "checked"; ?> 
+                                                                                    type="radio" 
+                                                                                    id="attendencetype<?php echo $value['student_session_id'] . "-" . $count; ?>" 
+                                                                                    value="<?php echo $type['id'] ?>" 
+                                                                                    name="attendencetype<?php echo $value['student_session_id']; ?>" 
+                                                                                    onchange="toggleEarlyLeave(<?php echo $value['student_session_id']; ?>, this.value, {'Present': '1', 'Absent': '2', 'Late': '3', 'Permitted Absence': '4', 'Holiday': '5'})">
                                                                                 <label for="attendencetype<?php echo $value['student_session_id'] . "-" . $count; ?>"> 
-                                                                                <?php echo $type['type']; ?> 
+                                                                                    <?php echo $type['type']; ?> 
                                                                                 </label>
                                                                             </div>
                                                                             <?php
@@ -324,7 +324,17 @@
                                                                     }
                                                                 }
                                                                 ?>
-
+                                                             
+                                                               <div class="checkbox checkbox-info checkbox-inline" id="early_leave_div_<?php echo $value['student_session_id']; ?>" 
+                                                           
+                                                                     style="display: <?php echo ($value['date'] != 'xxx' && ($value['attendence_type_id'] == 1 || $value['attendence_type_id'] == 3)) || $isPresentDefault ? 'inline-block' : 'none'; ?>">
+                                                                    <input type="checkbox" 
+                                                                           name="early_leave[<?php echo $value['student_session_id']; ?>]" 
+                                                                           id="early_leave_<?php echo $value['student_session_id']; ?>" 
+                                                                           value="1" 
+                                                                           <?php echo isset($value['is_early_leave']) && $value['is_early_leave'] == 1 ? 'checked' : ''; ?>>
+                                                                    <label for="early_leave_<?php echo $value['student_session_id']; ?>">Early Leave</label>
+                                                                </div>
                                                             </td>
                                                             <?php if ($date == 'xxx') { ?> 
                                                                 <td><input type="text" name="remark<?php echo $value["student_session_id"] ?>" ></td>
@@ -358,7 +368,24 @@
             </div>
             <script type="text/javascript">
 
+           function toggleEarlyLeave(studentId, selectedTypeId, typeMapping) {
+               const earlyLeaveDiv = document.getElementById('early_leave_div_' + studentId);
+               const presentId = typeMapping['Present'];
+               const lateId = typeMapping['Late'];
+                   
+               if (selectedTypeId == presentId || selectedTypeId == lateId) {
+                   earlyLeaveDiv.style.display = 'inline-block';
+               } else {
+                   earlyLeaveDiv.style.display = 'none';
+                   document.getElementById('early_leave_' + studentId).checked = false;
+               }
+           }
+
                 $(document).ready(function () {
+
+                   
+
+
                     $.extend($.fn.dataTable.defaults, {
                         searching: false,
                         ordering: true,

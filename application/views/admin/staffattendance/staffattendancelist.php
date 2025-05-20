@@ -298,12 +298,14 @@ if (!isset($user_type_id)) {
                                                             $c = 1;
                                                             $count = 0;
 
-                                                       
+                                                                $isPresentOrLate = ($value['date'] == 'xxx');
                                                                 foreach ($attendencetypeslist as $key => $type) {
                                                                     if ($type['key_value'] != "H") {
                                                                         $att_type = str_replace(" ", "_", strtolower($type['type']));
                                                                         $has_record = !empty($value['staff_attendance_type_id']);  // check if attendance is marked
-                                                                    
+                                                                    if ($has_record && ($att_type == "present" || $att_type == "late")) {
+                                                                        $isPresentOrLate = in_array($value['staff_attendance_type_id'], [$attendencetypeslist[array_search('Present', array_column($attendencetypeslist, 'type'))]['id'], $attendencetypeslist[array_search('Late', array_column($attendencetypeslist, 'type'))]['id']]);
+                                                                    }
                                                                         ?>
                                                                         <div class="radio radio-info radio-inline">
                                                                             <input 
@@ -318,7 +320,11 @@ if (!isset($user_type_id)) {
                                                                                     if ($has_record && $value['staff_attendance_type_id'] == $type['id']) {
                                                                                         echo "checked";
                                                                                     }
+                                                                                    elseif (!$has_record && $att_type == "present" && $c == 1) {
+                                                                                        echo "checked";
+                                                                                    }
                                                                                 ?>
+                                                                                onchange="toggleCheckout(<?php echo $value['staff_id']; ?>, this.value, {'Present': '<?php echo $attendencetypeslist[array_search('Present', array_column($attendencetypeslist, 'type'))]['id']; ?>', 'Late': '<?php echo $attendencetypeslist[array_search('Late', array_column($attendencetypeslist, 'type'))]['id']; ?>'})"
                                                                             >
                                                                             <label for="attendencetype<?php echo $value['staff_id'] . "-" . $count; ?>">
                                                                                 <?php echo $type['type']; ?>
@@ -331,6 +337,17 @@ if (!isset($user_type_id)) {
                                                                 ?>
                                                          
 
+
+                                                      
+                                                         <div class="checkbox checkbox-info checkbox-inline" id="checkout_div_<?php echo $value['staff_id']; ?>" 
+                                                             style="display: <?php echo $isPresentOrLate || ($value['date'] == 'xxx' && $att_type == 'present') ? 'inline-block' : 'none'; ?>">
+                                                            <input type="checkbox" 
+                                                                   name="checkout[<?php echo $value['staff_id']; ?>]" 
+                                                                   id="checkout_<?php echo $value['staff_id']; ?>" 
+                                                                   value="7" 
+                                                                   <?php echo !empty($value['checkout_attendance_id']) ? 'checked' : ''; ?>>
+                                                            <label for="checkout_<?php echo $value['staff_id']; ?>">Checkout</label>
+                                                        </div>
                                                         </td>
 
                                                         
@@ -383,6 +400,21 @@ if (!isset($user_type_id)) {
 
             <script type="text/javascript">
             
+
+            function toggleCheckout(staffId, selectedTypeId, typeMapping) {
+                const checkoutDiv = document.getElementById('checkout_div_' + staffId);
+                const presentId = typeMapping['Present'];
+                const lateId = typeMapping['Late'];
+
+                if (selectedTypeId == presentId || selectedTypeId == lateId) {
+                    checkoutDiv.style.display = 'inline-block';
+                } else {
+                    checkoutDiv.style.display = 'none';
+                    document.getElementById('checkout_' + staffId).checked = false;
+                }
+            }
+
+
 $(document).ready(function () {
     // $('#attendanceForm').submit(function(e) {
     //     let isValid = true;

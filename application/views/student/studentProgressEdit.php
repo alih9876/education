@@ -294,14 +294,14 @@ $surah_list = [
                                               <div class="col-md-3 quran-fields" style="display:none;">
                                                     <div class="form-group">
                                                         <label>Quran Memorization:</label>
-                                                        <input type="number" class="form-control" name="quran_memorization" id="quran_memorization" value="<?php echo htmlspecialchars($progress_report['quran_memorization']); ?>" />
+                                                        <input type="text" class="form-control" name="quran_memorization" id="quran_memorization" value="<?php echo htmlspecialchars($progress_report['quran_memorization']); ?>" />
                                                     </div>
                                                </div>
 
                                               <div class="col-md-3 quran-fields" style="display:none;">
                                                     <div class="form-group">
                                                         <label>Nazra:</label>
-                                                        <input type="number" class="form-control" name="surat_name" id="surat_name" value="<?php echo htmlspecialchars($progress_report['surat_name']); ?>" />
+                                                        <input type="text" class="form-control" name="surat_name" id="surat_name" value="<?php echo htmlspecialchars($progress_report['surat_name']); ?>" />
                                                     </div>
                                                </div>
 
@@ -310,7 +310,7 @@ $surah_list = [
                                               <div class="col-md-3 quran-fields" style="display:none;">
                                                     <div class="form-group">
                                                         <label>Hadith:</label>
-                                                        <input type="number" class="form-control" name="hadith" id="hadith" value="<?php echo htmlspecialchars($progress_report['hadith']); ?>" />
+                                                        <input type="text" class="form-control" name="hadith" id="hadith" value="<?php echo htmlspecialchars($progress_report['hadith']); ?>" />
                                                     </div>
                                                </div>
 
@@ -318,7 +318,7 @@ $surah_list = [
                                               <div class="col-md-3 quran-fields" style="display:none;">
                                                     <div class="form-group">
                                                         <label>Islamic Studies:</label>
-                                                        <input type="number" class="form-control" name="islamic_studies" id="islamic_studies" value="<?php echo htmlspecialchars($progress_report['islamic_studies']); ?>" />
+                                                        <input type="text" class="form-control" name="islamic_studies" id="islamic_studies" value="<?php echo htmlspecialchars($progress_report['islamic_studies']); ?>" />
                                                     </div>
                                                </div>
 
@@ -330,7 +330,7 @@ $surah_list = [
                                                 <div class="col-md-3 qaida-fields" style="display:none;">
                                                     <div class="form-group">
                                                         <label>Hadith:</label>
-                                                        <input type="number" class="form-control" name="hadith_2" id="hadith_2" value="<?php echo htmlspecialchars($progress_report['hadith']); ?>" />
+                                                        <input type="text" class="form-control" name="hadith_2" id="hadith_2" value="<?php echo htmlspecialchars($progress_report['hadith']); ?>" />
                                                     </div>
                                                 </div>
 
@@ -490,10 +490,10 @@ function toggleFields() {
         qaidaFields.forEach(el => el.style.display = 'none');
          // Add required to Quran fields
 
-        quranMemorization.setAttribute('required', 'required');
-        suratName.setAttribute('required', 'required');
-        hadith.setAttribute('required', 'required');
-        islamicStudies.setAttribute('required', 'required');
+        // quranMemorization.setAttribute('required', 'required');
+        // suratName.setAttribute('required', 'required');
+        // hadith.setAttribute('required', 'required');
+        // islamicStudies.setAttribute('required', 'required');
 
         // Remove required from Qaida field
         hadith_2.removeAttribute('required');
@@ -508,10 +508,10 @@ function toggleFields() {
         hadith_2.setAttribute('required', 'required');
 
         // Remove required from Quran fields
-        hadith.removeAttribute('required');
-        islamicStudies.removeAttribute('required');
-        suratName.removeAttribute('required');
-        quranMemorization.removeAttribute('required');
+        // hadith.removeAttribute('required');
+        // islamicStudies.removeAttribute('required');
+        // suratName.removeAttribute('required');
+        // quranMemorization.removeAttribute('required');
         hadith.value = '';
         islamicStudies.value = '';
         suratName.value = '';

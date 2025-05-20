@@ -457,10 +457,10 @@ function toggleFields() {
         qaidaFields.forEach(el => el.style.display = 'none');
          // Add required to Quran fields
 
-        quranMemorization.setAttribute('required', 'required');
-        suratName.setAttribute('required', 'required');
-        hadith.setAttribute('required', 'required');
-        islamicStudies.setAttribute('required', 'required');
+        // quranMemorization.setAttribute('required', 'required');
+        // suratName.setAttribute('required', 'required');
+        // hadith.setAttribute('required', 'required');
+        // islamicStudies.setAttribute('required', 'required');
 
         // Remove required from Qaida field
         hadith_2.removeAttribute('required');
@@ -475,10 +475,10 @@ function toggleFields() {
         hadith_2.setAttribute('required', 'required');
 
         // Remove required from Quran fields
-        hadith.removeAttribute('required');
-        islamicStudies.removeAttribute('required');
-        suratName.removeAttribute('required');
-        quranMemorization.removeAttribute('required');
+        // hadith.removeAttribute('required');
+        // islamicStudies.removeAttribute('required');
+        // suratName.removeAttribute('required');
+        // quranMemorization.removeAttribute('required');
         hadith.value = '';
         islamicStudies.value = '';
         suratName.value = '';

@@ -150,13 +150,14 @@ class Stuattendence extends Admin_Controller {
         $search = $this->input->post('search');
         $holiday = $this->input->post('holiday');
         if ($search == "saveattendence") {
+          
             $session_ary = $this->input->post('student_session');
-         
+      
             $absent_student_list = array();
             $present_student_list = array();
             foreach ($session_ary as $key => $value) {
                 $checkForUpdate = $this->input->post('attendendence_id' . $value);
-              
+            
                 if ($checkForUpdate != 0) {
                     if (isset($holiday)) {
                         $arr = array(
@@ -168,14 +169,27 @@ class Stuattendence extends Admin_Controller {
                             'updated_at'=>date('Y-m-d'),
                         );
                     } else {
-                        $arr = array(
-                            'id' => $checkForUpdate,
-                            'student_session_id' => $value,
-                            'attendence_type_id' => $this->input->post('attendencetype' . $value),
-                            'remark' => $this->input->post("remark" . $value),
-                            'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
-                            'updated_at'=>date('Y-m-d'),
-                        );
+                        if($this->input->post('attendencetype' . $value) == 1 || $this->input->post('attendencetype' . $value) == 3){
+                            $arr = array(
+                                'id' => $checkForUpdate,
+                                'student_session_id' => $value,
+                                'attendence_type_id' => $this->input->post('attendencetype' . $value),
+                                'is_early_leave' => $this->input->post('early_leave')[$value],
+                                'remark' => $this->input->post("remark" . $value),
+                                'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
+                                'updated_at'=>date('Y-m-d'),
+                            );
+                        }
+                        else{
+                            $arr = array(
+                                'id' => $checkForUpdate,
+                                'student_session_id' => $value,
+                                'attendence_type_id' => $this->input->post('attendencetype' . $value),
+                                'remark' => $this->input->post("remark" . $value),
+                                'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
+                                'updated_at'=>date('Y-m-d'),
+                            );
+                        }
                     }
                     $insert_id = $this->stuattendence_model->add($arr);
                 } else {
@@ -187,15 +201,25 @@ class Stuattendence extends Admin_Controller {
                             'date' => date('Y-m-d', $this->customlib->datetostrtotime($date))
                         );
                     } else {
-                        $arr = array(
-                            'student_session_id' => $value,
-                            'attendence_type_id' => $this->input->post('attendencetype' . $value),
-                            'remark' => $this->input->post("remark" . $value),
-                            'date' => date('Y-m-d', $this->customlib->datetostrtotime($date))
-                        );
+                        if($this->input->post('attendencetype' . $value) == 1 || $this->input->post('attendencetype' . $value) == 3){
+                            $arr = array(
+                                'student_session_id' => $value,
+                                'attendence_type_id' => $this->input->post('attendencetype' . $value),
+                                'is_early_leave' => $this->input->post('early_leave')[$value],
+                                'remark' => $this->input->post("remark" . $value),
+                                'date' => date('Y-m-d', $this->customlib->datetostrtotime($date))
+                            );
+                        }
+                        else{
+                            $arr = array(
+                                'student_session_id' => $value,
+                                'attendence_type_id' => $this->input->post('attendencetype' . $value),
+                                'remark' => $this->input->post("remark" . $value),
+                                'date' => date('Y-m-d', $this->customlib->datetostrtotime($date))
+                            );
+                        }
                     }
-                    // print_r($arr);
-                    // exit;
+                  
                     $insert_id = $this->stuattendence_model->add($arr);
                     $absent_config = $this->config_attendance['absent'];
                     $present_config = $this->config_attendance['present'];
@@ -224,7 +248,7 @@ class Stuattendence extends Admin_Controller {
         $data['resultlist'] = $resultlist;
         
             // echo "<pre>";
-            // print_r($data);
+            // print_r($resultlist);
             // echo "<pre>";die;
         $this->load->view('layout/header', $data);
         $this->load->view('admin/stuattendence/attendenceList', $data);

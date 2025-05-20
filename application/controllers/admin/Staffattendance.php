@@ -124,7 +124,8 @@ class Staffattendance extends Admin_Controller {
                     if($this->input->post('attendencetype' . $value)){
                          
                         $checkForUpdate = $this->input->post('attendendence_id' . $value);
-                       
+                       // Get client IP address
+                        $ip_address = $this->input->ip_address();
                         if ($checkForUpdate != 0) {
                             $isEdit = 1;
                             if (isset($holiday)) {
@@ -135,6 +136,7 @@ class Staffattendance extends Admin_Controller {
                                     'remark' => $this->input->post("remark" . $value),
                                     'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
                                     'updated_at'=>date('Y-m-d'),
+                                    'ip_address' => $ip_address,
 
                                 );
                             } else {
@@ -145,6 +147,7 @@ class Staffattendance extends Admin_Controller {
                                     'remark' => $this->input->post("remark" . $value),
                                     'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
                                     'updated_at'=>date('Y-m-d'),
+                                    'ip_address' => $ip_address,
                                 );
                             }
                         
@@ -152,14 +155,15 @@ class Staffattendance extends Admin_Controller {
                         
                         } 
                         else {
-                            
+                           
                             if (isset($holiday)) {
                                 $arr = array(
                                     'staff_id' => $value,
                                     'staff_attendance_type_id' => 5,
                                     'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
                                     'created_at'=>date('Y-m-d h:i:s'),
-                                    'remark' => ''
+                                    'remark' => '',
+                                    'ip_address' => $ip_address,
                                 );
                             } else {
                                 $arr = array(
@@ -167,11 +171,30 @@ class Staffattendance extends Admin_Controller {
                                     'staff_attendance_type_id' => $this->input->post('attendencetype' . $value),
                                     'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
                                     'created_at'=>date('Y-m-d h:i:s'),
+                                    'ip_address' => $ip_address,
                                     'remark' => $this->input->post("remark" . $value),
                                 );
                             }
-                       
+
+                        
+                         
                             $insert_id = $this->staffattendancemodel->add($arr);
+
+                            if($this->input->post('attendencetype' . $value) == 1 || $this->input->post('attendencetype' . $value) == 3){
+                                $CheckOut=$this->input->post('checkout')[$value];
+                                if($CheckOut && $CheckOut == 7){
+                                    $arr = array(
+                                        'staff_id' => $value,
+                                        'staff_attendance_type_id' => $CheckOut,
+                                        'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
+                                        'created_at'=>date('Y-m-d h:i:s'),
+                                        'ip_address' => $ip_address,
+                                        'checkout_entry' => 1,
+                                        'remark' => $this->input->post("remark" . $value),
+                                    );
+                                       $insert_id_2 = $this->staffattendancemodel->add($arr);
+                                }
+                            }
                             $absent_config = $this->config_attendance['absent'];
                             if ($arr['staff_attendance_type_id'] == $absent_config) {
                                 $absent_student_list[] = $value;

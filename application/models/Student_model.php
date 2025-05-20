@@ -460,6 +460,24 @@ class Student_model extends MY_Model
     }
 
 
+      public function getAllStudentProgressReports()
+    {
+        // var_dump($id);
+        $this->db->select('`student_progress_report`.*')->from('student_progress_report');
+
+        $this->db->join('students', 'students.id = student_progress_report.student_id', 'left');
+        $this->db->join('users', 'users.id = students.parent_id', 'left');
+        $this->db->join('staff', 'staff.id = student_progress_report.teacher_id', 'left');
+        $this->db->limit(1);
+        //  $this->db->where('users.role', 'student');
+        $this->db->order_by('student_progress_report.id', 'desc');
+        $query = $this->db->get();
+        return $query->result_array();
+    }
+
+
+
+
 
     public function getStudentProgressReports($student_id = null)
     {

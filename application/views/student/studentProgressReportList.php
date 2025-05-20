@@ -62,11 +62,15 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 <th><?php echo $this->lang->line('Date'); ?></th>
                                                 <th><?php echo $this->lang->line('Month/Year'); ?></th>
                                                 <th><?php echo $this->lang->line('Progress In'); ?></th>
-                                                <th><?php echo $this->lang->line('Hadith'); ?></th>
-                                                <th><?php echo $this->lang->line('Quran Memorization'); ?></th>
-                                                <th><?php echo $this->lang->line('Nazra'); ?></th>
-                                                <th><?php echo $this->lang->line('Islamic Studies'); ?></th>
                                                 <th><?php echo $this->lang->line('Lesson Number'); ?></th>
+                                                <th><?php echo $this->lang->line('Nazra'); ?></th>
+                                                <th><?php echo $this->lang->line('Quran Memorization'); ?></th>
+                                                <th><?php echo $this->lang->line('Islamic Studies'); ?></th>
+                                                <th><?php echo $this->lang->line('Hadith'); ?></th>
+                                                
+                                                
+                                                
+                                               
                                              
                                             
 
@@ -123,21 +127,28 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
 
                                                 <td>
-                                                     <?php echo $report['hadith'];?>    
+                                                     <?php echo $report['lesson_number'];?>    
+                                                </td>
+
+                                                 <td>
+                                                     <?php echo $report['surat_name'];?>    
                                                 </td>
 
                                                 <td>
                                                      <?php echo $report['quran_memorization'];?>    
                                                 </td>
-                                                 <td>
-                                                     <?php echo $report['surat_name'];?>    
-                                                </td>
-                                                 <td>
+                                                
+                                                <td>
                                                      <?php echo $report['islamic_studies'];?>    
                                                 </td>
-                                                 <td>
-                                                     <?php echo $report['lesson_number'];?>    
+
+                                                <td>
+                                                     <?php echo $report['hadith'];?>    
                                                 </td>
+
+                                             
+                                              
+                                              
                                 <td class="pull-right">
                                 <?php
                                     if ($this->rbac->hasPrivilege('student_progress_report', 'can_view')) {
