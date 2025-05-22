@@ -256,9 +256,20 @@ if (!isset($user_type_id)) {
                                                     <th><?php echo $this->lang->line('staff_id'); ?></th>
                                                     <th><?php echo $this->lang->line('name'); ?></th>
                                                     <th><?php echo $this->lang->line('role'); ?></th>
-                                                    <th><?php echo $this->lang->line('attendance'); ?></th>
+                                                       <?php  if(!isset($_SESSION['admin']['roles']['Teacher'])) {   ?>
+                                                                <th><?php echo $this->lang->line('attendance'); ?></th>
+                                                        <?php  } ?>
+
+                                                    <?php  if(!isset($_SESSION['admin']['roles']['Teacher'])) {   ?>
+                                                        <th><?php echo $this->lang->line('Update Attendance'); ?></th>
+                                                    <?php } else{  ?>
+                                                        <th><?php echo $this->lang->line('Attendance'); ?></th>
+                                                    <?php   } ?>
+
                                                     <!-- <th><?php echo $this->lang->line('time'); ?></th> -->
+                                                    <?php  if(isset($_SESSION['admin']['roles']['Teacher'])) {   ?>
                                                     <th><?php echo 'Att Time'; ?></th>
+                                                    <?php } ?>
                                                     <th><?php echo 'Time'; ?></th>
                                                     <th><?php echo $this->lang->line('note'); ?></th>
 
@@ -267,15 +278,35 @@ if (!isset($user_type_id)) {
                                             <tbody>
                                                 <?php
                                                 $row_count = 1;
+                                                $previous_staff_id = null;
                                                 foreach ($resultlist as $key => $value) {
+                                                    $is_checkout_row = $value['staff_attendance_type_id'] == 7;
+                                                    $is_new_staff = $previous_staff_id !== $value['staff_id'];
                                                     $akey = $key;
-                                                    $attendendence_id = $value["id"];
+                                                    $attendendence_id = 0;
+                                                    $attendendence_ids = array();
                                                     ?>
                                                     <tr>
                                                         <td>
                                                             <input type="hidden" name="student_session[]" value="<?php echo $value['staff_id']; ?>">
+                                                            <?php 
+                                                            if(!$is_checkout_row){
+                                                              
+                                                                    $attendendence_id = $value["id"];
+                                                                 
+                                                            }
+                                                            else{
+                                                           
+                                                               
+                                                                $attendendence_id = $value["id"];
+                                                            }
+                                                             
+                                                            ?>
+                                                            
+                                                            
                                                             <input  type="hidden" value="<?php echo $attendendence_id ?>"  name="attendendence_id<?php echo $value["staff_id"]; ?>">
-                                                            <?php echo $row_count; ?>
+                                                            <input type="hidden" name="attendance_ids[<?php echo $value['staff_id']; ?>][]" value="<?php echo $attendendence_id; ?>">
+                                                          
                                                         </td>
                                                         <td>
                                                             <?php echo $value['employee_id']; ?>
@@ -293,10 +324,64 @@ if (!isset($user_type_id)) {
                                                         </td>
                                                         <td><?php echo $value['user_type']; ?></td>
 
+                                                        <?php  if(!isset($_SESSION['admin']['roles']['Teacher'])) {   ?>
+                                                                <td>
+                                                                    <?php if (($value['date'] != 'xxx')) {
+                                                                            if($value['attendance_date']){
+                                                                                $datetime2 = new DateTime($value['attendance_date'], new DateTimeZone('UTC'));
+                                                                                $datetime2->setTimezone(new DateTimeZone('Europe/London'));
+                                                                                $datatime2Admin = $datetime2->format('d-m-Y H:i:s');
+                                                                            }
+                                                                            else{
+                                                                                $datatime2Admin = null;
+                                                                            }    
+                                                                          ?>
+                                                                            <?php if ($is_checkout_row) { //IS CHECKOUT ROW   
+                                                                             ?> 
+                                                                                
+                                                                                <div>
+                                                                                    <label for="attendencetype7; ?>">
+                                                                                        <?php echo 'Checkout -'.$datatime2Admin; ?>
+                                                                                    </label>
+                                                                                </div>
+                                                                            <?php }
+                                                                             else {  // IS NORMAL ROW
+                                                                                $c_edit_admin = 1;
+                                                                                $count_edit_admin = 0;
+                                                                                $isPresentOrLateEditAdmin = ($value['date'] == 'xxx');
+                                                                                $has_record_edit_admin = !empty($value['staff_attendance_type_id']);
+                                                                                if ($has_record_edit_admin) {
+                                                                                $current_type_admin = array_search($value['staff_attendance_type_id'], array_column($attendencetypeslist, 'id'));
+                                                                                if ($current_type_admin !== false) {
+                                                                                    $type = $attendencetypeslist[$current_type_admin];
+                                                                                    if ($type['key_value'] != "H" && $type['id'] != 7) {
+                                                                                        ?>
+                                                                                        <div>
+                                                                                            <label for="attendencetype<?php echo $type['id'] ?>; ?>">
+                                                                                                <?php echo $type['type'].' - '.$datatime2Admin; ?>
+                                                                                            </label>
+                                                                                        </div>
+                                                                                        <?php
+                                                                                        $count_edit_admin++;
+                                                                                    }
+                                                                                }
+                                                                            }
+
+                                                                            ?>
+                                                                                
+                                                                          <?php   }
+                                                                } ?>
+                                                                </td>
+                                                        <?php  } ?>
+
+                                                        
                                                         <td>
-                                                            <?php
-                                                            $c = 1;
-                                                            $count = 0;
+                                                            <?php if (($value['date'] == 'xxx')) {
+                                                                // NEW RECORD ?>
+                                                                        
+                                                                        <?php
+                                                                $c = 1;
+                                                                $count = 0;
 
                                                                 $isPresentOrLate = ($value['date'] == 'xxx');
                                                                 foreach ($attendencetypeslist as $key => $type) {
@@ -333,24 +418,199 @@ if (!isset($user_type_id)) {
                                                                         <?php
                                                                         $count++;
                                                                     }
-                                                                }
+                                                                    }
                                                                 ?>
-                                                         
+                                                                                                            
+                                                                    <div class="checkbox checkbox-info checkbox-inline" id="checkout_div_<?php echo $value['staff_id']; ?>" 
+                                                                         style="display: <?php echo $isPresentOrLate || ($value['date'] == 'xxx' && $att_type == 'present') ? 'inline-block' : 'none'; ?>">
+                                                                        <input type="checkbox" 
+                                                                               name="checkout[<?php echo $value['staff_id']; ?>]" 
+                                                                               id="checkout_<?php echo $value['staff_id']; ?>" 
+                                                                               value="7" 
+                                                                               <?php echo !empty($value['checkout_attendance_id']) ? 'checked' : ''; ?>>
+                                                                        <label for="checkout_<?php echo $value['staff_id']; ?>">Checkout</label>
+                                                                    </div>
 
 
-                                                      
-                                                         <div class="checkbox checkbox-info checkbox-inline" id="checkout_div_<?php echo $value['staff_id']; ?>" 
-                                                             style="display: <?php echo $isPresentOrLate || ($value['date'] == 'xxx' && $att_type == 'present') ? 'inline-block' : 'none'; ?>">
-                                                            <input type="checkbox" 
-                                                                   name="checkout[<?php echo $value['staff_id']; ?>]" 
-                                                                   id="checkout_<?php echo $value['staff_id']; ?>" 
-                                                                   value="7" 
-                                                                   <?php echo !empty($value['checkout_attendance_id']) ? 'checked' : ''; ?>>
-                                                            <label for="checkout_<?php echo $value['staff_id']; ?>">Checkout</label>
-                                                        </div>
+                                                            <?php } 
+                                                            else {  // OLD RECORD
+                                                                if(isset($_SESSION['admin']['roles']['Teacher'])){  // TEACHER ?>
+                                                                        <?php if ($is_checkout_row) { //IS CHECKOUT ROW ?>
+                                                                            <div class="radio radio-info radio-inline">
+                                                                                    <input 
+                                                                                        type="radio"
+                                                                                        class="attendance-radio"
+                                                                                        data-staff-id="<?php echo 7; ?>"
+                                                                                        value="<?php echo 7; ?>"
+                                                                                        name="attendencetypeteacher7; ?>"
+                                                                                        checked
+                                                                                    >
+                                                                                    <label for="attendencetype7; ?>">
+                                                                                        <?php echo 'Checkout'; ?>
+                                                                                    </label>
+                                                                            </div>
+                                                                        <?php  } 
+                                                                        else{     // IS NORMAL ROW       
+                                                                            $c_edit_teacher = 1;
+                                                                            $count_edit_teacher = 0;
+                                                                            $isPresentOrLateEditTeacher = ($value['date'] == 'xxx');
+                                                                            $has_record_edit_teacher = !empty($value['staff_attendance_type_id']);
+                                                                                                                                // If record exists, only show the checked radio button
+                                                                            if ($has_record_edit_teacher) {
+                                                                                $current_type = array_search($value['staff_attendance_type_id'], array_column($attendencetypeslist, 'id'));
+                                                                                if ($current_type !== false) {
+                                                                                    $type = $attendencetypeslist[$current_type];
+                                                                                    if ($type['key_value'] != "H" && $type['id'] != 7) {
+                                                                                        $att_type = str_replace(" ", "_", strtolower($type['type']));
+                                                                                        ?>
+                                                                                        <div class="radio radio-info radio-inline">
+                                                                                            <input 
+                                                                                                type="radio"
+                                                                                                class="attendance-radio"
+                                                                                                data-staff-id="<?php echo $value['staff_id']; ?>"
+                                                                                                id="attendencetype<?php echo $value['staff_id'] . "-" . $count_edit_teacher; ?>"
+                                                                                                value="<?php echo $type['id']; ?>"
+                                                                                                name="attendencetype<?php echo $value['staff_id']; ?>"
+                                                                                                checked
+                                                                                                onchange="toggleCheckout(<?php echo $value['staff_id']; ?>, this.value, {'Present': '<?php echo $attendencetypeslist[array_search('Present', array_column($attendencetypeslist, 'type'))]['id']; ?>', 'Late': '<?php echo $attendencetypeslist[array_search('Late', array_column($attendencetypeslist, 'type'))]['id']; ?>'})"
+                                                                                            >
+                                                                                            <label for="attendencetype<?php echo $value['staff_id'] . "-" . $count_edit_teacher; ?>">
+                                                                                                <?php echo $type['type']; ?>
+                                                                                            </label>
+                                                                                        </div>
+                                                                                        <?php
+                                                                                        $count_edit_teacher++;
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                            else{
+                                                                                foreach ($attendencetypeslist as $type) {
+                                                                                    if ($type['key_value'] != "H" && $type['id'] != 7) {
+                                                                                        $att_type = str_replace(" ", "_", strtolower($type['type']));
+                                                                                        $has_record = !empty($value['staff_attendance_type_id']);
+                                                                                        if ($has_record && ($att_type == "present" || $att_type == "late")) {
+                                                                                            $isPresentOrLateEditTeacher = in_array($value['staff_attendance_type_id'], [$attendencetypeslist[array_search('Present', array_column($attendencetypeslist, 'type'))]['id'], $attendencetypeslist[array_search('Late', array_column($attendencetypeslist, 'type'))]['id']]);
+                                                                                        }
+                                                                                        ?>
+                                                                                        <div class="radio radio-info radio-inline">
+                                                                                            <input 
+                                                                                                type="radio"
+                                                                                                class="attendance-radio"
+                                                                                                data-staff-id="<?php echo $value['staff_id']; ?>"
+                                                                                                id="attendencetype<?php echo $value['staff_id'] . "-" . $count_edit_teacher; ?>"
+                                                                                                value="<?php echo $type['id']; ?>"
+                                                                                                name="attendencetype<?php echo $value['staff_id']; ?>"
+                                                                                                <?php 
+                                                                                                    if ($has_record && $value['staff_attendance_type_id'] == $type['id']) {
+                                                                                                        echo "checked";
+                                                                                                    } elseif (!$has_record && $att_type == "present" && $c_edit_teacher == 1) {
+                                                                                                        echo "checked";
+                                                                                                    }
+                                                                                                ?>
+                                                                                                onchange="toggleCheckout(<?php echo $value['staff_id']; ?>, this.value, {'Present': '<?php echo $attendencetypeslist[array_search('Present', array_column($attendencetypeslist, 'type'))]['id']; ?>', 'Late': '<?php echo $attendencetypeslist[array_search('Late', array_column($attendencetypeslist, 'type'))]['id']; ?>'})"
+                                                                                            >
+                                                                                            <label for="attendencetype<?php echo $value['staff_id'] . "-" . $count_edit_teacher; ?>">
+                                                                                                <?php echo $type['type']; ?>
+                                                                                            </label>
+                                                                                        </div>
+                                                                                        <?php
+                                                                                        $count_edit_teacher++;
+                                                                                    }
+                                                                                }
+                                                                            }  
+                                                                           ?>
+                                                                        <?php } ?>
+                                                                    <div>
+                                                                    </div>
+                                                                <?php   } 
+                                                                else{//ADMIN  ?>
+                                                                    <?php if ($is_checkout_row) { //IS CHECKOUT ROW ?>
+                                                                            <div class="radio radio-info radio-inline">
+                                                                                    <input 
+                                                                                        type="radio"
+                                                                                        class="attendance-radio"
+                                                                                        data-staff-id="<?php echo 7; ?>"
+                                                                                        value="<?php echo 7; ?>"
+                                                                                        name="attendencetypeadmin7; ?>"
+                                                                                        checked
+                                                                                    >
+                                                                                    <label for="attendencetype7; ?>">
+                                                                                        <?php echo 'Checkout'; ?>
+                                                                                    </label>
+                                                                            </div>
+                                                                    <?php  } else{ // IS NORMAL ROW ?>
+                                                                                    <?php
+                                                                                $c_admin_2 = 1;
+                                                                                $count_admin_2 = 0;
+
+                                                                                $isPresentOrLateAdmin2 = ($value['date'] == 'xxx');
+                                                                                foreach ($attendencetypeslist as $key => $type) {
+                                                                                    if ($type['key_value'] != "H") {
+                                                                                        $att_type = str_replace(" ", "_", strtolower($type['type']));
+                                                                                        $has_record_admin_2 = !empty($value['staff_attendance_type_id']);  // check if attendance is marked
+                                                                                    if ($has_record_admin_2 && ($att_type == "present" || $att_type == "late")) {
+                                                                                        $isPresentOrLateAdmin2 = in_array($value['staff_attendance_type_id'], [$attendencetypeslist[array_search('Present', array_column($attendencetypeslist, 'type'))]['id'], $attendencetypeslist[array_search('Late', array_column($attendencetypeslist, 'type'))]['id']]);
+                                                                                    }
+                                                                                        ?>
+                                                                                        <div class="radio radio-info radio-inline">
+                                                                                            <input 
+                                                                                                type="radio"
+                                                                                                class="attendance-radio"
+                                                                                                data-staff-id="<?php echo $value['staff_id']; ?>"
+                                                                                                id="attendencetype<?php echo $value['staff_id'] . "-" . $count_admin_2; ?>"
+                                                                                                value="<?php echo $type['id']; ?>"
+                                                                                                name="attendencetype<?php echo $value['staff_id']; ?>"
+                                                                                                <?php 
+                                                                                                    // Check only if staff has a record
+                                                                                                    if ($has_record_admin_2 && $value['staff_attendance_type_id'] == $type['id']) {
+                                                                                                        echo "checked";
+                                                                                                    }
+                                                                                                    elseif (!$has_record_admin_2 && $att_type == "present" && $c_admin_2 == 1) {
+                                                                                                        echo "checked";
+                                                                                                    }
+                                                                                                ?>
+                                                                                                onchange="toggleCheckout(<?php echo $value['staff_id']; ?>, this.value, {'Present': '<?php echo $attendencetypeslist[array_search('Present', array_column($attendencetypeslist, 'type'))]['id']; ?>', 'Late': '<?php echo $attendencetypeslist[array_search('Late', array_column($attendencetypeslist, 'type'))]['id']; ?>'})"
+                                                                                            >
+                                                                                            <label for="attendencetype<?php echo $value['staff_id'] . "-" . $count_admin_2; ?>">
+                                                                                                <?php echo $type['type']; ?>
+                                                                                            </label>
+                                                                                        </div>
+                                                                                        <?php
+                                                                                        $count_admin_2++;
+                                                                                    }
+                                                                                    }
+                                                                                ?>
+
+                                                                                    <div class="checkbox checkbox-info checkbox-inline" id="checkout_div_<?php echo $value['staff_id']; ?>" 
+                                                                                         style="display: <?php echo $isPresentOrLateAdmin2 || ($value['date'] == 'xxx' && $att_type == 'present') ? 'inline-block' : 'none'; ?>">
+                                                                                        <input type="checkbox" 
+                                                                                               name="checkout[<?php echo $value['staff_id']; ?>]" 
+                                                                                               id="checkout_<?php echo $value['staff_id']; ?>" 
+                                                                                               value="7" 
+                                                                                               <?php echo !empty($value['checkout_attendance_id']) ? 'checked' : ''; ?>>
+                                                                                        <label for="checkout_<?php echo $value['staff_id']; ?>">Checkout</label>
+                                                                                    </div>
+                                                                                
+                                                                                
+                                                                            <?php } ?>
+                                                                    <div>
+                                                                    </div>
+                                                                <?php 
+                                                                    }
+                                                                }
+                                                                  ?>
+                                                             
+
+                                                                    <div>
+                                                                    
+                                                                    </div>
+                                                        
+
+                                                    
                                                         </td>
 
                                                         
+                                                        <?php  if(isset($_SESSION['admin']['roles']['Teacher'])) {   ?>
                                                         <td>
                                                             <?php
                                                                 if($value['attendance_date']){
@@ -364,8 +624,10 @@ if (!isset($user_type_id)) {
                                                              
                                                             ?>
                                                         </td>
+                                                        <?php } ?>
                                                         <td>
-                                                            <?php echo !empty($value['check_time']) ? date('h:i:s a', strtotime($value['check_time'])) : 'N/A';?></td>
+                                                            <?php echo !empty($value['check_time']) ? date('h:i:s a', strtotime($value['check_time'])) : 'N/A';?>
+                                                        </td>
                                                         <?php if ($value["date"] == 'xxx') { ?> 
                                                             <td><input type="text" name="remark<?php echo $value["staff_id"] ?>" >
                                                         

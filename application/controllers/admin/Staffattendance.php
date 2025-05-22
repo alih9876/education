@@ -119,12 +119,24 @@ class Staffattendance extends Admin_Controller {
                 $absent_student_list = array();
                 $isEdit = 0;
                 foreach ($user_type_ary as $key => $value) {
-                  
-                
                     if($this->input->post('attendencetype' . $value)){
                          
                         $checkForUpdate = $this->input->post('attendendence_id' . $value);
-                       // Get client IP address
+                        $checkForUpdates = $this->input->post('attendance_ids');
+                        $checkForUpdateCheckout = 0;
+                        
+                   
+                        // get all attendance IDs for this staff
+                         $attendance_ids_for_staff = isset($checkForUpdates[$value]) ? $checkForUpdates[$value] : [];
+                          foreach ($attendance_ids_for_staff as $key => $attendance_id) {
+                            if($key == 0){
+                                  $checkForUpdate = $attendance_id;
+                            }
+                            if($key == 1){
+                                $checkForUpdateCheckout =$attendance_id;
+                            }
+                          }
+                       
                         $ip_address = $this->input->ip_address();
                         if ($checkForUpdate != 0) {
                             $isEdit = 1;
@@ -150,8 +162,46 @@ class Staffattendance extends Admin_Controller {
                                     'ip_address' => $ip_address,
                                 );
                             }
-                        
                             $insert_id = $this->staffattendancemodel->add($arr);
+                            if($this->input->post('attendencetype' . $value) == 1 || $this->input->post('attendencetype' . $value) == 3){
+                                if($checkForUpdateCheckout != 0){
+                                    $CheckOut=$this->input->post('checkout')[$value];
+                                    if($CheckOut && $CheckOut == 7){
+                                        $arr = array(
+                                            'id' => $checkForUpdateCheckout,
+                                            'staff_id' => $value,
+                                            'staff_attendance_type_id' => $CheckOut,
+                                            'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
+                                            'updated_at'=>date('Y-m-d'),
+                                            'ip_address' => $ip_address,
+                                            'checkout_entry' => 1,
+                                            'remark' => $this->input->post("remark" . $value),
+                                        );
+                                           $insert_id_3 = $this->staffattendancemodel->add($arr);
+                                    }
+                                }
+                                else{
+                                    $CheckOut=$this->input->post('checkout')[$value];
+                                    if($CheckOut && $CheckOut == 7){
+                                        $arr = array(
+                                            'staff_id' => $value,
+                                            'staff_attendance_type_id' => $CheckOut,
+                                            'date' => date('Y-m-d', $this->customlib->datetostrtotime($date)),
+                                            'created_at'=>date('Y-m-d h:i:s'),
+                                            'ip_address' => $ip_address,
+                                            'checkout_entry' => 1,
+                                            'remark' => $this->input->post("remark" . $value),
+                                        );
+                                           $insert_id_3 = $this->staffattendancemodel->add($arr);
+                                    }
+                                }
+                               
+                            }
+                            else{
+                                if($checkForUpdateCheckout != 0){
+                                    $delete_id_3 = $this->staffattendancemodel->delete($checkForUpdateCheckout); 
+                                }
+                            }
                         
                         } 
                         else {
@@ -232,7 +282,9 @@ class Staffattendance extends Admin_Controller {
             $resultlist = $this->staffattendancemodel->searchAttendenceUserType($user_type_id, date('Y-m-d', $this->customlib->datetostrtotime($date)));
             $data['resultlist'] = $resultlist;
 
-       
+        //   echo "<pre>";
+        //     print_r($resultlist);
+        //     echo "<pre>";die;
             $this->load->view('layout/header', $data);
        
             $this->load->view('admin/staffattendance/staffattendancelist', $data);

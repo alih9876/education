@@ -42,25 +42,35 @@ class Staffattendancemodel extends MY_Model
       
         if ($user_type == "select") {
 
-            $query = $this->db->query("select staff_attendance.id, staff_attendance.check_time, staff_attendance.staff_attendance_type_id,staff_attendance.remark,staff.name,staff.surname,staff.employee_id,staff.contact_no,staff.email,roles.name as user_type,IFNULL(staff_attendance.date, 'xxx') as date,staff.id as staff_id,staff_attendance.created_at as attendance_date from staff left join staff_roles on staff_roles.staff_id = staff.id left join roles on staff_roles.role_id = roles.id left join staff_attendance on (staff.id = staff_attendance.staff_id) and staff_attendance.date = " . $this->db->escape($date) . " where staff.is_active = 1 AND staff_attendance.checkout_entry = 0");
+            $query = $this->db->query("select staff_attendance.id, staff_attendance.check_time, staff_attendance.staff_attendance_type_id,staff_attendance.remark,staff.name,staff.surname,staff.employee_id,staff.contact_no,staff.email,roles.name as user_type,IFNULL(staff_attendance.date, 'xxx') as date,staff.id as staff_id,staff_attendance.created_at as attendance_date from staff left join staff_roles on staff_roles.staff_id = staff.id left join roles on staff_roles.role_id = roles.id left join staff_attendance on (staff.id = staff_attendance.staff_id) and staff_attendance.date = " . $this->db->escape($date) . " where staff.is_active = 1");
         } 
         else {
           
             if(isset($_SESSION['admin']['roles']['Teacher']))
             {
               
-                $query = $this->db->query("select staff_attendance.staff_attendance_type_id,staff_attendance.remark,staff.name,staff.surname,staff.employee_id,staff.contact_no,staff.email,roles.name as user_type,IFNULL(staff_attendance.date, 'xxx') as date, IFNULL(staff_attendance.id, 0) as id, staff.id as staff_id,staff_attendance.created_at as attendance_date from staff left join staff_roles on (staff.id = staff_roles.staff_id) left join roles on (roles.id = staff_roles.role_id) left join staff_attendance on (staff.id = staff_attendance.staff_id) and staff_attendance.date = " . $this->db->escape($date) . " where roles.name = '" . $user_type . "' and staff.is_active = 1 AND staff_attendance.checkout_entry = 0 AND   staff.id = " . $_SESSION['admin']['id']."");
+                // $query = $this->db->query("select staff_attendance.staff_attendance_type_id,staff_attendance.remark,staff.name,staff.surname,staff.employee_id,staff.contact_no,staff.email,roles.name as user_type,IFNULL(staff_attendance.date, 'xxx') as date, IFNULL(staff_attendance.id, 0) as id, staff.id as staff_id,staff_attendance.created_at as attendance_date from staff left join staff_roles on (staff.id = staff_roles.staff_id) left join roles on (roles.id = staff_roles.role_id) left join staff_attendance on (staff.id = staff_attendance.staff_id) and staff_attendance.date = " . $this->db->escape($date) . " where roles.name = '" . $user_type . "' and staff.is_active = 1 AND staff_attendance.checkout_entry = 0 AND   staff.id = " . $_SESSION['admin']['id']."");
+                  $query = $this->db->query("select staff_attendance.staff_attendance_type_id,staff_attendance.remark,staff.name,staff.surname,staff.employee_id,staff.contact_no,staff.email,roles.name as user_type,IFNULL(staff_attendance.date, 'xxx') as date, IFNULL(staff_attendance.id, 0) as id, staff.id as staff_id,staff_attendance.created_at as attendance_date from staff left join staff_roles on (staff.id = staff_roles.staff_id) left join roles on (roles.id = staff_roles.role_id) left join staff_attendance on (staff.id = staff_attendance.staff_id) and staff_attendance.date = " . $this->db->escape($date) . " where roles.name = '" . $user_type . "' and staff.is_active = 1  AND   staff.id = " . $_SESSION['admin']['id']."");
             }
             else
             {
               
                 // $query = $this->db->query("select staff_attendance.staff_attendance_type_id,staff_attendance.remark,staff.name,staff.surname,staff.employee_id,staff.contact_no,staff.email,roles.name as user_type,IFNULL(staff_attendance.date, 'xxx') as date, IFNULL(staff_attendance.id, 0) as id, staff.id as staff_id,staff_attendance.created_at as attendance_date from staff left join staff_roles on (staff.id = staff_roles.staff_id) left join roles on (roles.id = staff_roles.role_id) left join staff_attendance on (staff.id = staff_attendance.staff_id) and staff_attendance.date = " . $this->db->escape($date) . " where roles.name = '" . $user_type . "' and staff.is_active = 1 AND staff_attendance.checkout_entry = 0 ");
+                // $query = $this->db->query("SELECT staff_attendance.staff_attendance_type_id, staff_attendance.remark, staff.name, staff.surname, staff.employee_id, staff.contact_no, staff.email, roles.name AS user_type, IFNULL(staff_attendance.date, 'xxx') AS date, IFNULL(staff_attendance.id, 0) AS id, staff.id AS staff_id, staff_attendance.created_at AS attendance_date 
+                // FROM staff 
+                // LEFT JOIN staff_roles ON staff.id = staff_roles.staff_id 
+                // LEFT JOIN roles ON roles.id = staff_roles.role_id 
+                // LEFT JOIN staff_attendance ON staff.id = staff_attendance.staff_id AND staff_attendance.date = " . $this->db->escape($date) . " AND staff_attendance.checkout_entry = 0 
+                // WHERE roles.name = '" . $this->db->escape_str($user_type) . "' AND staff.is_active = 1");
+                  
+                $query = $this->db->query("select staff_attendance.staff_attendance_type_id,staff_attendance.remark,staff.name,staff.surname,staff.employee_id,staff.contact_no,staff.email,roles.name as user_type,IFNULL(staff_attendance.date, 'xxx') as date, IFNULL(staff_attendance.id, 0) as id, staff.id as staff_id,staff_attendance.created_at as attendance_date from staff left join staff_roles on (staff.id = staff_roles.staff_id) left join roles on (roles.id = staff_roles.role_id) left join staff_attendance on (staff.id = staff_attendance.staff_id) and staff_attendance.date = " . $this->db->escape($date) . " where roles.name = '" . $user_type . "' and staff.is_active = 1 AND staff_attendance.checkout_entry = 0 ");
                 $query = $this->db->query("SELECT staff_attendance.staff_attendance_type_id, staff_attendance.remark, staff.name, staff.surname, staff.employee_id, staff.contact_no, staff.email, roles.name AS user_type, IFNULL(staff_attendance.date, 'xxx') AS date, IFNULL(staff_attendance.id, 0) AS id, staff.id AS staff_id, staff_attendance.created_at AS attendance_date 
                 FROM staff 
                 LEFT JOIN staff_roles ON staff.id = staff_roles.staff_id 
                 LEFT JOIN roles ON roles.id = staff_roles.role_id 
-                LEFT JOIN staff_attendance ON staff.id = staff_attendance.staff_id AND staff_attendance.date = " . $this->db->escape($date) . " AND staff_attendance.checkout_entry = 0 
+                LEFT JOIN staff_attendance ON staff.id = staff_attendance.staff_id AND staff_attendance.date = " . $this->db->escape($date) . "
                 WHERE roles.name = '" . $this->db->escape_str($user_type) . "' AND staff.is_active = 1");
+
                 // $query = $this->db->query("select staff_attendance.staff_attendance_type_id,staff_attendance.remark,staff.name,staff.surname,staff.employee_id,staff.contact_no,staff.email,roles.name as user_type,IFNULL(staff_attendance.date, 'xxx') as date, IFNULL(staff_attendance.id, 0) as id, staff.id as staff_id from staff left join staff_roles on (staff.id = staff_roles.staff_id) left join roles on (roles.id = staff_roles.role_id) left join staff_attendance on (staff.id = staff_attendance.staff_id)  where roles.name = '" . $user_type . "' and staff.is_active = 1 ");
             }
             // print_r($query->result_array());
@@ -68,6 +78,22 @@ class Staffattendancemodel extends MY_Model
         }
         return $query->result_array();
     }
+
+
+       public function delete($id)
+    {
+        $this->db->trans_start();
+        $this->db->where('id', $id);
+        $this->db->delete('staff_attendance');
+        $this->db->trans_complete();
+
+        if ($this->db->trans_status() === false) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
 
     public function add($data)
     {
