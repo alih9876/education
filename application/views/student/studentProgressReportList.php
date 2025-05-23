@@ -64,9 +64,12 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 <th><?php echo $this->lang->line('Progress In'); ?></th>
                                                 <th><?php echo $this->lang->line('Lesson Number'); ?></th>
                                                 <th><?php echo $this->lang->line('Nazra'); ?></th>
+                                                <th><?php echo $this->lang->line('Ayat Number'); ?></th>
                                                 <th><?php echo $this->lang->line('Quran Memorization'); ?></th>
                                                 <th><?php echo $this->lang->line('Islamic Studies'); ?></th>
+                                                <th><?php echo $this->lang->line('Names Of Allah'); ?></th>
                                                 <th><?php echo $this->lang->line('Hadith'); ?></th>
+                                                
                                                 
                                                 
                                                 
@@ -135,6 +138,11 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 </td>
 
                                                 <td>
+                                                     <?php echo $report['ayat_number'];?>    
+                                                </td>
+
+
+                                                <td>
                                                      <?php echo $report['quran_memorization'];?>    
                                                 </td>
                                                 
@@ -142,9 +150,17 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                      <?php echo $report['islamic_studies'];?>    
                                                 </td>
 
+
+                                                <td>
+                                                     <?php echo $report['names_of_Allah'];?>    
+                                                </td>
+
                                                 <td>
                                                      <?php echo $report['hadith'];?>    
                                                 </td>
+
+                                              
+
 
                                              
                                               

@@ -596,6 +596,8 @@ class Student extends Admin_Controller
             $progress_in = $this->input->post('progress_in');
             $quran_memorization = $this->input->post('quran_memorization');
             $surat_name = $this->input->post('surat_name');
+            $ayat_number = $this->input->post('ayat_number');
+            $names_of_Allah = $this->input->post('names_of_Allah');
             $hadith = $this->input->post('hadith');
             $islamic_studies = $this->input->post('islamic_studies');
             $lesson_number = $this->input->post('lesson_number');
@@ -621,10 +623,12 @@ class Student extends Admin_Controller
     <h4>Student Name: '.$student_name.'</h4>
     <h4>Progress: '.$this->input->post('progress').'</h4>
     <h4>Progress In: '.$progressIn.'</h4>
-    <h4>Quran Memorization: '.$quran_memorization.'</h4>
     <h4>Nazra: '.$surat_name.'</h4>
+    <h4>Hadith: '.$ayat_number.'</h4>
+    <h4>Quran Memorization: '.$quran_memorization.'</h4>
     <h4>Hadith: '.$hadith.'</h4>
     <h4>Islamic Studies: '.$islamic_studies.'</h4>
+    <h4>Islamic Studies: '.$names_of_Allah.'</h4>
     <h4>For Month: '.$fullMonthName.'</h4>
     <h4>For year: '.$year_number.'</h4>
     <p>Thank you</p>
@@ -647,8 +651,8 @@ class Student extends Admin_Controller
     <h4>Student Name: '.$student_name.'</h4>
     <h4>Progress: '.$this->input->post('progress').'</h4>
     <h4>Progress In: '.$progressIn.'</h4>
-    <h4>Hadith: '.$hadith_2.'</h4>
     <h4>Lesson Number: '.$lesson_number.'</h4>
+    <h4>Hadith: '.$hadith_2.'</h4>
     <h4>For Month: '.$fullMonthName.'</h4>
     <h4>For year: '.$year_number.'</h4>
     <p>Thank you</p>
@@ -672,8 +676,10 @@ class Student extends Admin_Controller
                 'progress_in'           => $progress_in,
                 'quran_memorization'           => $quran_memorization,
                 'surat_name'           => $surat_name,
+                'ayat_number'           => $ayat_number,
                 'hadith'           => $Finalhadith,
                 'islamic_studies'           => $islamic_studies,
+                'names_of_Allah'           => $names_of_Allah,
                 'lesson_number'           => $lesson_number,
                 'date'           => $formattedDate,
             );
@@ -823,8 +829,10 @@ class Student extends Admin_Controller
             $progress_in = $this->input->post('progress_in');
             $quran_memorization = $this->input->post('quran_memorization');
             $surat_name = $this->input->post('surat_name');
+            $ayat_number = $this->input->post('ayat_number');
             $hadith = $this->input->post('hadith');
             $islamic_studies = $this->input->post('islamic_studies');
+            $names_of_Allah = $this->input->post('names_of_Allah');
             $lesson_number = $this->input->post('lesson_number');
             $hadith_2 = $this->input->post('hadith_2');
             $formDate = $this->input->post('date');
@@ -865,8 +873,10 @@ class Student extends Admin_Controller
                     'progress_in'           => $progress_in,
                 'quran_memorization'           => $quran_memorization,
                 'surat_name'           => $surat_name,
+                'ayat_number'           => $ayat_number,
                 'hadith'           => $Finalhadith,
                 'islamic_studies'           => $islamic_studies,
+                'names_of_Allah'           => $names_of_Allah,
                 'lesson_number'           => $lesson_number,
                 'date'           => $formattedDate,
             );

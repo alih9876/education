@@ -141,6 +141,36 @@
 
                                         <?php if($progress_report['progress_in'] == 1){  ?>
 
+
+                                            <div class="row">
+                                            <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label for="exampleInputEmail1"><?php echo "Nazra:"; ?></label><small class="req"> </small>
+
+                                                         <input id="surat_name" name="surat_name" placeholder="" type="text" class="form-control"  value="<?php echo $progress_report['surat_name']; ?>" readonly />
+                                                        <span class="text-danger"><?php echo form_error('surat_name'); ?></span>
+                                                    </div>
+                                                </div>
+                                                        
+                                            </div>
+
+
+
+
+                                            <div class="row">
+                                            <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label for="exampleInputEmail1"><?php echo "Ayat Number:"; ?></label><small class="req"> </small>
+
+                                                         <input id="ayat_number" name="ayat_number" placeholder="" type="text" class="form-control"  value="<?php echo $progress_report['ayat_number']; ?>" readonly />
+                                                        <span class="text-danger"><?php echo form_error('ayat_number'); ?></span>
+                                                    </div>
+                                                </div>
+                                                        
+                                            </div>
+
+
+
                                             <div class="row">
                                             <div class="col-md-3">
                                                     <div class="form-group">
@@ -155,18 +185,7 @@
 
 
 
-                                              <div class="row">
-                                            <div class="col-md-3">
-                                                    <div class="form-group">
-                                                        <label for="exampleInputEmail1"><?php echo "Nazra:"; ?></label><small class="req"> </small>
-
-                                                         <input id="surat_name" name="surat_name" placeholder="" type="text" class="form-control"  value="<?php echo $progress_report['surat_name']; ?>" readonly />
-                                                        <span class="text-danger"><?php echo form_error('surat_name'); ?></span>
-                                                    </div>
-                                                </div>
-                                                        
-                                            </div>
-
+                                          
 
 
                                             <div class="row">
@@ -196,8 +215,38 @@
 
 
 
+
+                                            <div class="row">
+                                            <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label for="exampleInputEmail1"><?php echo "Names Of Allah (SWT):"; ?></label><small class="req"> </small>
+
+                                                         <input id="names_of_Allah" name="names_of_Allah" placeholder="" type="text" class="form-control"  value="<?php echo $progress_report['names_of_Allah']; ?>" readonly />
+                                                        <span class="text-danger"><?php echo form_error('names_of_Allah'); ?></span>
+                                                    </div>
+                                                </div>
+                                                        
+                                            </div>
+
+
+
+
                                         <?php  } else{   ?>
 
+
+                                              <div class="row">
+                                            <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label for="exampleInputEmail1"><?php echo "Lesson Number:"; ?></label><small class="req"> </small>
+
+                                                         <input id="lesson_number" name="lesson_number" placeholder="" type="text" class="form-control"  value="<?php echo $progress_report['lesson_number']; ?>" readonly />
+                                                        <span class="text-danger"><?php echo form_error('lesson_number'); ?></span>
+                                                    </div>
+                                                </div>
+                                                        
+                                            </div>
+
+                                            
                                             <div class="row">
                                             <div class="col-md-3">
                                                     <div class="form-group">
@@ -211,17 +260,7 @@
                                             </div>
 
 
-                                            <div class="row">
-                                            <div class="col-md-3">
-                                                    <div class="form-group">
-                                                        <label for="exampleInputEmail1"><?php echo "Lesson Number:"; ?></label><small class="req"> </small>
-
-                                                         <input id="lesson_number" name="lesson_number" placeholder="" type="text" class="form-control"  value="<?php echo $progress_report['lesson_number']; ?>" readonly />
-                                                        <span class="text-danger"><?php echo form_error('lesson_number'); ?></span>
-                                                    </div>
-                                                </div>
-                                                        
-                                            </div>
+                                          
 
                                       <?php  } ?>
                                         

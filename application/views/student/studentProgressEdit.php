@@ -276,7 +276,7 @@ $surah_list = [
 
 
                                               <!-- Quran Fields -->
-                                            <!-- <div class="col-md-3 quran-fields" style="display:none;">
+                                            <div class="col-md-3 quran-fields" style="display:none;">
                                                 <div class="form-group">
                                                     <label>Surah Name:</label>
                                                     <select class="form-control" name="surat_name" id="surat_name">
@@ -289,7 +289,15 @@ $surah_list = [
                                                         <?php endforeach; ?>
                                                     </select>
                                                 </div>
-                                            </div> -->
+                                            </div>
+
+                                              <div class="col-md-3 quran-fields" style="display:none;">
+                                                    <div class="form-group">
+                                                        <label>Ayat Number:</label>
+                                                        <input type="text" class="form-control" name="ayat_number" id="ayat_number" value="<?php echo htmlspecialchars($progress_report['ayat_number']); ?>" />
+                                                    </div>
+                                               </div>
+
 
                                               <div class="col-md-3 quran-fields" style="display:none;">
                                                     <div class="form-group">
@@ -298,12 +306,7 @@ $surah_list = [
                                                     </div>
                                                </div>
 
-                                              <div class="col-md-3 quran-fields" style="display:none;">
-                                                    <div class="form-group">
-                                                        <label>Nazra:</label>
-                                                        <input type="text" class="form-control" name="surat_name" id="surat_name" value="<?php echo htmlspecialchars($progress_report['surat_name']); ?>" />
-                                                    </div>
-                                               </div>
+                                            
 
 
 
@@ -324,8 +327,25 @@ $surah_list = [
 
 
 
+                                                 <div class="col-md-3 quran-fields" style="display:none;">
+                                                    <div class="form-group">
+                                                        <label>Name Of Allah (SWT):</label>
+                                                        <input type="text" class="form-control" name="names_of_Allah" id="names_of_Allah" value="<?php echo htmlspecialchars($progress_report['names_of_Allah']); ?>" />
+                                                    </div>
+                                               </div>
+
+
+
+
+
 
                                                <!-- Qaida Fields -->
+                                                <div class="col-md-3 qaida-fields" style="display:none;">
+                                                    <div class="form-group">
+                                                        <label>Lesson Number:</label>
+                                                        <input type="number" class="form-control" name="lesson_number" id="lesson_number" value="<?php echo htmlspecialchars($progress_report['lesson_number']); ?>" />
+                                                    </div>
+                                                </div>
 
                                                 <div class="col-md-3 qaida-fields" style="display:none;">
                                                     <div class="form-group">
@@ -335,12 +355,7 @@ $surah_list = [
                                                 </div>
 
 
-                                                <div class="col-md-3 qaida-fields" style="display:none;">
-                                                    <div class="form-group">
-                                                        <label>Lesson Number:</label>
-                                                        <input type="number" class="form-control" name="lesson_number" id="lesson_number" value="<?php echo htmlspecialchars($progress_report['lesson_number']); ?>" />
-                                                    </div>
-                                                </div>
+                                              
 
 
                                         <!-- <div class="row">
@@ -476,6 +491,8 @@ function toggleFields() {
     // const ayatNumber = document.getElementById('ayat_number');
     // const lessonNumber = document.getElementById('lesson_number');
 
+    const ayatNumber = document.getElementById('ayat_number');
+    const namesOfAllah = document.getElementById('names_of_Allah');
     const quranMemorization = document.getElementById('quran_memorization');
     const suratName = document.getElementById('surat_name');
     const hadith = document.getElementById('hadith');
@@ -490,13 +507,16 @@ function toggleFields() {
         qaidaFields.forEach(el => el.style.display = 'none');
          // Add required to Quran fields
 
+        suratName.setAttribute('required', 'required');
+        ayatNumber.setAttribute('required', 'required');
+
         // quranMemorization.setAttribute('required', 'required');
         // suratName.setAttribute('required', 'required');
         // hadith.setAttribute('required', 'required');
         // islamicStudies.setAttribute('required', 'required');
 
         // Remove required from Qaida field
-        hadith_2.removeAttribute('required');
+        // hadith_2.removeAttribute('required');
         hadith_2.value = '';
         lessonNumber.removeAttribute('required');
         lessonNumber.value = '';
@@ -505,16 +525,19 @@ function toggleFields() {
         qaidaFields.forEach(el => el.style.display = 'block');
          // Add required to Qaida field
         lessonNumber.setAttribute('required', 'required');
-        hadith_2.setAttribute('required', 'required');
+        // hadith_2.setAttribute('required', 'required');
 
         // Remove required from Quran fields
         // hadith.removeAttribute('required');
         // islamicStudies.removeAttribute('required');
-        // suratName.removeAttribute('required');
+        suratName.removeAttribute('required');
+        ayatNumber.removeAttribute('required');
         // quranMemorization.removeAttribute('required');
         hadith.value = '';
         islamicStudies.value = '';
         suratName.value = '';
+        ayatNumber.value = '';
+        namesOfAllah.value = '';
         quranMemorization.value = '';
     }
 }
