@@ -157,7 +157,15 @@ if (!isset($user_type_id)) {
                                             <?php echo $this->lang->line('attendance'); ?>
                                             <?php echo $this->lang->line('date'); ?>
                                         </label>
-                                        <input  name="date" placeholder="" type="text" class="form-control date"  value="<?php echo set_value('date', date($this->customlib->getSchoolDateFormat())); ?>" readonly="readonly"/>
+
+                                           <?php  if(!isset($_SESSION['admin']['roles']['Teacher'])) { // ADMIN SUPER   ?>
+                                                    <input  name="date" placeholder="" type="text" class="form-control date"  value="<?php echo set_value('date', date($this->customlib->getSchoolDateFormat())); ?>"/>
+                                            <?php } else {
+                                          
+                                                ?>
+                                                    <input  name="date" placeholder="" type="text" class="form-control"  value="<?php echo set_value('date', date($this->customlib->getSchoolDateFormat())); ?>" readonly="readonly"/>
+                                            <?php } ?>
+                                     
                                             <!-- <input  name="date" placeholder="" type="text" class="form-control date"  value="<?php echo set_value('date', date($this->customlib->getSchoolDateFormat())); ?>"/> -->
                                         <span class="text-danger"><?php echo form_error('date'); ?></span>
                                     </div>
@@ -705,6 +713,16 @@ $(document).ready(function () {
     //     }
     // });
 });
+
+ $(document).ready(function(){
+        $('.date').datepicker({
+            format: 'dd.mm.yyyy',
+            autoclose: true,
+            todayHighlight: true
+        });
+    });
+
+
                 $(document).ready(function () {
             
                     $.extend($.fn.dataTable.defaults, {

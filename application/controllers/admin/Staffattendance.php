@@ -61,7 +61,7 @@ class Staffattendance extends Admin_Controller {
         $data['title'] = 'Staff Attendance List';
         $data['title_list'] = 'Staff Attendance List';
         $user_type = $this->staff_model->getStaffRole();
-
+       
         $data['classlist'] = $user_type;
       
         $data['class_id'] = "";
@@ -71,7 +71,7 @@ class Staffattendance extends Admin_Controller {
 
         $user_type_id = $this->input->post('user_id');
         $data["user_type_id"] = $user_type_id;
-
+     
 
 
         $date = $this->input->post('date');
