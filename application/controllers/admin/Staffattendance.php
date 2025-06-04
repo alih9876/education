@@ -56,8 +56,10 @@ class Staffattendance extends Admin_Controller {
             access_denied();
         }
       
-        $this->session->set_userdata('top_menu', 'HR');
+        $this->session->set_userdata('top_menu', 'Academics');
         $this->session->set_userdata('sub_menu', 'admin/staffattendance');
+        // $this->session->set_userdata('top_menu', 'Academics');
+        // $this->session->set_userdata('sub_menu', 'admin/teacher/assign_class_teacher');
         $data['title'] = 'Staff Attendance List';
         $data['title_list'] = 'Staff Attendance List';
         $user_type = $this->staff_model->getStaffRole();
@@ -137,6 +139,7 @@ class Staffattendance extends Admin_Controller {
                             }
                           }
                        
+                      
                         $ip_address = $this->input->ip_address();
                         if ($checkForUpdate != 0) {
                             $isEdit = 1;
@@ -288,7 +291,8 @@ class Staffattendance extends Admin_Controller {
             $this->load->view('layout/header', $data);
        
             $this->load->view('admin/staffattendance/staffattendancelist', $data);
-            $this->load->view('layout/footer', $data);
+            // $this->load->view('layout/footer', $data);
+            $this->load->view('layout/footer2', $data);
         }
     }
 

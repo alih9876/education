@@ -451,3 +451,43 @@ if ( ! function_exists('octal_permissions'))
 		return substr(sprintf('%o', $perms), -3);
 	}
 }
+
+
+
+if ( ! function_exists('checkCheckoutEntry'))
+{
+    function checkCheckoutEntry($staff_id, $date)
+    {
+        // Get the CI superobject so we can use $this->db, etc.
+        $ci =& get_instance();
+	
+        // Make sure the database library is loaded
+        if ( ! isset($ci->db))
+        {
+            $ci->load->database();
+        }
+
+        // Example: assume your “checkout” records are in a table called 'staff_attendance_checkout'
+        // with columns: id, staff_id, attendance_date, checkout_time, etc.
+        // Adjust table/column names to match your schema.
+
+        $ci->db
+            ->where('staff_id', $staff_id)
+            ->where('date', $date)
+			->where('staff_attendance_type_id', 7)
+			->where('checkout_entry', 1);
+        $query = $ci->db->get('staff_attendance');
+
+        if ($query->num_rows() > 0)
+        {
+            // Return the first row as an associative array (or object)
+            return $query->row_array();
+        }
+        else
+        {
+            return false;
+        }
+    }
+}
+
+

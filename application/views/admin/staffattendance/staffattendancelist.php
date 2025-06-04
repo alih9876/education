@@ -260,7 +260,7 @@ if (!isset($user_type_id)) {
                                         <table class="table table-hover table-striped example">
                                             <thead>
                                                 <tr>
-                                                    <th>#</th>
+                                                    <!-- <th>#</th> -->
                                                     <th><?php echo $this->lang->line('staff_id'); ?></th>
                                                     <th><?php echo $this->lang->line('name'); ?></th>
                                                     <th><?php echo $this->lang->line('role'); ?></th>
@@ -295,17 +295,16 @@ if (!isset($user_type_id)) {
                                                     $attendendence_ids = array();
                                                     ?>
                                                     <tr>
-                                                        <td>
+                                                     
                                                             <input type="hidden" name="student_session[]" value="<?php echo $value['staff_id']; ?>">
                                                             <?php 
                                                             if(!$is_checkout_row){
-                                                              
+                                                                    
                                                                     $attendendence_id = $value["id"];
                                                                  
                                                             }
                                                             else{
                                                            
-                                                               
                                                                 $attendendence_id = $value["id"];
                                                             }
                                                              
@@ -315,7 +314,13 @@ if (!isset($user_type_id)) {
                                                             <input  type="hidden" value="<?php echo $attendendence_id ?>"  name="attendendence_id<?php echo $value["staff_id"]; ?>">
                                                             <input type="hidden" name="attendance_ids[<?php echo $value['staff_id']; ?>][]" value="<?php echo $attendendence_id; ?>">
                                                           
-                                                        </td>
+                                                               <?php 
+                                                            if($is_checkout_row){
+                                                                continue;
+                                                            }
+                                                                ?>
+                                                        <!-- <td>
+                                                        </td> -->
                                                         <td>
                                                             <?php echo $value['employee_id']; ?>
                                                         </td>
@@ -338,7 +343,7 @@ if (!isset($user_type_id)) {
                                                                             if($value['attendance_date']){
                                                                                 $datetime2 = new DateTime($value['attendance_date'], new DateTimeZone('UTC'));
                                                                                 $datetime2->setTimezone(new DateTimeZone('Europe/London'));
-                                                                                $datatime2Admin = $datetime2->format('d-m-Y H:i:s');
+                                                                                $datatime2Admin = $datetime2->format('H:i:s');
                                                                             }
                                                                             else{
                                                                                 $datatime2Admin = null;
@@ -368,6 +373,23 @@ if (!isset($user_type_id)) {
                                                                                             <label for="attendencetype<?php echo $type['id'] ?>; ?>">
                                                                                                 <?php echo $type['type'].' - '.$datatime2Admin; ?>
                                                                                             </label>
+                                                                                            <?php
+                                                                                                $checkCheckout=checkCheckoutEntry($value['staff_id'], $value['date']);
+                                                                                            ?>
+                                                                                            <?php if($checkCheckout){
+                                                                                                if($checkCheckout['created_at']){
+                                                                                                    $datetime3 = new DateTime($checkCheckout['created_at'], new DateTimeZone('UTC'));
+                                                                                                    $datetime3->setTimezone(new DateTimeZone('Europe/London'));
+                                                                                                    $datatime3Admin = $datetime3->format('H:i:s');
+                                                                                                }
+                                                                                                else{
+                                                                                                    $datatime3Admin = null;
+                                                                                                }   
+                                                                                                ?>
+                                                                                                <label for="attendencetype7; ?>">
+                                                                                                <?php echo 'Checkout - '.$datatime3Admin; ?>
+                                                                                                </label>
+                                                                                            <?php } ?>
                                                                                         </div>
                                                                                         <?php
                                                                                         $count_edit_admin++;
@@ -442,7 +464,8 @@ if (!isset($user_type_id)) {
 
                                                             <?php } 
                                                             else {  // OLD RECORD
-                                                                if(isset($_SESSION['admin']['roles']['Teacher'])){  // TEACHER ?>
+                                                                if(isset($_SESSION['admin']['roles']['Teacher'])){ 
+                                                                     // TEACHER ?>
                                                                         <?php if ($is_checkout_row) { //IS CHECKOUT ROW ?>
                                                                             <div class="radio radio-info radio-inline">
                                                                                     <input 
@@ -624,7 +647,7 @@ if (!isset($user_type_id)) {
                                                                 if($value['attendance_date']){
                                                                     $datetime = new DateTime($value['attendance_date'], new DateTimeZone('UTC'));
                                                                     $datetime->setTimezone(new DateTimeZone('Europe/London'));
-                                                                    echo $datetime->format('d-m-Y H:i:s');
+                                                                    echo $datetime->format('H:i:s');
                                                                 }
                                                                 else{
                                                                     echo null;
@@ -725,16 +748,16 @@ $(document).ready(function () {
 
                 $(document).ready(function () {
             
-                    $.extend($.fn.dataTable.defaults, {
-                        searching: false,
-                        ordering: true,
-                        paging: false,
-                        retrieve: true,
-                        destroy: true,
-                        info: false
-                    });
-                    var table = $('.example').DataTable();
-                    table.buttons('.export').remove();
+                    // $.extend($.fn.dataTable.defaults, {
+                    //     searching: false,
+                    //     ordering: true,
+                    //     paging: false,
+                    //     retrieve: true,
+                    //     destroy: true,
+                    //     info: false
+                    // });
+                    // var table = $('.example').DataTable();
+                    // table.buttons('.export').remove();
                 });
             </script>       
     
@@ -829,10 +852,11 @@ $(document).ready(function () {
                         }
 
                         function init() {
-                            updateDisplay();
-                            if ($button.find('.state-icon').length == 0) {
-                                $button.prepend('<i class="state-icon ' + settings[$button.data('state')].icon + '"></i> ');
-                            }
+                          
+                            //   updateDisplay();
+                            // if ($button.find('.state-icon').length == 0) {
+                            //     $button.prepend('<i class="state-icon ' + settings[$button.data('state')].icon + '"></i> ');
+                            // }
                         }
                         init();
                     });

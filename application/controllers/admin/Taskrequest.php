@@ -124,7 +124,8 @@ class Taskrequest extends Admin_Controller {
         //     access_denied();
         // }
 
-        $this->session->set_userdata('top_menu', 'HR');
+        // $this->session->set_userdata('top_menu', 'HR');
+            $this->session->set_userdata('top_menu', 'Academics');
         $this->session->set_userdata('sub_menu', 'admin/taskmanagament/taskmanagament');
         //print_r($_POST); exit;
         $id=NULL;

@@ -202,13 +202,20 @@ class Stuattendence extends Admin_Controller {
                         );
                     } else {
                         if($this->input->post('attendencetype' . $value) == 1 || $this->input->post('attendencetype' . $value) == 3){
+                            if($this->input->post('early_leave')[$value]){
+                                $isEarlyLeave = $this->input->post('early_leave')[$value];
+                            }
+                            else{
+                                $isEarlyLeave = 0;
+                            }
                             $arr = array(
                                 'student_session_id' => $value,
                                 'attendence_type_id' => $this->input->post('attendencetype' . $value),
-                                'is_early_leave' => $this->input->post('early_leave')[$value],
+                                'is_early_leave' => $isEarlyLeave,
                                 'remark' => $this->input->post("remark" . $value),
                                 'date' => date('Y-m-d', $this->customlib->datetostrtotime($date))
                             );
+                          
                         }
                         else{
                             $arr = array(
