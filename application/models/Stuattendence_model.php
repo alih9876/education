@@ -355,7 +355,13 @@ class Stuattendence_model extends MY_Model
         public function searchAttendenceReport($class_id, $section_id, $date)
         {
 
-            $sql = "select student_sessions.attendence_id,students.firstname,student_sessions.date,student_sessions.remark,students.roll_no,students.admission_no,students.lastname,student_sessions.attendence_type_id,student_sessions.id as student_session_id, attendence_type.type as `att_type`,attendence_type.key_value as `key` from students ,(SELECT student_session.id,student_session.student_id ,IFNULL(student_attendences.date, 'xxx') as date,student_attendences.remark, IFNULL(student_attendences.id, 0) as attendence_id,student_attendences.attendence_type_id FROM `student_session` LEFT JOIN student_attendences ON student_attendences.student_session_id=student_session.id  and student_attendences.date=" . $this->db->escape($date) . " where  student_session.session_id=" . $this->db->escape($this->current_session) . " and student_session.class_id=" . $this->db->escape($class_id) . " and student_session.section_id=" . $this->db->escape($section_id) . ") as student_sessions   LEFT JOIN attendence_type ON attendence_type.id=student_sessions.attendence_type_id where student_sessions.student_id=students.id  and students.is_active = 'yes' ";
+            $sql = "select student_sessions.attendence_id,students.firstname,student_sessions.date,student_sessions.remark,students.roll_no,
+            students.admission_no,students.lastname,student_sessions.attendence_type_id,student_sessions.id as student_session_id,
+             attendence_type.type as `att_type`,attendence_type.key_value as `key` from students ,
+             (SELECT student_session.id,student_session.student_id ,IFNULL(student_attendences.date, 'xxx') as date,
+             student_attendences.remark, IFNULL(student_attendences.id, 0) as attendence_id,student_attendences.attendence_type_id FROM `student_session`
+              LEFT JOIN student_attendences ON student_attendences.student_session_id=student_session.id
+                and student_attendences.date=" . $this->db->escape($date) . " where  student_session.session_id=" . $this->db->escape($this->current_session) . " and student_session.class_id=" . $this->db->escape($class_id) . " and student_session.section_id=" . $this->db->escape($section_id) . ") as student_sessions   LEFT JOIN attendence_type ON attendence_type.id=student_sessions.attendence_type_id where student_sessions.student_id=students.id  and students.is_active = 'yes' ";
 
             $query = $this->db->query($sql);
             return $query->result_array();
@@ -363,14 +369,64 @@ class Stuattendence_model extends MY_Model
 
         public function searchAttendenceClassSectionPrepare($class_id, $section_id = null, $date)
         {
+
+       // 1) Escape all inputs
+    $escaped_date    = $this->db->escape($date);
+    $escaped_session = $this->db->escape($this->current_session);
+    $escaped_class   = $this->db->escape($class_id);
+
+    // 2) Build SQL
+    $sql = "
+        SELECT 
+            ss.id AS student_session_id,
+            IFNULL(sa.id, 0)                         AS attendence_id,
+            COALESCE(sa.attendence_type_id, 2)       AS attendence_type_id,
+            COALESCE(sa.remark, '')                 AS remarks,
+            TIME(sa.created_at)                      AS created_time,   -- only the time portion
+            s.firstname,
+            s.lastname,
+            s.admission_no,
+            s.roll_no,
+            COALESCE(sa.`date`, $escaped_date)       AS `date`
+        FROM `student_session` ss
+        JOIN `students` s 
+            ON s.id = ss.student_id
+        LEFT JOIN `student_attendences` sa 
+            ON sa.student_session_id = ss.id 
+           AND sa.`date` = $escaped_date
+        WHERE ss.session_id = $escaped_session
+          AND ss.class_id   = $escaped_class
+    ";
+
+    // 3) Only filter by section if one was provided
+    if ($section_id !== null && $section_id !== '') {
+        $escaped_section = $this->db->escape($section_id);
+        $sql .= "  AND ss.section_id = $escaped_section\n";
+    }
+
+    // 4) (Optional) order by roll_no
+    $sql .= " ORDER BY s.roll_no";
+
+    // 5) Run the query and return results
+    $query = $this->db->query($sql);
+    return $query->result_array();
+        }
+
+
+
+        public function searchAttendenceClassSectionPrepareBackUp($class_id, $section_id = null, $date)
+        {
             // $query = $this->db->query("select student_sessions.attendence_id,student_sessions.remark,students.firstname,students.admission_no,student_sessions.date,students.roll_no,students.lastname,student_sessions.attendence_type_id,student_sessions.id as student_session_id from students ,(SELECT student_session.id,student_session.student_id ,IFNULL(student_attendences.date, 'xxx') as date,student_attendences.remark,IFNULL(student_attendences.id, 0) as attendence_id,student_attendences.attendence_type_id FROM `student_session` RIGHT JOIN student_attendences ON student_attendences.student_session_id=student_session.id  and student_attendences.date=" . $this->db->escape($date) . " where  student_session.session_id=" . $this->db->escape($this->current_session) . " and student_session.class_id=" . $this->db->escape($class_id) . " and student_session.section_id=" . $this->db->escape($section_id) . ") as student_sessions where student_sessions.student_id=students.id ");
             $query = $this->db->query("select student_sessions.attendence_id,student_sessions.remark,students.firstname,students.admission_no,student_sessions.date,students.roll_no,students.lastname,student_sessions.attendence_type_id,student_sessions.id as student_session_id from students ,(SELECT student_session.id,student_session.student_id ,IFNULL(student_attendences.date, 'xxx') as date,student_attendences.remark,IFNULL(student_attendences.id, 0) as attendence_id,student_attendences.attendence_type_id
-             FROM `student_session` RIGHT JOIN student_attendences ON student_attendences.student_session_id=student_session.id
+             FROM `student_session`
+              RIGHT JOIN student_attendences ON student_attendences.student_session_id=student_session.id
                and student_attendences.date=" . $this->db->escape($date) . "
                 where  student_session.session_id=" . $this->db->escape($this->current_session) . "
                  and student_session.class_id=" . $this->db->escape($class_id) . ") as student_sessions where student_sessions.student_id=students.id ");
             return $query->result_array();
         }
+
+
 
         public function searchBAttendenceClassSectionPrepare($class_id, $section_id, $date)
         {

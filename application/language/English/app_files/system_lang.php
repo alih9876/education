@@ -2,6 +2,16 @@
 
 #Version 3.0.1
  
+$lang['work_days_settings'] = 'Work Days Settings';
+$lang['select_work_days'] = 'Select Work Days';
+$lang['monday'] = 'Monday';
+$lang['tuesday'] = 'Tuesday';
+$lang['wednesday'] = 'Wednesday';
+$lang['thursday'] = 'Thursday';
+$lang['friday'] = 'Friday';
+$lang['saturday'] = 'Saturday';
+$lang['sunday'] = 'Sunday';
+$lang['at_least_one_work_day_required'] = 'At least one work day must be selected';
 $lang['absent'] = 'Absent';
 $lang['absent_student'] = 'Absent Student';
 $lang['present_student'] = 'Present Student';

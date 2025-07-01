@@ -1,3 +1,4 @@
+
 <script src="<?php echo base_url(); ?>backend/dist/js/moment.min.js"></script>
 <footer class="main-footer">
     &copy;  <?php echo date('Y'); ?> 
@@ -230,11 +231,46 @@ if ($this->session->flashdata('success_msg')) {
         </form>
     </div>
 </div>
-
+ 
 
 <?php $this->load->view('layout/routine_update'); ?>
 
 <script type="text/javascript">
+
+
+// Helper function to convert day names to numbers (Monday=1, Sunday=0)
+function getDayNumbers(days) {
+    // Ensure days is an array - if not, convert it or return empty array
+    days = Array.isArray(days) ? days : [];
+    
+    var dayMap = {
+        'monday': 1,
+        'tuesday': 2,
+        'wednesday': 3,
+        'thursday': 4,
+        'friday': 5,
+        'saturday': 6,
+        'sunday': 0
+    };
+  
+    return days.map(function(day) {
+        // Safely convert to lowercase and get number
+        return dayMap[(day || '').toLowerCase()];
+    }).filter(function(num) {
+        // Remove any undefined values (from invalid day names)
+        return num !== undefined;
+    });
+}
+
+
+var dayNumbers = getDayNumbers(<?php echo $work_days; ?>);
+console.log(dayNumbers); 
+
+
+
+
+
+
 
     function savedata(eventData) {
         var base_url = '<?php echo base_url() ?>';
@@ -263,6 +299,10 @@ if (isset($title)) {
 }
 ?>";
 
+
+
+
+
     if (pagetitle == "Dashboard") {
 
         viewtitle = 'agendaWeek';
@@ -281,10 +321,23 @@ if (isset($title)) {
             right: 'month,agendaWeek,agendaDay',
             left: 'prev,next,today'
         },
+      
+
         defaultDate: today,
         defaultView: viewtitle,
+        firstDay: 1, // 🟢 This sets the week to start on Monday
         selectable: true,
         selectHelper: true,
+
+         // Add business hours configuration
+        businessHours: {
+            // days of week. an array of zero-based day of week integers (0=Sunday)
+            // daysOfWeek: work_days,
+            daysOfWeek: getDayNumbers(<?php echo $work_days; ?>), // Convert day names to numbers
+            startTime: '<?php echo isset($result->sch_start) ? $result->sch_start : "08:00"; ?>',
+            endTime: '<?php echo isset($result->sch_end) ? $result->sch_end : "16:00"; ?>'
+        },
+
         views: {
             month: {// name of view
                 titleFormat: 'MMMM YYYY'
@@ -314,6 +367,14 @@ if (isset($title)) {
             element.attr('title', event.title);
             element.attr('onclick', event.onclick);
             element.attr('data-toggle', 'tooltip');
+
+             // Add class for off days
+            // Check if event is on an off day (using Monday=1 numbering)
+            var eventDay = moment(event.start).isoWeekday(); // Returns 1-7 (Monday=1)
+            if (getDayNumbers(<?php echo $work_days; ?>).indexOf(eventDay) === -1) {
+                element.addClass('fc-off-day');
+            }
+
             if ((!event.url) && (event.event_type != 'task')) {
                 element.attr('title', event.title + '-' + event.description);
                 element.click(function () {
@@ -326,8 +387,17 @@ if (isset($title)) {
             if (!$.fullCalendar.moment(d).hasTime()) {
                 d += ' 05:30';
             }
+
+             // Check if clicked day is an off day
+               // Check if clicked day is an off day (Monday=1)
+            var clickedDay = date.isoWeekday(); // Returns 1-7 (Monday=1)
+            if (getDayNumbers(<?php echo $work_days; ?>).indexOf(clickedDay) === -1) {
+                alert("This is an off day. Events cannot be added on off days.");
+                return false;
+            }
+    
             //var vformat = (app_time_format == 24 ? app_date_format + ' H:i' : app_date_format + ' g:i A');
-<?php if ($this->rbac->hasPrivilege('calendar_to_do_list', 'can_add')) { ?>
+            <?php if ($this->rbac->hasPrivilege('calendar_to_do_list', 'can_add')) { ?>
 
 
                 $("#input-field").val('');
@@ -341,11 +411,14 @@ if (isset($title)) {
                 });
                 $('#newEventModal').modal('show');
 
-<?php } ?>
+            <?php } ?>
             return false;
         }
 
     });
+
+
+
 
     $(document).ready(function () {
         $("#date-field").daterangepicker({timePicker: true, timePickerIncrement: 5, locale: {

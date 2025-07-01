@@ -250,8 +250,10 @@ class User_model extends MY_Model {
 
     public function getStudentLoginDetails($student_id) {
 
+    
         $sql = "SELECT users.* FROM users WHERE id in (select students.parent_id from users INNER JOIN students on students.id =users.user_id WHERE users.user_id=" . $this->db->escape($student_id) . " AND users.role ='student') UNION select users.* from users INNER JOIN students on students.id =users.user_id WHERE users.user_id=" . $this->db->escape($student_id) . " AND users.role ='student'";
         $query = $this->db->query($sql);
+       
         return $query->result();
     }
 

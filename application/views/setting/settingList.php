@@ -434,7 +434,7 @@
                                 </div>
                             </div><!--./row-->
 
-                            <div class="row">
+                        <div class="row">
                                 <div class="col-md-12">
                                     <div class="settinghr"></div>
                                     <h4 class="session-head"><?php echo $this->lang->line('student_admission_no_auto_generation'); ?></h4>
@@ -851,6 +851,53 @@
                                     </div>
                                 </div>
                             </div><!-- /.box-body -->
+
+
+
+                            <div class="row">
+                            <div class="col-md-12">
+                                <div class="settinghr"></div>
+                                <h4 class="session-head"><?php echo 'Work Day Settings'; ?></h4>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="form-group row">
+                                    <label class="col-sm-3"><?php echo 'Select Work Days'; ?><small class="req"> *</small></label>
+                                    <div class="col-sm-9">
+                                        <?php 
+                                        // Get current work days and off days from database
+                                        $work_days = !empty($result->work_days) ? json_decode($result->work_days, true) : [];
+                                        $off_days = !empty($result->off_days) ? json_decode($result->off_days, true) : [];
+
+                                        $days = array(
+                                            'monday' => $this->lang->line('monday'),
+                                            'tuesday' => $this->lang->line('tuesday'),
+                                            'wednesday' => $this->lang->line('wednesday'),
+                                            'thursday' => $this->lang->line('thursday'),
+                                            'friday' => $this->lang->line('friday'),
+                                            'saturday' => $this->lang->line('saturday'),
+                                            'sunday' => $this->lang->line('sunday')
+                                        );
+
+                                        foreach ($days as $key => $day): 
+                                            $checked = (in_array($key, $work_days) || empty($work_days) && empty($off_days)) ? 'checked' : '';
+                                        ?>
+                                        <div class="checkbox-inline">
+                                            <label>
+                                                <input type="checkbox" name="work_days[]" value="<?php echo $key; ?>" <?php echo $checked; ?>>
+                                                <?php echo $day; ?>
+                                            </label>
+                                        </div>
+                                        <?php endforeach; ?>
+                                        <span class="text-danger work_days_error"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+
+
+
+
                             <div class="box-footer">
                                 <?php 
                                 if($this->rbac->hasPrivilege('general_settings','can_edit')){
@@ -1103,7 +1150,19 @@ $("#add_campus").on('click', function (e) {
 });
 
 $(".edit_setting").on('click', function (e) {
+    e.preventDefault();
     var $this = $(this);
+
+    // Validate work days selection
+    var workDaysChecked = $('input[name="work_days[]"]:checked').length;
+    if (workDaysChecked === 0) {
+        $('.work_days_error').text('<?php echo $this->lang->line('at_least_one_work_day_required'); ?>');
+        return false;
+    } else {
+        $('.work_days_error').text('');
+    }
+
+
     $this.button('loading');
     $.ajax({
         url: '<?php echo site_url("schsettings/ajax_schedit") ?>',

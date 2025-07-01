@@ -163,8 +163,7 @@
                                                 
                                                 <?php
                                                 foreach ($attendencetypeslist as $key => $value) {
-                                                 //   echo "<pre>";
-                                                   // print_r($value);
+                                          
                                                     if (strip_tags($value["key_value"]) != "E") {
                                                         ?>
                                                         <th colspan="" ><br/><span data-toggle="tooltip" title="<?php echo "Total " . $value["type"]; ?>"><?php echo strip_tags($value["key_value"]); ?>
@@ -209,7 +208,8 @@
                                                     <td colspan="32" class="text-danger text-center"><?php echo $this->lang->line('no_record_found'); ?></td>
                                                 </tr>
                                                 <?php
-                                            } else {
+                                            } 
+                                            else {
                                                 $row_count = 1;
                                                 $i = 0;
                                                 //echo "<pre>";
@@ -223,16 +223,20 @@
                                                             <span data-toggle="popover" class="detail_popover" data-original-title="" title=""><a href="#" style="color:#333"><?php echo $student_value['firstname'] . " " . $student_value['lastname']; ?></a></span>
                                                             <div class="fee_detail_popover" style="display: none"><?php echo "Admission No: " . $student_value['admission_no']; ?></div> 
                                                         </th>
+
                                                         <th><?php
                                                             $total_present = ($monthAttendance[$i][$student_value['student_session_id']]['present'] + $monthAttendance[$i][$student_value['student_session_id']]['late_with_excuse'] + $monthAttendance[$i][$student_value['student_session_id']]['half_day'] + $monthAttendance[$i][$student_value['student_session_id']]['late']);
                                                             $month_number = date("m", strtotime($month_selected));
                                                             $num_of_days = cal_days_in_month(CAL_GREGORIAN, $month_number, date("Y"));
-                                                            $total_school_days = $monthAttendance[$i][$student_value['student_session_id']]['present'] + $monthAttendance[$i][$student_value['student_session_id']]['late_with_excuse'] + $monthAttendance[$i][$student_value['student_session_id']]['late'] + $monthAttendance[$i][$student_value['student_session_id']]['half_day'] + $monthAttendance[$i][$student_value['student_session_id']]['absent'];
+                                                            // $total_school_days = $monthAttendance[$i][$student_value['student_session_id']]['present'] + $monthAttendance[$i][$student_value['student_session_id']]['late_with_excuse'] + $monthAttendance[$i][$student_value['student_session_id']]['late'] + $monthAttendance[$i][$student_value['student_session_id']]['half_day'] + $monthAttendance[$i][$student_value['student_session_id']]['absent'];
+                                                            
+                                                            $holidays = 0; // You need to fetch actual holidays count for this month
+                                                            $total_school_days = $num_of_days - $holidays;
+                                                         
                                                             if ($total_school_days == 0) {
                                                                 $percentage = -1;
                                                                 $print_percentage = "-";
                                                             } else {
-
                                                                 $percentage = ($total_present / $total_school_days) * 100;
                                                                 $print_percentage = round($percentage, 0);
                                                             }

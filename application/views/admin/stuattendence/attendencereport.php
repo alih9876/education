@@ -183,6 +183,7 @@
                                                 <th><?php echo $this->lang->line('admission_no'); ?></th>
                                                 <th><?php echo $this->lang->line('roll_no'); ?></th>
                                                 <th><?php echo $this->lang->line('name'); ?></th>
+                                                <th><?php echo $this->lang->line('Time'); ?></th>
                                                 <th class="text-right"><?php echo $this->lang->line('attendance'); ?></th>
                                             </tr>
                                         </thead>
@@ -203,6 +204,7 @@
                                                     <td>
                                                         <?php echo $value['firstname'] . " " . $value['lastname']; ?>
                                                     </td>
+                                                    <td>     <?php echo $value['created_time']; ?>   </td>
                                                     <td class="pull-right">
                                                         <?php
                                                         $c = 1;

@@ -483,6 +483,7 @@ function attendencereport() {
         $attendencetypes = $this->attendencetype_model->get();
         $data['attendencetypeslist'] = $attendencetypes;
         $resultlist = $this->stuattendence_model->searchAttendenceClassSectionPrepare($class, $section, date('Y-m-d', $this->customlib->datetostrtotime($date)));
+    
         $data['resultlist'] = $resultlist;
         $this->load->view('layout/header', $data);
         $this->load->view('admin/stuattendence/attendencereport', $data);
@@ -591,13 +592,21 @@ function classattendencereport() {
                 $date = $year . "-" . $month;
                 $newdate = date('Y-m-d', strtotime($date));
                 $monthAttendance[] = $this->monthAttendance($newdate, 1, $result_v['student_session_id']);
+             
             }
+          
             $data['monthAttendance'] = $monthAttendance;
 
             $data['resultlist'] = $date_result;
             $data['attendence_array'] = $attendence_array;
             $data['student_array'] = $student_result;
             
+          
+            if(!empty($data['student_array'])){
+                foreach ($data['student_array'] as $key => $value) {
+                
+                }
+            }
             $this->load->view('layout/header', $data);
             $this->load->view('admin/stuattendence/classattendencereport', $data);
             $this->load->view('layout/footer', $data);

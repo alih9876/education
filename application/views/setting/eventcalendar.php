@@ -350,7 +350,7 @@
 
                             }
                         });
-                    }
+    }
 
 
 
@@ -359,6 +359,27 @@
                         $("#addtodo_form").on('submit', (function (e) {
 
                             e.preventDefault();
+                             // Check if it's an off day
+                              // Get selected date from form
+                            var selectedDateStr = $("#task-date").val(); // Assuming this is your date input field
+                            var dateFormat = 'MM/DD/YYYY hh:mm a'; // Match your datepicker format
+
+                            // Convert to moment object
+                            var selectedDate = moment(selectedDateStr, dateFormat);
+
+                            // Get day of week (0=Sunday, 1=Monday, etc.)
+                            var dayOfWeek = selectedDate.day();
+
+
+                             // Get work days (convert names to numbers)
+                            var workDayNumbers = getDayNumbers(<?php echo $work_days ?? ["monday"]; ?>);
+
+                            // Check if selected day is an off day
+                            if (workDayNumbers.indexOf(dayOfWeek) === -1) {
+                                errorMsg("This is an off day. Tasks cannot be added on off days.");
+                                return false;
+                            }
+                       
                             $.ajax({
                                 url: "<?php echo site_url("admin/calendar/addtodo") ?>",
                                 type: "POST",

@@ -82,6 +82,12 @@ class Schsettings extends Admin_Controller
         $data['campuses'] = $this->getCampuses();
         // print_r($data['campuses']);exit;
 
+
+         $settingInfo=$this->setting_model->getSetting();
+     
+   
+
+      
         $this->load->view('layout/header', $data);
         $this->load->view('setting/settingList', $data);
         $this->load->view('layout/footer', $data);
@@ -338,6 +344,10 @@ class Schsettings extends Admin_Controller
         } else {
             $setting_result = $this->setting_model->getSetting();
  
+            // In your controller's save function
+          
+
+
             $data = array(
                 'id'                        => $this->input->post('sch_id'),
                 'attendence_type'           => $this->input->post('attendence_type'),
@@ -381,6 +391,22 @@ class Schsettings extends Admin_Controller
                 'app_secondary_color_code'  => $this->input->post('app_secondary_color_code'),
                 'mobile_api_url'            => $this->input->post('mobile_api_url')
             );
+
+
+            $work_days = $this->input->post('work_days');
+            $all_days = array('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday');
+
+            if (!empty($work_days)) {
+                $data['work_days'] = json_encode($work_days);
+                $off_days = array_diff($all_days, $work_days);
+                $data['off_days'] = json_encode(array_values($off_days));
+            } else {
+                // Default to all days as work days if none selected (though validation should prevent this)
+                $data['work_days'] = json_encode($all_days);
+                $data['off_days'] = json_encode(array());
+            }
+
+
             $session_result=$this->session_model->get($this->input->post('sch_session_id'));
           // echo "<pre>"; print_r($session_result); echo "<pre>";die;
             $session=array(

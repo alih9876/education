@@ -61,6 +61,24 @@
 	<link rel="stylesheet" href="<?php echo base_url() ?>backend/fullcalendar/dist/fullcalendar.print.min.css" media="print">
 
 
+	<style>
+
+		.fc-off-day {
+    	background-color:rgb(21, 79, 214);
+    	color:blue;
+		}
+		
+		.fc-day-header.fc-off-day {
+		    color: #ccc;
+		    font-weight: normal;
+		}
+		
+		.fc-business-container {
+		    background-color: #f0f7ff;
+		}
+
+
+	</style>
 	
 
 		<!-- WIRIS script -->

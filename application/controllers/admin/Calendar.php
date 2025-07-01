@@ -50,6 +50,14 @@ class Calendar extends Admin_Controller
         $tasklist         = $this->calendar_model->getTask(10, $this->uri->segment(4), $userdata["id"], $userdata["role_id"]);
         $data["tasklist"] = $tasklist;
         $data["title"]    = "Event Calendar";
+
+         $settingInfo=$this->setting_model->getSetting();
+             // In your controller method that loads the calendar
+        $data['work_days'] = $settingInfo->work_days ? 
+                     $settingInfo->work_days : 
+                     ["monday"]; // Default to Mon if not set
+
+   
         $this->load->view("layout/header.php");
         $this->load->view("setting/eventcalendar.php", $data);
         $this->load->view("layout/footer.php");
