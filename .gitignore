@@ -2,3 +2,8 @@
 application/config/database.php
 application/config/config.php
 .htaccess
+docker
+compose.dev.yaml
+compose.prod.yaml
+.dockerignore
+node_modules
