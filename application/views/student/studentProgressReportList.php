@@ -12,217 +12,249 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 </style>
 
 <div class="content-wrapper" style="min-height: 946px;">  
+<div style="flex: 1; margin-left: 10px; display: flex; align-items: center; justify-content: space-between;">
+        <a href="http://localhost/student/search" style="background-color: #6c757d; padding: 5px 10px; color: white; text-decoration: none; font-size: 14px; border-radius: 4px; display: inline-flex; align-items: center;" data-toggle="tooltip" title="Search Student">
+            <i class="fa fa-arrow-left" style="margin-right: 5px;"></i> Back
+        </a>
+        <div align="right" style="margin-right: 10px;">
+    <?php
+    if ($this->rbac->hasPrivilege('student_progress_report', 'can_add')) {
+    ?>
+        <a href="<?php echo base_url(); ?>student/progress_create/<?php echo $student_id; ?>/<?php echo $student_session_id; ?>" class="btn btn-primary" data-toggle="tooltip" title="<?php echo $this->lang->line('add'); ?>">
+            Add Progress Report
+        </a>
+    <?php } ?>
+    
+    <!-- Print Button -->
+    <button onclick="printContent()" class="btn btn-info" data-toggle="tooltip" title="Print Report">
+        <i class="fa fa-print"></i> Print Report
+    </button>
+</div>
+    </div>
+   
     <section class="content-header">
         <h1>
             <i class="fa fa-user-plus"></i> <?php echo $this->lang->line('student_information'); ?> <small><?php echo $this->lang->line('student1'); ?></small></h1>
         </section>
+
+        <h3 class="box-title" style="margin-left: 10px;"></i>Student Progress Report List</h3>
+       
+
         <!-- Main content -->
-        <section class="content">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="box box-primary">
-                        <div class="box-header with-border">
-                            <h3 class="box-title"><i class="fa fa-search"></i>Student Progress Report List</h3>
-                        </div>
-                        <div class="box-body flash_message">
-                            <?php if ($this->session->flashdata('msg')) { ?> <div class="alert alert-success">  <?php echo $this->session->flashdata('msg') ?> </div> <?php } ?>
-                        </div>
-                        
+        <section class="content" id="printable">
+            
+        <div class="row">
+
+            <div class="col-md-3"> 
+
+                <div class="box box-primary"  >
+               
+                    <div class="box-body box-profile">
+
+                        <ul class="list-group list-group-unbordered">
                         <?php
-                        // if (isset($resultlist)) {
-                            ?>
-                            <div class="nav-tabs-custom border0 navnoshadow">
-                              <div class="box-header ptbnull"></div>  
-                              <ul class="nav nav-tabs">
-                                <li class="active"><a href="#tab_1" data-toggle="tab" aria-expanded="true"><i class="fa fa-list"></i> <?php echo $this->lang->line('list'); ?>  <?php echo $this->lang->line('view'); ?></a></li>
-                            </ul>
-                            <div class="tab-content">
-                                <div align="right">
+                            if (!empty($progress_reports)) {
+                                // Get the first user's name (assuming it's the same across the reports)
+                                $first_user_name = $progress_reports[0]['user_name'];
+                                $first_user_email = $progress_reports[0]['user_email'];
+                                $first_user_teacher_name = $progress_reports[0]['teacher_name'];
+                                ?>
+                                <!-- Display student information -->
+                                <li class="list-group-item listnoback">
+                                    <b><?php echo $this->lang->line('Student Name'); ?></b>
+                                    <a class="pull-right text-aqua"><?php echo $student_info['firstname'] . ' ' . $student_info['lastname']; ?></a>
+                                </li>
+                                <li class="list-group-item listnoback">
+                                    <b><?php echo $this->lang->line('Class'); ?></b>
+                                    <a class="pull-right text-aqua"><?php echo $student_info['class'] . ' (' . $student_info['section'] . ')'; ?></a>
+                                </li>
+                                <li class="list-group-item listnoback">
+                                    <b><?php echo $this->lang->line('Parent Name'); ?></b>
+                                    <a class="pull-right text-aqua"><?php echo $first_user_name; ?></a>
+                                </li>
+                                <li class="list-group-item listnoback">
+                            <b><?php echo $this->lang->line('Parent Email'); ?></b>
+                            <a class="pull-right text-aqua"><?php echo $first_user_email; ?></a>
+                        </li>
+                        <li class="list-group-item listnoback">
+                            <b><?php echo $this->lang->line('Teacher Name'); ?></b>
+                            <a class="pull-right text-aqua"><?php echo $first_user_teacher_name; ?></a>
+                        </li>
                                 <?php
-                                    if ($this->rbac->hasPrivilege('student_progress_report', 'can_add')) {
-                                        ?>
-                            <a href="<?php echo base_url(); ?>student/progress_create/<?php echo $student_id; ?>/<?php echo $student_session_id; ?>" class="btn btn-primary"  data-toggle="tooltip" title="<?php echo $this->lang->line('add'); ?>" >
-                                    Add Progress Report   
-                                    </a>
-                                    <?php } ?>
-                                    </div>
-                                <div class="download_label"><?php echo $title; ?></div>
-                                <div class="tab-pane active table-responsive no-padding" id="tab_1">
-                                    <table class="table table-striped table-bordered table-hover example" cellspacing="0" width="100%">
-                                    <thead>
-                                            <tr>
-                                                
-                                                <th><?php echo $this->lang->line('SR No. '); ?></th>
-                                                <th><?php echo $this->lang->line('Parent Name'); ?></th>
-                                                
-                                                <th><?php echo $this->lang->line('Parent Email'); ?></th>
-                                                <!-- <th><?php //echo $this->lang->line('class'); ?></th> -->
-                                                <th><?php echo $this->lang->line('Teacher Name'); ?></th>
-                                                <!-- <th><?php echo $this->lang->line('Progress'); ?></th> -->
-                                                <th><?php echo $this->lang->line('Date'); ?></th>
-                                                <th><?php echo $this->lang->line('Month/Year'); ?></th>
-                                                <th><?php echo $this->lang->line('Progress In'); ?></th>
-                                                <th><?php echo $this->lang->line('Lesson Number'); ?></th>
-                                                <th><?php echo $this->lang->line('Nazra'); ?></th>
-                                                <th><?php echo $this->lang->line('Ayat Number'); ?></th>
-                                                <th><?php echo $this->lang->line('Quran Memorization'); ?></th>
-                                                <th><?php echo $this->lang->line('Islamic Studies'); ?></th>
-                                                <th><?php echo $this->lang->line('Names Of Allah'); ?></th>
-                                                <th><?php echo $this->lang->line('Hadith'); ?></th>
-                                                
-                                                
-                                                
-                                                
-                                               
-                                             
-                                            
+                            }
+                        ?>
+                       
+                       
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-9">
 
-                                        <th class="text-right"><?php echo $this->lang->line('action'); ?></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <?php
-                                    if (empty($progress_reports)) {
-                                        ?>
-                                        
-                                        <?php
-                                    } else {
-                                        $count = 0;
-                                        foreach ($progress_reports as $report) {
-                                            ?>
-                                            <tr>
-                                                
-                                                <td><?php echo ++$count; ?></td>
-                                                <td>
-                                                 <?php echo $report['user_name'];?>                                 
-                                             </td>
-                                             <td>
-                                                 <?php echo $report['user_email'];?>                                 
-                                             </td>
-                                        <!-- <td><?php //echo $student['class'] . "(" . $student['section'] . ")" ?></td> -->
-                                        <td>
-                                                 <?php echo $report['teacher_name'];?>                                 
-                                             </td>
-                                             <!-- <td>
-                                                 <?php echo $report['progress'];?>                                 
-                                             </td> -->
-                                               <td>
-                                              
-                                                 <?php echo date('d-m-Y',strtotime($report['date']));?>    
-                                                </td>
+                <div class="nav-tabs-custom theme-shadow">
+                 
+                    <div class="tab-content">
+                    <?php
+if (empty($progress_reports)) {
+    // No reports, nothing to show
+} else {
+    $count = 0;
+    $shown_progress = []; // Array to store shown progress values (Quran or Qaida)
+    $tabs = [];
+    $tab_contents = [];
 
-                                             <td>
-                                                 <!-- <?php    echo date($this->customlib->getSchoolDateFormat(), $this->customlib->dateyyyymmddTodateformat($report['date']));?>                                  -->
-                                                 <?php echo $report['month_year'];?>    
-                                                </td>
-                                   
-                               
-                                                <td>
-                                                    <?php
-                                                        if($report['progress_in'] == 1){
-                                                            echo 'Quran';
-                                                        }
-                                                        else{
-                                                            echo 'Qaida';
-                                                        }
-                                                    ?>
-                                                </td>
+    // Group reports by progress type (Quran or Qaida)
+    foreach ($progress_reports as $index => $report) {
+        $progress_type = ($report['progress_in'] == 1) ? 'Quran' : 'Qaida';
+        
+        // Check if the progress type is already shown in the tabs
+        if (!in_array($progress_type, $shown_progress)) {
+            $tabs[] = $progress_type; // Add the new tab (Quran or Qaida) to tabs
+            $shown_progress[] = $progress_type;
+        }
 
+        // Store the report for each type to display in the corresponding tab
+        $tab_contents[$progress_type][] = $report;
+    }
 
-                                                <td>
-                                                     <?php echo $report['lesson_number'];?>    
-                                                </td>
+    // Generate tabs
+    echo '<ul class="nav nav-tabs">';
+    foreach ($tabs as $index => $tab) {
+        $active_class = ($index === 0) ? 'active' : ''; // Set the first tab as active
+        echo "<li class='{$active_class}'>
+                <a href='#tab{$tab}' data-toggle='tab' aria-expanded='true'>{$tab}</a>
+              </li>";
+    }
+    echo '</ul>';
 
-                                                 <td>
-                                                     <?php echo $report['surat_name'];?>    
-                                                </td>
+    // Generate tab contents
+    echo '<div class="tab-content">';
+    foreach ($tabs as $index => $tab) {
+        $active_class = ($index === 0) ? 'active' : ''; // Set the first tab content as active
+        echo "<div class='tab-pane {$active_class}' id='tab{$tab}'>
+                <div class='tshadow mb25 bozero'>
+                    <div class='table-responsive around10 pt0'>
+                        <table class='table table-hover table-striped tmb0'>
+                            <tbody>";
 
-                                                <td>
-                                                     <?php echo $report['ayat_number'];?>    
-                                                </td>
+        // Loop through each report in this tab and display its details
+        foreach ($tab_contents[$tab] as $report) {
+            // Display different data based on the tab type (Quran or Qaida)
+            if ($tab == 'Quran') {
+                // Data for Quran tab
+                echo "
+                  <tr>
+                    <td><strong>Date:</strong></td>
+                    <td>" . date('d-m-Y', strtotime($report['date'])) . "</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Nazra:</strong></td>
+                    <td>{$report['surat_name']}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ayat Number:</strong></td>
+                    <td>{$report['ayat_number']}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Quran Memorization:</strong></td>
+                    <td>{$report['quran_memorization']}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Islamic Studies:</strong></td>
+                    <td>{$report['islamic_studies']}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Names of Allah:</strong></td>
+                    <td>{$report['names_of_Allah']}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hadith:</strong></td>
+                    <td>{$report['hadith']}</td>
+                  </tr>";
+            } elseif ($tab == 'Qaida') {
+                // Data for Qaida tab
+                echo "
+                  <tr>
+                    <td><strong>Date:</strong></td>
+                    <td>" . date('d-m-Y', strtotime($report['date'])) . "</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Lesson Number:</strong></td>
+                    <td>{$report['lesson_number']}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hadith:</strong></td>
+                    <td>{$report['hadith']}</td>
+                  </tr>";
+            }
 
+            // Action buttons (View, Edit, Delete) at the end of each report
+            ?>
+            <tr>
+                <td>
+                    <strong>Action:</strong>
+                </td>
+                <td>
+                    <?php
+                    // View button (if the user has permission)
+                    if ($this->rbac->hasPrivilege('student_progress_report', 'can_view')) {
+                        ?>
+                        <a href="<?php echo base_url(); ?>student/progress_view/<?php echo $report['id']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('show'); ?>">
+                            <i class="fa fa-eye"></i>
+                        </a>
+                    <?php } ?>
 
-                                                <td>
-                                                     <?php echo $report['quran_memorization'];?>    
-                                                </td>
-                                                
-                                                <td>
-                                                     <?php echo $report['islamic_studies'];?>    
-                                                </td>
+                    <?php
+                    // Edit button (if the user has permission)
+                    if ($this->rbac->hasPrivilege('student_progress_report', 'can_edit')) {
+                        ?>
+                        <a href="<?php echo base_url(); ?>student/progress_edit/<?php echo $report['id']; ?>/<?php echo $report['student_id']; ?>/<?php echo $report['student_session_id']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
+                            <i class="fa fa-pencil"></i>
+                        </a>
+                    <?php } ?>
 
+                    <?php
+                    // Delete button (if the user has permission)
+                    if ($this->rbac->hasPrivilege('student_progress_report', 'can_delete')) {
+                        ?>
+                        <a data-placement="left" href="<?php echo base_url(); ?>student/progress_delete/<?php echo $report['id']; ?>/<?php echo $report['student_id']; ?>/<?php echo $report['student_session_id']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm'); ?>');">
+                            <i class="fa fa-remove"></i>
+                        </a>
+                    <?php } ?>
+                </td>
+            </tr>
+            <?php
+             echo "<tr><td colspan='2'></td></tr>";
 
-                                                <td>
-                                                     <?php echo $report['names_of_Allah'];?>    
-                                                </td>
+        }
+        
 
-                                                <td>
-                                                     <?php echo $report['hadith'];?>    
-                                                </td>
-
-                                              
-
-
-                                             
-                                              
-                                              
-                                <td class="pull-right">
-                                <?php
-                                    if ($this->rbac->hasPrivilege('student_progress_report', 'can_view')) {
-                                        ?>
-                                    <a href="<?php echo base_url(); ?>student/progress_view/<?php echo $report['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('show'); ?>" >
-                                        <i class="fa fa-eye"></i>
-                                    </a>
-                                    <?php } ?>
-                                    <?php
-                                    if ($this->rbac->hasPrivilege('student_progress_report', 'can_edit')) {
-                                        ?>
-                                        <a href="<?php echo base_url(); ?>student/progress_edit/<?php echo $report['id'] ?>/<?php echo $report['student_id'] ?>/<?php echo $report['student_session_id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">
-                                            <i class="fa fa-pencil"></i>
-                                        </a>
-                                        <?php
-                                    } ?>
-
-
-<?php
-                                    if ($this->rbac->hasPrivilege('student_progress_report', 'can_delete')) {
-                                        ?>
-                                         <a data-placement="left" href="<?php echo base_url(); ?>student/progress_delete/<?php echo $report['id'] ?>/<?php echo $report['student_id'] ?>/<?php echo $report['student_session_id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('delete'); ?>" onclick="return confirm('<?php echo $this->lang->line('delete_confirm') ?>');">
-                                                    <i class="fa fa-remove"></i>
-                                                </a>
-
-                                       
-                                        <?php
-                                    } ?>
-
-
-                                    <!-- if ($this->rbac->hasPrivilege('collect_fees', 'can_add')) {
-                                        ?>
-                                        <a href="<?php echo base_url(); ?>studentfee/addfee/<?php echo $student['student_session_id'] ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" data-original-title="<?php echo $this->lang->line('add_fees'); ?>">
-                                            <span ><?php echo $currency_symbol; ?></span>
-                                        </a>
-                                    <?php// } ?> -->
-                                </td>
-                            </tr>
-                            <?php
-                            $count++;
-                        }
-                    }
-                    ?>
-                </tbody>
-            </table>
-        </div>                                                                      
-        </div>                                                         
-    </div>
-</div><!--./box box-primary -->   
-<?php
-// }
+        echo "    </tbody>
+                    </table>
+                </div>
+            </div>
+          </div>";  // End of tab content div
+    }
+    echo '</div>';  // End of tab-content div
+}
 ?>
-</div>  
-</div> 
-</section>
+
+                    </div>
+                </div>
+            </div>
+    </section>
+      
 </div>
 <script type="text/javascript">
+    
+    function printContent() {
+        var printContents = document.getElementById('printable').innerHTML;
+        var originalContents = document.body.innerHTML;
 
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+    }
  
     function getSectionByClass(class_id, section_id) {
         if (class_id != "" && section_id != "") {

@@ -504,6 +504,11 @@ class Student extends Admin_Controller
         $data['progress_reports']         =  $progress_reports;
         $data['student_id']         =  $student_id;
         $data['student_session_id']         =  $student_session_id;
+        
+        // Get student information including class and section
+        $student_info = $this->student_model->get($student_id);
+        $data['student_info'] = $student_info;
+        
         $this->load->view('layout/header', $data);
         $this->load->view('student/studentProgressReportList', $data);
         $this->load->view('layout/footer', $data);
