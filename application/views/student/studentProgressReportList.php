@@ -143,6 +143,7 @@ if (empty($progress_reports)) {
             if ($tab == 'Quran') {
                 // Data for Quran tab
                 echo "
+              
                   <tr>
                     <td><strong>Date:</strong></td>
                     <td>" . date('d-m-Y', strtotime($report['date'])) . "</td>
@@ -170,10 +171,17 @@ if (empty($progress_reports)) {
                   <tr>
                     <td><strong>Hadith:</strong></td>
                     <td>{$report['hadith']}</td>
-                  </tr>";
-            } elseif ($tab == 'Qaida') {
+                  </tr>
+                  
+                  "
+                  
+                  ;
+            } 
+            elseif ($tab == 'Qaida') {
                 // Data for Qaida tab
                 echo "
+                
+
                   <tr>
                     <td><strong>Date:</strong></td>
                     <td>" . date('d-m-Y', strtotime($report['date'])) . "</td>
@@ -185,9 +193,12 @@ if (empty($progress_reports)) {
                   <tr>
                     <td><strong>Hadith:</strong></td>
                     <td>{$report['hadith']}</td>
-                  </tr>";
+                  </tr>
+                  
+                  ";
             }
 
+         
             // Action buttons (View, Edit, Delete) at the end of each report
             ?>
             <tr>
@@ -195,14 +206,7 @@ if (empty($progress_reports)) {
                     <strong>Action:</strong>
                 </td>
                 <td>
-                    <?php
-                    // View button (if the user has permission)
-                    if ($this->rbac->hasPrivilege('student_progress_report', 'can_view')) {
-                        ?>
-                        <a href="<?php echo base_url(); ?>student/progress_view/<?php echo $report['id']; ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('show'); ?>">
-                            <i class="fa fa-eye"></i>
-                        </a>
-                    <?php } ?>
+                  
 
                     <?php
                     // Edit button (if the user has permission)
@@ -224,12 +228,13 @@ if (empty($progress_reports)) {
                 </td>
             </tr>
             <?php
-             echo "<tr><td colspan='2'></td></tr>";
-
+            echo "<tr><td colspan='2'><br><hr class='custom-hr'></td></tr>";
+        
         }
         
 
-        echo "    </tbody>
+        echo "    
+        </tbody>
                     </table>
                 </div>
             </div>

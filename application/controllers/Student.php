@@ -741,6 +741,10 @@ class Student extends Admin_Controller
         $progress_report               = $this->student_model->getStudentProgressReportInfo($id);
         $data['progress_report']         =  $progress_report;
     
+        $student_info = $this->student_model->get($progress_report['student_id']);
+        $data['student_info'] = $student_info;
+
+   
         $this->load->view('layout/header', $data);
         $this->load->view('student/studentProgressReportView', $data);
         $this->load->view('layout/footer', $data);

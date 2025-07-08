@@ -75,6 +75,18 @@
                                                 </div>
                                             </div>
                                         </div>
+
+                                         <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="exampleInputEmail1"><?php echo "Class:"; ?></label><small class="req"> </small>
+                                                    <input id="class" name="class" placeholder="" type="text" class="form-control"  value="<?php echo $student_info['class'] .' ('.$student_info['section'].')';  ?>" readonly />
+                                                    <span class="text-danger"><?php echo form_error('class'); ?></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
                                         <div class="row">
                                             <div class="col-md-3">
                                                 <div class="form-group">
