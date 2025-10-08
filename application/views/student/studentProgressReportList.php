@@ -77,7 +77,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                             <a class="pull-right text-aqua"><?php echo $first_user_email; ?></a>
                         </li>
                         <li class="list-group-item listnoback">
-                            <b><?php echo $this->lang->line('Teacher Name'); ?></b>
+                            <b><?php echo $this->lang->line('Edit By'); ?></b>
                             <a class="pull-right text-aqua"><?php echo $first_user_teacher_name; ?></a>
                         </li>
                                 <?php
@@ -172,6 +172,10 @@ if (empty($progress_reports)) {
                     <td><strong>Hadith:</strong></td>
                     <td>{$report['hadith']}</td>
                   </tr>
+                    <tr>
+                        <td><strong>Edit By:</strong></td>
+                        <td>{$report['teacher_name']}</td>
+                    </tr>
                   
                   "
                   
@@ -194,6 +198,10 @@ if (empty($progress_reports)) {
                     <td><strong>Hadith:</strong></td>
                     <td>{$report['hadith']}</td>
                   </tr>
+                    <tr>
+                        <td><strong>Edit By:</strong></td>
+                        <td>{$report['teacher_name']}</td>
+                    </tr>
                   
                   ";
             }

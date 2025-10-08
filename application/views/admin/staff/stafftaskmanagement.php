@@ -77,7 +77,8 @@
                                                                 <a data-placement="left" href="#editleave" onclick="editRecord('<?php echo $value["id"] ?>')" role="button" class="btn btn-default btn-xs" data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>" ><i class="fa fa-pencil"></i></a>
                                                             <?php //} ?>                             
                                                         <?php //} ?>
-                                                        <a data-placement="left" href="http://localhost/education/admin/taskrequest/taskdelete/<?php echo $value["id"] ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" onclick="return confirm('Delete Confirm?')" ;="" data-original-title="Delete">
+                                                       
+                                                        <a data-placement="left" href=" <?php echo site_url('admin/taskrequest/taskdelete/') ?><?php echo $value["id"] ?>" class="btn btn-default btn-xs" data-toggle="tooltip" title="" onclick="return confirm('Delete Confirm?')" ;="" data-original-title="Delete">
                                                             <i class="fa fa-remove"></i>
                                                         </a>
                                                     </td>

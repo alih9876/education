@@ -176,7 +176,7 @@ $surah_list = [
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                 <input id="teacher_id" name="teacher_id" placeholder="" type="hidden" class="form-control"  value="<?php echo $teacher_id; ?>"/>
-                                                    <label for="exampleInputEmail1"><?php echo "Teacher Name:"; ?></label><small class="req"> </small>
+                                                    <label for="exampleInputEmail1"><?php echo "Edit By:"; ?></label><small class="req"> </small>
                                                     <input id="teacher_name" name="teacher_name" placeholder="" type="text" class="form-control"  value="<?php echo $teacher_name; ?>" readonly />
                                                     <span class="text-danger"><?php echo form_error('student_name'); ?></span>
                                                     <!-- <select  id="teacher_id" name="teacher_id" class="form-control" required>
