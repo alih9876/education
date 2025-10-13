@@ -97,7 +97,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
 
                             <div class="col-sm-6 col-md-6">
                                 <div class="form-group">
-                                    <label><?php echo $this->lang->line('student'); ?></label><small class="req"> *</small>
+                                    <label><?php echo $this->lang->line('student'); ?></label>
                                     <select autofocus="" id="student_id" name="student_id" class="form-control" >
                                         <option value=""><?php echo $this->lang->line('select'); ?></option>
                                         <?php
@@ -112,16 +112,23 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                     <span class="text-danger"><?php echo form_error('student_id'); ?></span>
                                 </div>
                             </div> 
-                            <!-- <div class="col-sm-6 col-md-6">
-                                <div class="form-group">  
-                                    <label><?php echo $this->lang->line('section'); ?></label><small class="req"> *</small>
-                                    <select  id="section_id" name="section_id" class="form-control" >
-                                        <option value=""><?php echo $this->lang->line('select'); ?></option>
-                                    </select>
-                                    <span class="text-danger"><?php echo form_error('section_id'); ?></span>
-                                </div>  
-                            </div> -->
-                            
+                       
+
+                                                  <!-- ✅ New Date Filter -->
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <?php
+                                    // ✅ Determine the correct default date (Y-m-d)
+                                    $default_date = isset($filter_date) && !empty($filter_date)
+                                        ? date('Y-m-d',strtotime($filter_date))
+                                        : null;
+                                    ?>
+                                    <label><?php echo $this->lang->line('date'); ?></label>
+                                    <input type="text" name="filter_date" id="filter_date" value="<?php echo set_value('filter_date', $default_date ?? ''); ?>" class="form-control">
+                                    <span class="text-danger"><?php echo form_error('filter_date'); ?></span>
+                                </div>
+                            </div>
+
                              <div class="form-group">
                                 <div class="col-sm-12">
                                     <button type="submit" name="search" value="search_filter" class="btn btn-primary btn-sm checkbox-toggle pull-right"><i class="fa fa-search"></i> <?php echo $this->lang->line('search'); ?></button>
@@ -148,13 +155,14 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                     <tr>
                                         <th><?php echo $this->lang->line('SR No.') ?></th>
 									
-                                        <th><?php echo $this->lang->line('Parent Name'); ?></th>
+                                        <!-- <th><?php echo $this->lang->line('Parent Name'); ?></th> -->
 										
-                                        <th><?php echo $this->lang->line('Parent Email'); ?></th>
+                                        <!-- <th><?php echo $this->lang->line('Parent Email'); ?></th> -->
                                         <th><?php echo $this->lang->line('Student Name'); ?></th>
-                                        <th><?php echo $this->lang->line('Family Number'); ?></th>
+                                        <!-- <th><?php echo $this->lang->line('Family Number'); ?></th> -->
                                         <th><?php echo $this->lang->line('Teacher Name'); ?></th>
                                         <th><?php echo $this->lang->line('Month/Year'); ?></th>
+                                        <th><?php echo $this->lang->line('Date'); ?></th>
                                         <th><?php echo $this->lang->line('action'); ?></th>
                                     </tr>
                                 </thead>
@@ -165,21 +173,22 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                     <tr>
                                         <td><?php echo ++$count; ?></td>
 
-                                        <td><?php echo $student['user_name']; ?></td>
+                                        <!-- <td><?php echo $student['user_name']; ?></td>
 									
                                         <?php  if ($student['user_email']) {  ?>
                                         <td><?php echo $student['user_email']; ?></td>
-										<?php } ?>
+										<?php } ?> -->
 
                                         <td>
                                             <a href="<?php echo base_url(); ?>student/view/<?php echo $student['student_id']; ?>"><?php echo $student['firstname'] . " " . $student['lastname']; ?></a>
                                         </td>
-                                        <td><?php echo $student['family_number']; ?></td>
+                                        <!-- <td><?php echo $student['family_number']; ?></td> -->
                                         <?php  if ($student['teacher_name']) {  ?>
                                         <td><?php echo $student['teacher_name']; ?></td>
 										<?php } ?>
 
                                         <td><?php echo $student['month_year']; ?></td>
+                                        <td><?php echo date('d-m-Y',strtotime($student['date'])); ?></td>
                                         <td class="pull-right">
                                         <?php
                                     if ($this->rbac->hasPrivilege('student_progress_report', 'can_view')) {
@@ -205,6 +214,19 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
         </div>  
     </section>
 </div>
+
+
+<script>
+$(function(){
+    // ✅ Y-m-d format enforced
+    $('#filter_date').datepicker({
+        format: 'yyyy-mm-dd',
+        autoclose: true,
+        todayHighlight: true
+    });
+});
+</script>
+
 
 <script type="text/javascript">
     function getSectionByClass(class_id, section_id) {

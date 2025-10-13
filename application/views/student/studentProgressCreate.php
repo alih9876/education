@@ -213,16 +213,18 @@ $surah_list = [
                                         <div class="row">
                                        <div class="col-md-3">
                                             <div class="form-group">
-                                            <label for="attendance_date">Date</label><small class="req"> *</small>
+                                            <label for="attendance_date_view">Date</label><small class="req"> *</small>
                                             <input 
                                                 type="text" 
                                                 required
-                                                name="date" 
-                                                id="attendance_date" 
+                                                disabled
+                                                name="date_view" 
+                                                id="attendance_date_view" 
                                                 class="form-control datepicker" 
                                                 value="<?php echo isset($date) ? $date : date('d-m-Y'); ?>" 
                                                 autocomplete="off"
                                             >
+                                            <input type="hidden" id="attendance_date" name="date" value="<?php echo isset($date) ? $date : date('d-m-Y'); ?>">
                                         </div>
                                          </div>
                                            </div>
@@ -231,7 +233,7 @@ $surah_list = [
                                         <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label for="exampleInputEmail1"><?php echo "Progress:"; ?></label><small class="req"> *</small>
-                                                    <textarea style="width:100%;height:300px" required id="progress" name="progress" placeholder=""  class="form-control" ><?php echo set_value('progress');?></textarea >
+                                                    <textarea style="height: 300px !important; width: 100% !important;" required id="progress" name="progress" placeholder=""  class="form-control" ><?php echo set_value('progress');?></textarea>
                                                     <span class="text-danger"><?php echo form_error('progress'); ?></span>
                                                 </div>
                                             </div>

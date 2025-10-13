@@ -35,18 +35,14 @@ class Mailer
             $mail->Port       = $this->CI->mail_config->smtp_port;
             $mail->Username   = $this->CI->mail_config->smtp_username;
             $mail->Password   = $this->CI->mail_config->smtp_password;
+            $mail->SetFrom($this->CI->mail_config->smtp_username, $school_name);
+            $mail->AddReplyTo($this->CI->mail_config->smtp_username, $this->CI->mail_config->smtp_username);
+        }
+        else {
+            $mail->isSendmail();
         }
 
-        // $mail->isSMTP();                                      // Set mailer to use SMTP
-        // $mail->Host = 'smtp.gmail.com';  // Specify main and backup SMTP servers
-        // $mail->SMTPAuth = true;                               // Enable SMTP authentication
-        // $mail->Username   = $this->CI->mail_config->smtp_username;
-        // $mail->Password   = $this->CI->mail_config->smtp_password;
-        // //$mail->SMTPSecure = 'tls';                            // Enable TLS encryption, `ssl` also accepted
-        // $mail->Port = 25;       
-
-    //              print_r($mail);
-    //    exit;
+     
         $mail->SetFrom($this->CI->mail_config->smtp_username, $school_name);
         $mail->AddReplyTo($this->CI->mail_config->smtp_username, $this->CI->mail_config->smtp_username);
         if (!empty($FILES)) {
@@ -73,16 +69,19 @@ class Mailer
         $mail->AltBody = $body;
         $mail->AddAddress($toemail);
         $mail->isHTML(true);   
-    //    print_r($mail);
-    //    exit;
-    if(!$mail->Send()) {
-        return false;
+     
+    if($mail->send()) {
+    
+     
+        return true;
         // echo 'Mail could not be sent.';
         // echo 'Mailer Error: ' . $mail->ErrorInfo;
         // exit;
      }
      else{
-        return true;
+        log_message('error', 'Email send failed: ' . $mail->ErrorInfo);
+        return false;
+        
      }
         // if ($mail->Send()) {
             

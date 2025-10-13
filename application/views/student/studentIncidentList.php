@@ -61,6 +61,7 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 <th>Location of incident</th>
                                                 <th>Date Recorded</th>
                                                 <th>Created at</th>
+                                                <th>Status</th>
                                                 <th class="text-right"><?php echo $this->lang->line('action'); ?></th>
                                             </tr>
                                         </thead>
@@ -81,14 +82,17 @@ $currency_symbol = $this->customlib->getSchoolCurrencyFormat();
                                                 <td><?php echo $student['location_incident'];?></td>
                                                 <td><?php echo $student['date_recorded'];?></td>
                                                 <td><?php echo $student['created_at'];?></td>
+                                                <td>
+                                                     <?php if (isset($student['status']) && $student['status'] == 1) { ?>
+                                                        <span class="badge" style="background-color: green;">Read</span>
+                                                    <?php } else { ?>
+                                                        <span class="badge" style="background-color: orange;">Unread</span>
+                                                    <?php } ?>
+                                                </td>
                                 <td class="pull-right">
-                                    <!-- <a href="<?php echo base_url(); ?>student/view/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('show'); ?>" >
-                                        <i class="fa fa-reorder"></i>
-                                    </a> -->
-                                    <!-- <?php
-                                    //if ($this->rbac->hasPrivilege('student', 'can_edit')) {
-                                        ?> -->
+                                
                                                <?php
+                                               
 							if ($this->rbac->hasPrivilege('student_incident', 'can_edit')) {
 								?>
                                         <a href="<?php echo base_url(); ?>student/student_incident_edit/<?php echo $student['id'] ?>" class="btn btn-default btn-xs"  data-toggle="tooltip" title="<?php echo $this->lang->line('edit'); ?>">

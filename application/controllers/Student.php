@@ -4522,10 +4522,7 @@ public function endCycle($d1, $months)
 
     public function student_incident_create()
     {
-        //echo "hiii"; exit;
-        // if (!$this->rbac->hasPrivilege('class_timetable', 'can_view')) {
-        //     access_denied();
-        // }
+       
         if (!$this->rbac->hasPrivilege('student_incident', 'can_add')) {
             access_denied();
         }
@@ -4543,7 +4540,6 @@ public function endCycle($d1, $months)
         $data['examlist']   = $exam;
         $data['classlist']  = $class;
         $userdata           = $this->customlib->getUserData();
-        // echo "hiii"; exit;
         $staff                   = $this->staff_model->getStaffbyrole(2);
         $data['staff']           = $staff;
         $data['subject']         = array();
@@ -4562,9 +4558,7 @@ public function endCycle($d1, $months)
         $this->form_validation->set_rules('result', 'Result', 'trim|required|xss_clean');
         $this->form_validation->set_rules('date_incident', 'Date Incident', 'trim|required|xss_clean');
 
-        // $this->form_validation->set_rules('lastname', $this->lang->line('last_name'), 'trim|required|xss_clean');
-        // $this->form_validation->set_rules('mobileno', $this->lang->line('mobile_no'), 'trim|required|xss_clean');
-        // $this->form_validation->set_rules('time_fees_plan','Time & Fees Plans', 'trim|required|xss_clean');
+    
         
             //echo "hiii";
         if ($this->form_validation->run() == false) {
@@ -4606,9 +4600,37 @@ public function endCycle($d1, $months)
 
 
             );
+       
+         
             $insert_id = $this->student_model->student_incident_add($data_insert);
             if($insert_id)
             {
+                   // ✅ If teacher created the report — send emails to all admins
+            if ($userdata['role_id'] == 2) { // assuming role_id 2 = Teacher
+                $admin_users = $this->staff_model->getStaffbyrole(1); // assuming role_id 1 = Admin
+
+                if (!empty($admin_users)) {
+                    $subject = "New Student Incident Report Created";
+                    $message = "
+                        <p>Dear Admin,</p>
+                        <p>A new student incident report has been submitted by <strong>{$userdata['name']}</strong>.</p>
+                        <p><strong>Incident Details:</strong></p>
+                        <ul>
+                            <li><strong>Staff Name:</strong> {$data_insert['staff_name']}</li>
+                            <li><strong>Date & Time:</strong> {$data_insert['date_time_incident']}</li>
+                            <li><strong>Location:</strong> {$data_insert['location_incident']}</li>
+                            <li><strong>Description:</strong> {$data_insert['desc_incident']}</li>
+                        </ul>
+                        <p>You can view the full report in the admin panel.</p>
+                        <p>Regards,</p>
+                    ";
+
+                    foreach ($admin_users as $admin) {
+                        if (!empty($admin['email'])) {
+                            $this->mailer->send_mail($admin['email'], $subject, $message);
+                        }
+                    }
+                }
                 $this->session->set_flashdata('msg', '<div class="alert alert-success">' . $this->lang->line('success_message') . '</div>');
                 redirect('student/student_incident_create');
             }
@@ -4618,7 +4640,7 @@ public function endCycle($d1, $months)
             $this->load->view('layout/footer', $data);
         }
     }
-
+    }
 
 
 
@@ -4778,10 +4800,18 @@ public function endCycle($d1, $months)
         $this->form_validation->set_rules('planned_action', 'Action Planned', 'trim|required|xss_clean');
         $this->form_validation->set_rules('result', 'Result', 'trim|required|xss_clean');
         $this->form_validation->set_rules('date_incident', 'Date Incident', 'trim|required|xss_clean');
-        // $this->form_validation->set_rules('lastname', $this->lang->line('last_name'), 'trim|required|xss_clean');
-        // $this->form_validation->set_rules('mobileno', $this->lang->line('mobile_no'), 'trim|required|xss_clean');
-        // $this->form_validation->set_rules('time_fees_plan','Time & Fees Plans', 'trim|required|xss_clean');
         
+         // Decode previous comments
+        $existing_comments = [];
+        if (!empty($student_incident['comments'])) {
+            $existing_comments = json_decode($student_incident['comments'], true);
+        }
+        // print_r($existing_comments);
+        // exit;
+        $data['incident'] = $student_incident;
+        $data['comments'] = $existing_comments;
+
+       
             //echo "hiii";
         if ($this->form_validation->run() == false) {
             //echo "hiii"; exit;
@@ -4789,7 +4819,7 @@ public function endCycle($d1, $months)
             $this->load->view('student/studentIncidentEdit', $data);
             $this->load->view('layout/footer', $data);
         } else {
-            // print_r($_POST); exit;
+            
             $data_insert = array(
                 'id'                     => $this->input->post('student_incident_id'),
                 'staff_name'           => $this->input->post('staff_name'),
@@ -4819,6 +4849,29 @@ public function endCycle($d1, $months)
                 'result'     => $this->input->post('result'),
                 'date_incident'     => $this->input->post('date_incident'),
             );
+       
+            if ($userdata['role_id'] == 2) { // assuming role_id 2 = Teacher
+                $data_insert['status'] = 0;
+            }
+            else if($userdata['role_id'] == 7  || $userdata['role_id'] == 1){
+                  // Handle comments for admin users
+                if ($this->rbac->hasPrivilege('admin', 'can_edit')) {
+                    $new_comment = trim($this->input->post('admin_comment'));
+                
+                    if (!empty($new_comment)) {
+                        $data_insert['status'] = 1;
+                        $comment_entry = [
+                            'comment' => $new_comment,
+                            'user' => $this->customlib->getAdminSessionUserName(), // or use session username
+                            'datetime' => date('Y-m-d H:i:s')
+                        ];
+                        $existing_comments[] = $comment_entry;
+                        $data_insert['comments'] = json_encode($existing_comments);
+                    }
+                }
+            }
+           
+
             $insert_id = $this->student_model->student_incident_add($data_insert);
             if($insert_id)
             {
@@ -4829,9 +4882,7 @@ public function endCycle($d1, $months)
             $this->load->view('layout/header', $data);
             $this->load->view('student/studentIncidentEdit', $data);
             $this->load->view('layout/footer', $data);
-            //print_r($student_incident); exit;
-        // $this->session->set_flashdata('msg', '<i class="fa fa-check-square-o" aria-hidden="true"></i> ' . $this->lang->line('delete_message') . '');
-        // redirect('student/student_incident_list');
+     
         }
     }
 
@@ -5034,11 +5085,12 @@ public function endCycle($d1, $months)
         $role = $this->staffroles_model->getStaffRoles($teacherid);
         $role_id = $role[0]->role_id;
 
-        // print_r($role[0]->role_id);
-        // exit;
+     
         $student_id   = $this->input->post("student_id");
+        $filter_date = $this->input->post("filter_date"); // ✅ New date input
    
-        $this->form_validation->set_rules('student_id', $this->lang->line('class'), 'trim|required|xss_clean');
+        $this->form_validation->set_rules('student_id', $this->lang->line('student'), 'trim|xss_clean');
+        $this->form_validation->set_rules('filter_date', 'Date', 'trim|xss_clean');
   
         if ($this->form_validation->run() == false) {
             if($role_id == 7){
@@ -5047,23 +5099,155 @@ public function endCycle($d1, $months)
             else{
                 $resultlist         = $this->student_model->studentProgressReportDetails($sarray,$teacherid);
             }
-            // $data["resultlist"] = "";
             $data["resultlist"] =  $resultlist;
-            // print_r($resultlist);
-            // exit;
+         
         } else {
-            if($role_id == 7){
-                $resultlist         = $this->student_model->searchStudentProgressReportDetails($student_id);
+             // ✅ Handle filtering logic
+            if ($student_id && $filter_date) {
+                if ($role_id == 7) {
+                    $resultlist = $this->student_model->searchStudentProgressReportDetailsByDate($student_id, $filter_date);
+                } else {
+                    $resultlist = $this->student_model->searchStudentProgressReportDetailsByDate($student_id, $filter_date, $teacherid);
+                }
+            } elseif ($student_id) {
+                if ($role_id == 7) {
+                    $resultlist = $this->student_model->searchStudentProgressReportDetails($student_id);
+                } else {
+                    $resultlist = $this->student_model->searchStudentProgressReportDetails($student_id, $teacherid);
+                }
+            } elseif ($filter_date) {
+              
+                if ($role_id == 7) {
+                    $resultlist = $this->student_model->searchStudentProgressReportDetailsByDate(null, $filter_date);
+                } else {
+                    $resultlist = $this->student_model->searchStudentProgressReportDetailsByDate(null, $filter_date, $teacherid);
+                }
+            } else {
+                if ($role_id == 7) {
+                    $resultlist = $this->student_model->studentProgressReportDetails($sarray);
+                } else {
+                    $resultlist = $this->student_model->studentProgressReportDetails($sarray, $teacherid);
+                }
             }
-            else{
-                $resultlist         = $this->student_model->searchStudentProgressReportDetails($student_id, $teacherid);
-            }
+
+            // if($student_id){
+            //     if($role_id == 7){
+            //         $resultlist         = $this->student_model->searchStudentProgressReportDetails($student_id);
+            //     }
+            //     else{
+            //         $resultlist         = $this->student_model->searchStudentProgressReportDetails($student_id, $teacherid);
+            //     }
+            // }
+            // else{
+            //     if($role_id == 7){
+            //         $resultlist         = $this->student_model->studentProgressReportDetails($sarray);
+            //     }
+            //     else{
+            //         $resultlist         = $this->student_model->studentProgressReportDetails($sarray,$teacherid);
+            //     }
+            // }
             $data["resultlist"] = $resultlist;
+            $data["filter_date"] = $filter_date;
         }
 
         $this->load->view("layout/header", $data);
         $this->load->view("student/progressReport", $data);
         $this->load->view("layout/footer", $data);
+    }
+
+
+
+     public function student_progress_status_report()
+    {
+
+        if (!$this->rbac->hasPrivilege('student_progress_report', 'can_view')) {
+            access_denied();
+        }
+
+        $this->session->set_userdata('top_menu', 'Reports');
+        $this->session->set_userdata('sub_menu', 'Reports/student_information');
+        $this->session->set_userdata('subsub_menu', 'Reports/student_information/student_progress_status_report');
+        $data['title'] = 'Student Progress Status Report';
+
+        // ✅ Get all students
+        $studentlist = $this->student_model->get();
+      
+      
+
+        $data['studentlist'] = $studentlist;
+        $data['sch_setting'] = $this->sch_setting_detail;
+
+        $teacherid = $this->customlib->getStaffID();
+        $role = $this->staffroles_model->getStaffRoles($teacherid);
+        $role_id = $role[0]->role_id;
+
+        // ✅ Fetch all progress records (depending on role)
+        if ($role_id == 7) {
+            $progressRecords = $this->student_model->getAllStudentProgressRecords();
+        } else {
+            $progressRecords = $this->student_model->getAllStudentProgressRecords($teacherid);
+        }
+
+        // Convert progress records into an associative array by student_id for fast lookup
+        $progressMap = [];
+        foreach ($progressRecords as $record) {
+            $student_id = $record['student_id'];
+            // Format date as d-m-Y
+            $formatted_date = !empty($record['created_at']) ? date("d-m-Y", strtotime($record['created_at'])) : '';
+            $month_year = !empty($record['month_year']) ? date("F-Y", strtotime($record['month_year'])) : ''; // assuming stored as Y-m format
+            $teacher_name = htmlspecialchars($record['teacher_name'] ?? $record['staff_name'] ?? 'Unknown'); // adjust field name as needed
+
+            $progressMap[$student_id] = [
+                'status' => '<span class="badge badge-success">Created</span>',
+                'date' => $formatted_date,
+                'month_year' => $month_year,
+                'teacher_name' => $teacher_name
+            ];
+        }
+    
+        // Convert progress records to array of student_ids
+        // $progressStudentIds = array_column($progressRecords, 'student_id');
+
+        // ✅ Build table-ready result list
+        // Build table-ready result list
+        $statusList = [];
+        foreach ($studentlist as $student) {
+            $student_id = $student['id'];
+
+            if (isset($progressMap[$student_id])) {
+                // Student has progress record
+                $details = $progressMap[$student_id];
+                $statusList[] = [
+                    'id' => $student_id,
+                    'student_name' => htmlspecialchars($student['firstname'] . ' ' . $student['lastname']),
+                    'class' => isset($student['class']) ? htmlspecialchars($student['class']) : '',
+                    'section' => isset($student['section']) ? htmlspecialchars($student['section']) : '',
+                    'status' => $details['status'],
+                    'date' => $details['date'],
+                    'month_year' => $details['month_year'],
+                    'teacher_name' => $details['teacher_name']
+                ];
+            } else {
+                // No progress record
+                $statusList[] = [
+                    'id' => $student_id,
+                    'student_name' => htmlspecialchars($student['firstname'] . ' ' . $student['lastname']),
+                    'class' => isset($student['class']) ? htmlspecialchars($student['class']) : '',
+                    'section' => isset($student['section']) ? htmlspecialchars($student['section']) : '',
+                    'status' => '<span class="badge badge-danger">Not Created</span>',
+                    'date' => '',
+                    'month_year' => '',
+                    'teacher_name' => ''
+                ];
+            }
+        }
+
+     
+        $data['statusList'] = $statusList;
+
+        $this->load->view('layout/header', $data);
+        $this->load->view('student/progressStatusReport', $data);
+        $this->load->view('layout/footer', $data);
     }
 
 

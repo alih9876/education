@@ -298,6 +298,117 @@
                         </div>
                     </div>
                     <?php }  ?>
+
+                   <?php if ($this->rbac->hasPrivilege('admin', 'can_edit')): ?>
+                    <style>
+                        /* --- Admin Comments Styling --- */
+                        .admin-comments-card {
+                            border: 1px solid #dee2e6;
+                            border-radius: 10px;
+                            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+                            background-color: #fff;
+                            margin-top: 1.5rem;
+                        }
+                    
+                        .admin-comments-card .card-header {
+                            background: #f8f9fa;
+                            border-bottom: 1px solid #dee2e6;
+                            font-weight: 600;
+                            color: #333;
+                        }
+                    
+                        .comment-box {
+                            border-left: 4px solid #28a745;
+                            background: #f9f9f9;
+                            padding: 10px 12px;
+                            border-radius: 6px;
+                            margin-bottom: 10px;
+                            transition: background 0.2s ease;
+                        }
+                    
+                        .comment-box:hover {
+                            background: #f1f1f1;
+                        }
+                    
+                        .comment-meta {
+                            font-size: 13px;
+                            color: #777;
+                            margin-bottom: 4px;
+                        }
+                    
+                        .comment-user {
+                            font-weight: 600;
+                            color: #333;
+                        }
+                    
+                        #admin_comment {
+                            resize: none;
+                            border-radius: 8px;
+                            border-color: #ccc;
+                        }
+                    
+                        #admin_comment:focus {
+                            border-color: #28a745;
+                            box-shadow: 0 0 0 0.15rem rgba(40,167,69,0.25);
+                        }
+                    
+                        .add-comment-btn {
+                            width: 42px;
+                            height: 42px;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 18px;
+                            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                        }
+                    
+                        .add-comment-btn i {
+                            margin: 0;
+                        }
+                    
+                        .add-comment-btn:disabled {
+                            opacity: 0.6;
+                            cursor: not-allowed;
+                        }
+                    </style>
+
+                    <div class="card admin-comments-card">
+                        <div class="card-header">
+                            <i class="fa fa-comments me-1"></i> Admin Comments
+                        </div>
+                        <div class="card-body">
+                            <!-- Existing Comments -->
+                            <div id="comment-list">
+                                <?php if (!empty($comments)): ?>
+                                    <?php foreach ($comments as $c): ?>
+                                        <div class="comment-box">
+                                            <div class="comment-meta">
+                                                <span class="comment-user"><?php echo htmlspecialchars($c['user']); ?></span>
+                                                <span class="float-end text-muted"><?php echo date('d M Y H:i', strtotime($c['datetime'])); ?></span>
+                                            </div>
+                                            <div><?php echo nl2br(htmlspecialchars($c['comment'])); ?></div>
+                                        </div>
+                                    <?php endforeach; ?>
+                                <?php else: ?>
+                                    <p class="text-muted mb-2">No comments yet.</p>
+                                <?php endif; ?>
+                            </div>
+                                
+                            <!-- New Comment Input -->
+                            <div class="d-flex align-items-start gap-2 mt-3">
+                                <textarea id="admin_comment" name="admin_comment" class="form-control" placeholder="Write a comment..." rows="2" style="flex: 1;"></textarea>
+                                <button type="button" id="add-comment" class="btn btn-success add-comment-btn" title="Add Comment">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted d-block mt-2">
+                                You can add only one comment per update. Your comment will be visible to other admins.
+                            </small>
+                        </div>
+                    </div>
+                    <?php endif; ?>
+
                     <div class="box-footer">
                         <button type="submit" class="btn btn-info pull-right"><?php echo $this->lang->line('update'); ?></button>
                     </div>
@@ -376,6 +487,38 @@
 </div>
 
 
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const addBtn = document.getElementById('add-comment');
+    const textarea = document.getElementById('admin_comment');
+    const commentList = document.getElementById('comment-list');
+
+    addBtn?.addEventListener('click', function() {
+        const comment = textarea.value.trim();
+        if (!comment) {
+            alert('Please enter a comment.');
+            return;
+        }
+
+        const now = new Date();
+        const timestamp = now.toLocaleString();
+
+        // Show preview immediately
+        const commentBox = document.createElement('div');
+        commentBox.className = 'border p-2 mb-2 rounded bg-light';
+        commentBox.innerHTML = `
+            <strong>You</strong>
+            <small class="text-muted float-end">${timestamp}</small>
+            <div class="mt-1">${comment.replace(/\n/g, '<br>')}</div>
+        `;
+        commentList.appendChild(commentBox);
+
+        // Disable adding another comment until save
+        textarea.readOnly = true;
+        addBtn.disabled = true;
+    });
+});
+</script>
 
 <script type="text/javascript">
 
@@ -404,12 +547,7 @@
                     $('#witness_phone_3').val(data.witness_phone_3);
                     $('#witness_name_4').val(data.witness_name_4);
                     $('#witness_phone_4').val(data.witness_phone_4);
-                    // if(data.family_count == 2){
-                    //     $('#discount_box').css('display','block');
-                    // }
-                    // else{
-                    //     $('#discount_box').css('display','none');
-                    // } 
+                 
                 },
             //     complete: function(){
             //       $('#section_id').removeClass('dropdownloading');

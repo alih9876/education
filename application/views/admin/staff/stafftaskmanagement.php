@@ -135,7 +135,7 @@
                         </div>
                         <div class="form-group  col-xs-12 col-sm-12 col-md-12 col-lg-6">
                             <label>Deadline  <?php echo $this->lang->line('date'); ?></label>
-                            <input type="text" id="deadline_date1" name="deadline_date" value="<?php echo date($this->customlib->getSchoolDateFormat()) ?>" class="form-control date" readonly>
+                            <input disabled type="text" id="deadline_date1" name="deadline_date" value="<?php echo date($this->customlib->getSchoolDateFormat()) ?>" class="form-control date" readonly>
 
                         </div>
 
@@ -201,7 +201,7 @@
                         <div class="form-group col-xs-12 col-sm-12 col-md-12 col-lg-12">
                             <label>Update</label>
 
-                            <textarea class="form-control" style="resize: none;" rows="4" id="update" name="task_update" placeholder=""></textarea>
+                            <textarea class="form-control" style="resize: none;" rows="4" id="update" name="task_update" placeholder="" readonly></textarea>
                             <span class="text-danger"><?php echo form_error('task_update'); ?></span>
 
                         </div>
@@ -219,7 +219,7 @@
 
                         
                         <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                            <button type="submit" class="btn btn-primary submit_addLeave pull-right" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Processing"> <?php echo $this->lang->line('save'); ?></button>
+                            <!-- <button type="submit" class="btn btn-primary submit_addLeave pull-right" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Processing"> <?php echo $this->lang->line('save'); ?></button> -->
                             <input type="reset"  name="resetbutton" id="resetbutton" style="display:none">
                             <button type="button" style="display: none;" id="clearform" onclick="clearForm(this.form)" class="btn btn-primary submit_addLeave pull-right" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Processing"> <?php echo $this->lang->line('clear'); ?></button>
 

@@ -420,8 +420,7 @@ class Taskrequest extends Admin_Controller {
         $this->form_validation->set_rules('deadline_date', 'Deadline Date', 'trim|required|xss_clean');
         $this->form_validation->set_rules('task_desc', 'Task Description', 'trim|required|xss_clean');
         $this->form_validation->set_rules('task_update', 'Update', 'trim|required|xss_clean');
-        // $this->form_validation->set_rules('leavedates', $this->lang->line('leave_from_date'), 'trim|required|xss_clean');
-        //  $this->form_validation->set_rules('leave_type', $this->lang->line('leave') . " " . $this->lang->line('type') , 'trim|required|xss_clean');
+   
 
         if ($this->form_validation->run() == FALSE) {
           
@@ -464,6 +463,31 @@ class Taskrequest extends Admin_Controller {
 
 
             $this->taskrequest_model->addTaskRequest($data);
+                 // ✅ 2. Get assigned staff details
+            $staff = $this->staff_model->get($empid);
+            if (!empty($staff)) {
+
+                $staff_email = $staff['email'];
+                $staff_name = $staff['name'] . ' ' . $staff['surname'];
+
+                // ✅ 3. Prepare email content
+                $subject = "New Task Assigned - " . $this->sch_setting[0]['name'];
+                $body = "<p>Dear <b>{$staff_name}</b>,</p>
+                         <p>You have been assigned a new task:</p>
+                         <p><b>Task:</b> {$task_desc}</p>
+                         <p><b>Deadline:</b> " . date('d M Y', strtotime($deadline_date)) . "</p>
+                         <p><b>Status:</b> {$status}</p>
+                         <p>Kindly review and update progress accordingly.</p>
+                         <br>
+                         <p>Regards,</p>";
+
+                // ✅ 4. Send email using Mailer library
+                $this->load->library('mailer');
+                // $mail_status = $this->mailer->send_mail($staff_email, $subject, $body);
+                $mail_status = $this->mailer->send_mail('ali.750hz@gmail.com', $subject, $body);
+                print_r($mail_status);
+                exit;
+            }
             $array = array('status' => 'success', 'error' => '', 'message' => $this->lang->line('success_message'));
         }
 

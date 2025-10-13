@@ -2886,6 +2886,55 @@ class Student_model extends MY_Model
 
 
 
+    
+
+
+     public function searchStudentProgressReportDetailsByDate($student_id = null,$date = null, $teacher_id = null)
+    {
+
+        $this->db->select("student_progress_report.*,students.firstname,students.lastname,students.family_number,students.gender,users.name AS `user_name`,users.email AS `user_email`,staff.name AS `teacher_name`")->from('student_progress_report');
+        $this->db->join("students", "students.id = student_progress_report.student_id");
+        $this->db->join("users", "users.id = students.parent_id");
+        $this->db->join("staff", "staff.id = student_progress_report.teacher_id");
+        $this->db->where("students.is_active", "yes");
+        if($teacher_id != null){
+            $this->db->where("student_progress_report.teacher_id", $teacher_id);
+            }
+      
+            
+
+        if ($date) {
+            $this->db->where('DATE(student_progress_report.date)', $date);
+        }
+
+
+        if ($student_id) {
+            $this->db->where("student_progress_report.student_id", $student_id);
+        }
+
+        
+        $this->db->order_by('student_progress_report.id', 'desc');
+        $query = $this->db->get();
+
+      
+        return $query->result_array();
+    }
+
+
+
+    // Get all student progress records (optionally filter by teacher)
+    public function getAllStudentProgressRecords($teacher_id = null)
+    {
+        $this->db->select('student_id');
+        $this->db->from('student_progress_report');
+        if ($teacher_id !== null) {
+            $this->db->where('teacher_id', $teacher_id);
+        }
+        $query = $this->db->get();
+        return $query->result_array();
+    }
+
+
     public function checkAlreadyProgressExists($student_id, $teacher_id,$month_year)
     {
 

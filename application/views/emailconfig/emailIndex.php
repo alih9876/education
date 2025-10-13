@@ -5,12 +5,20 @@
     <!-- Content Header (Page header) -->
     <section class="content-header">
        
-        <h1><i class="fa fa-gears"></i> <?php echo $this->lang->line('system_settings'); ?>                           <small class="pull-right">
-                     <a type="button" onclick="test_mail()" class="btn btn-primary btn-sm">Test Email --r</a>
+        <!-- <h1>
+            <i class="fa fa-gears"></i> 
+            <?php echo $this->lang->line('system_settings'); ?><small class="pull-right">
+                     <a type="button" onclick="test_mail()" class="btn btn-primary btn-sm">Test Email</a>
                 </small>
-                    </h1>
+        </h1> -->
     </section>   
     <section class="content">
+         <h3>
+            <i class="fa fa-gears"></i> 
+            <?php echo $this->lang->line('system_settings'); ?><small class="pull-right">
+                     <a type="button" onclick="test_mail()" class="btn btn-primary btn-sm">Test Email</a>
+                </small>
+        </h3>
         <div class="row">
             <div class="col-md-12">             
                 <div class="box box-primary">
@@ -130,7 +138,7 @@
                                     
                                     <div class="col-md-12">
                                         <div class="form-group">
-                                            <label for="pwd">Email --r</label><small class="req"> *</small>  
+                                            <label for="pwd">Email</label><small class="req"> *</small>  
                                             <input type="text" id="title" autocomplete="off" class="form-control" value="" name="email">
                                             <span id="name_add_error" class="text-danger"></span>
                                         </div>
