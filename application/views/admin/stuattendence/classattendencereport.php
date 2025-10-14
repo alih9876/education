@@ -98,6 +98,16 @@
                                         <span class="text-danger"><?php echo form_error('year'); ?></span>
                                     </div>
                                 </div>
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="student_id"><?php echo $this->lang->line('student'); ?></label>
+                                        <select id="student_id" name="student_id" class="form-control">
+                                            <option value="">Select Student</option>
+                                        </select>
+                                    </div>
+                                </div>
                            
                         
                          <div class="col-md-12">
@@ -320,6 +330,52 @@
                </div> 
                 </section>
             </div>
+
+
+
+<script type="text/javascript">
+$(document).ready(function() {
+    function loadStudentsByClass() {
+        var class_id = $('#class_id').val();
+        var section_id = $('#section_id').val();
+        var selected_student = '<?php echo isset($student_id) ? $student_id : ""; ?>'; // retain selected value if any
+
+        if (class_id) {
+            $.ajax({
+                url: '<?php echo base_url("admin/stuattendence/getStudentsByClass"); ?>',
+                type: 'POST',
+                data: { class_id: class_id, section_id: section_id },
+                dataType: 'json',
+                beforeSend: function() {
+                    $('#student_id').html('<option value="">Loading...</option>');
+                },
+                success: function(response) {
+                    $('#student_id').empty();
+                    $('#student_id').append('<option value="">Select Student</option>');
+                    $.each(response, function(index, student) {
+                        var selected = (student.id == selected_student) ? 'selected' : '';
+                        $('#student_id').append('<option value="' + student.id + '" ' + selected + '>' + student.firstname + ' ' + student.lastname + '</option>');
+                    });
+                },
+                error: function() {
+                    $('#student_id').html('<option value="">Error loading students</option>');
+                }
+            });
+        } else {
+            $('#student_id').html('<option value="">Select Student</option>');
+        }
+    }
+
+    // 🔹 Trigger on change
+    $('#class_id, #section_id').change(function() {
+        loadStudentsByClass();
+    });
+
+    // 🔹 Also trigger once when the page loads
+    loadStudentsByClass();
+});
+</script>
+
 
            
             <script type="text/javascript">

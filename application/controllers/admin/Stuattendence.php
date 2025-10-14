@@ -491,6 +491,8 @@ function attendencereport() {
     }
 }
 
+
+
 function classattendencereport() {
 
     if (!$this->rbac->hasPrivilege('attendance_report', 'can_view')) {
@@ -519,9 +521,12 @@ function classattendencereport() {
         } 
 
     }
-    $data['classlist'] = $class;
+    // Load required data for filters
+    $data['classlist'] = $this->class_model->get();
+    $data['students']  = []; // initially empty
+    $data['student_result'] = []; // empty by default
+
     $userdata = $this->customlib->getUserData();
-    
     $data['monthlist'] = $this->customlib->getMonthDropdown();
     $data['yearlist'] = $this->stuattendence_model->attendanceYearCount();
     $data['class_id'] = "";
@@ -529,24 +534,31 @@ function classattendencereport() {
     $data['date'] = "";
     $data['month_selected'] = "";
     $data['year_selected'] = "";
-    $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
-    $this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
-    $this->form_validation->set_rules('month', $this->lang->line('month'), 'trim|required|xss_clean');
+    $data['student_id'] = "";
+    // Make filters optional
+    $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'required|trim|xss_clean');
+    $this->form_validation->set_rules('section_id', $this->lang->line('section'), 'required|trim|xss_clean');
+    $this->form_validation->set_rules('month', $this->lang->line('month'), 'required|trim|xss_clean');
+
     if ($this->form_validation->run() == FALSE) {
         $this->load->view('layout/header', $data);
         $this->load->view('admin/stuattendence/classattendencereport', $data);
         $this->load->view('layout/footer', $data);
     } else {
-        $resultlist = array();
-        $class = $this->input->post('class_id');
-        $section = $this->input->post('section_id');
-        $month = $this->input->post('month');
+        $class     = $this->input->post('class_id');
+        $section   = $this->input->post('section_id');
+        $student   = $this->input->post('student_id');
+        $month  = $this->input->post('month');
+        $year      = $this->input->post('year');
+
         $data['class_id'] = $class;
         $data['section_id'] = $section;
         $data['month_selected'] = $month;
-        $studentlist = $this->student_model->searchByClassSection($class, $section);
-        $session_current = $this->setting_model->getCurrentSessionName();
-        $startMonth = $this->setting_model->getStartMonth();
+        $data['student_id'] = $student;
+        $data['year_selected'] = $year;
+        if (!empty($month)) {
+            $session_current = $this->setting_model->getCurrentSessionName();
+            $startMonth = $this->setting_model->getStartMonth();
             $centenary = substr($session_current, 0, 2); //2017-18 to 2017
             $year_first_substring = substr($session_current, 2, 2); //2017-18 to 2017
             $year_second_substring = substr($session_current, 5, 2); //2017-18 to 18
@@ -554,18 +566,14 @@ function classattendencereport() {
             $year = $this->input->post('year');
             $data['year_selected'] = $year;
             if (!empty($year)) {
-
                 $year = $this->input->post("year");
             } else {
-
                 if ($month_number >= $startMonth && $month_number <= 12) {
                     $year = $centenary . $year_first_substring;
                 } else {
                     $year = $centenary . $year_second_substring;
                 }
             }
-
-
             $num_of_days = cal_days_in_month(CAL_GREGORIAN, $month_number, $year);
             $attr_result = array();
             $attendence_array = array();
@@ -575,8 +583,9 @@ function classattendencereport() {
             for ($i = 1; $i <= $num_of_days; $i++) {
                 $att_date = $year . "-" . $month_number . "-" . sprintf("%02d", $i);
                 $attendence_array[] = $att_date;
-
-                $res = $this->stuattendence_model->searchAttendenceReport($class, $section, $att_date);
+                // $res = $this->stuattendence_model->searchAttendenceReport($class, $section, $att_date);
+                 // 🔹 Pass student filter directly to the query
+                $res = $this->stuattendence_model->searchAttendenceReport($class, $section, $att_date, $student);
                 $student_result = $res;
                 $s = array();
                 foreach ($res as $result_k => $result_v) {
@@ -584,34 +593,307 @@ function classattendencereport() {
                 }
                 $date_result[$att_date] = $s;
             }
-            
+
             $monthAttendance = array();
             foreach ($res as $result_k => $result_v) {
-
-
                 $date = $year . "-" . $month;
                 $newdate = date('Y-m-d', strtotime($date));
                 $monthAttendance[] = $this->monthAttendance($newdate, 1, $result_v['student_session_id']);
-             
+            
             }
-          
-            $data['monthAttendance'] = $monthAttendance;
 
+            $data['monthAttendance'] = $monthAttendance;
             $data['resultlist'] = $date_result;
             $data['attendence_array'] = $attendence_array;
-            $data['student_array'] = $student_result;
-            
-          
-            if(!empty($data['student_array'])){
-                foreach ($data['student_array'] as $key => $value) {
-                
-                }
-            }
+        }
+
+        // 🔹 Optional filters applied after getting data
+        if (!empty($student)) {
+           
+            $student_result = array_filter($student_result, function($row) use ($student) {
+              
+                return $row['studentID'] == $student;
+            });
+        }
+
+
+
+        $data['student_result'] = $student_result;
+        $data['student_array'] = $student_result;
+      
+
+    
+
+      
             $this->load->view('layout/header', $data);
             $this->load->view('admin/stuattendence/classattendencereport', $data);
             $this->load->view('layout/footer', $data);
         }
+}
+
+
+
+// function classattendencereport() {
+
+//     if (!$this->rbac->hasPrivilege('attendance_report', 'can_view')) {
+//         access_denied();
+//     }
+    
+//     $this->session->set_userdata('top_menu', 'Reports');
+//     $this->session->set_userdata('sub_menu', 'Reports/attendance');
+//     $this->session->set_userdata('subsub_menu', 'Reports/attendance/attendance_report');
+//     $attendencetypes = $this->attendencetype_model->getAttType();
+//     $data['attendencetypeslist'] = $attendencetypes;
+//     $data['title'] = 'Add Fees Type';
+//     $data['title_list'] = 'Fees Type List';
+//     $class = $this->class_model->get();
+//     $userdata = $this->customlib->getUserData();
+    
+//     $role_id = $userdata["role_id"];
+    
+
+//     if (isset($role_id) && ($userdata["role_id"] == 2) && ($userdata["class_teacher"] == "yes")) {
+//         if ($userdata["class_teacher"] == 'yes') {
+//             $carray  = array();
+//             $class = array();
+//             $class =$this->teacher_model->get_daywiseattendanceclass($userdata["id"]);
+            
+//         } 
+
+//     }
+//     $data['classlist'] = $class;
+//     $userdata = $this->customlib->getUserData();
+    
+//     $data['monthlist'] = $this->customlib->getMonthDropdown();
+//     $data['yearlist'] = $this->stuattendence_model->attendanceYearCount();
+//     $data['class_id'] = "";
+//     $data['section_id'] = "";
+//     $data['date'] = "";
+//     $data['month_selected'] = "";
+//     $data['year_selected'] = "";
+//     $this->form_validation->set_rules('class_id', $this->lang->line('class'), 'trim|required|xss_clean');
+//     $this->form_validation->set_rules('section_id', $this->lang->line('section'), 'trim|required|xss_clean');
+//     $this->form_validation->set_rules('month', $this->lang->line('month'), 'trim|required|xss_clean');
+    
+//     if ($this->form_validation->run() == FALSE) {
+//         $this->load->view('layout/header', $data);
+//         $this->load->view('admin/stuattendence/classattendencereport', $data);
+//         $this->load->view('layout/footer', $data);
+//     } else {
+//         $resultlist = array();
+//         $class = $this->input->post('class_id');
+//         $section = $this->input->post('section_id');
+//         $month = $this->input->post('month');
+//         $data['class_id'] = $class;
+//         $data['section_id'] = $section;
+//         $data['month_selected'] = $month;
+//         $studentlist = $this->student_model->searchByClassSection($class, $section);
+
+//         $session_current = $this->setting_model->getCurrentSessionName();
+//         $startMonth = $this->setting_model->getStartMonth();
+//         $centenary = substr($session_current, 0, 2); //2017-18 to 2017
+//         $year_first_substring = substr($session_current, 2, 2); //2017-18 to 2017
+//         $year_second_substring = substr($session_current, 5, 2); //2017-18 to 18
+//         $month_number = date("m", strtotime($month));
+//         $year = $this->input->post('year');
+//         $data['year_selected'] = $year;
+//         if (!empty($year)) {
+//             $year = $this->input->post("year");
+//         } else {
+//             if ($month_number >= $startMonth && $month_number <= 12) {
+//                 $year = $centenary . $year_first_substring;
+//             } else {
+//                 $year = $centenary . $year_second_substring;
+//             }
+//         }
+//         $num_of_days = cal_days_in_month(CAL_GREGORIAN, $month_number, $year);
+//         $attr_result = array();
+//         $attendence_array = array();
+//         $student_result = array();
+//         $data['no_of_days'] = $num_of_days;
+//         $date_result = array();
+//         for ($i = 1; $i <= $num_of_days; $i++) {
+//             $att_date = $year . "-" . $month_number . "-" . sprintf("%02d", $i);
+//             $attendence_array[] = $att_date;
+//             $res = $this->stuattendence_model->searchAttendenceReport($class, $section, $att_date);
+//             $student_result = $res;
+//             $s = array();
+//             foreach ($res as $result_k => $result_v) {
+//                 $s[$result_v['student_session_id']] = $result_v;
+//             }
+//             $date_result[$att_date] = $s;
+//         }
+        
+//         $monthAttendance = array();
+//         foreach ($res as $result_k => $result_v) {
+//             $date = $year . "-" . $month;
+//             $newdate = date('Y-m-d', strtotime($date));
+//             $monthAttendance[] = $this->monthAttendance($newdate, 1, $result_v['student_session_id']);
+         
+//         }
+          
+//         $data['monthAttendance'] = $monthAttendance;
+//         $data['resultlist'] = $date_result;
+//         $data['attendence_array'] = $attendence_array;
+//             $data['student_array'] = $student_result;
+            
+          
+          
+//             $this->load->view('layout/header', $data);
+//             $this->load->view('admin/stuattendence/classattendencereport', $data);
+//             $this->load->view('layout/footer', $data);
+//         }
+// }
+
+
+
+
+public function getStudentsByClass()
+{
+    $class_id = $this->input->post('class_id');
+    $section_id = $this->input->post('section_id');
+
+    $students = [];
+
+    if (!empty($class_id)) {
+       
+        // Fetch only students of that class (and section if provided)
+        if (!empty($section_id)) {
+            $students = $this->student_model->searchByClassSection($class_id, $section_id);
+        } else {
+            $students = $this->student_model->searchByClassSection($class_id, null);
+          
+        }
     }
+
+    echo json_encode($students);
+}
+
+
+
+
+public function classwiseattendancereport()
+{
+    if (!$this->rbac->hasPrivilege('attendance_report', 'can_view')) {
+        access_denied();
+    }
+
+    $this->session->set_userdata('top_menu', 'Reports');
+    $this->session->set_userdata('sub_menu', 'Reports/attendance');
+    $this->session->set_userdata('subsub_menu', 'Reports/attendance/classwiseattendancereport');
+
+    $data['title'] = 'Class-wise Attendance Report';
+    $data['monthlist'] = $this->customlib->getMonthDropdown();
+    $data['month_selected'] = "";
+    $data['year_selected'] = date("Y");
+    $data['resultlist'] = [];
+
+    $this->form_validation->set_rules('month', $this->lang->line('month'), 'required|trim|xss_clean');
+
+    if ($this->form_validation->run() == FALSE) {
+        $this->load->view('layout/header', $data);
+        $this->load->view('admin/stuattendence/classwiseattendancereport', $data);
+        $this->load->view('layout/footer', $data);
+    } else {
+
+        $month = $this->input->post('month');
+        $year = $this->input->post('year');
+        if ($year == "") {
+            $year = date("Y");
+        }
+
+        $data['month_selected'] = $month;
+        $data['year_selected'] = $year;
+
+        $month_number = date("m", strtotime($month));
+        $num_of_days = cal_days_in_month(CAL_GREGORIAN, $month_number, $year);
+        $data['no_of_days'] = $num_of_days;
+
+        $classlist = $this->class_model->get();
+        $report_data = [];
+      
+        // 🔹 Loop through all classes
+        foreach ($classlist as $class) {
+            $sections = $this->section_model->getClassBySection($class['id']);
+            $summary = [
+                'class_name' => $class['class'],
+                'in' => 0,
+                'x' => 0,
+                'l' => 0,
+                'pa' => 0,
+                'h' => 0,
+                'f' => 0,
+                'out' => 0,
+            ];
+          
+            $attendence_array = [];
+            $date_result = [];
+
+            // 🔹 Loop through each day of month (just like old report)
+            for ($i = 1; $i <= $num_of_days; $i++) {
+                $att_date = $year . "-" . sprintf("%02d", $month_number) . "-" . sprintf("%02d", $i);
+                $attendence_array[] = $att_date;
+                $day_result = [];
+
+                foreach ($sections as $section) {
+                    $res = $this->stuattendence_model->searchAttendenceReport($class['id'], $section['section_id'], $att_date);
+                      
+                     
+
+                    foreach ($res as $result_v) {
+                        
+                        $day_result[$result_v['student_session_id']] = $result_v;
+                      
+                     
+                        switch ($result_v['key']) {
+                            case 'In':
+                                $summary['in']++;
+                               
+                                break;
+                            case 'X':
+                                $summary['x']++;
+                                break;
+                            case 'L':
+                                $summary['l']++;
+                                break;
+                            case 'PA':
+                                $summary['pa']++;
+                                break;
+                            case 'H':
+                                $summary['h']++;
+                                break;
+                            case 'F':
+                                $summary['f']++;
+                                break;
+                            case 'A':
+                            case 'O':
+                                $summary['out']++;
+                                break;
+                        }
+                    }
+                }
+
+                  
+                $date_result[$att_date] = $day_result;
+            }
+
+            // Store full data structure for this class
+            $summary['attendence_array'] = $attendence_array;
+            $summary['date_result'] = $date_result;
+
+          
+          
+            $report_data[] = $summary;
+        }
+
+        $data['resultlist'] = $report_data;
+
+        $this->load->view('layout/header', $data);
+        $this->load->view('admin/stuattendence/classwiseattendancereport', $data);
+        $this->load->view('layout/footer', $data);
+    }
+}
+
 
     function monthAttendance($st_month, $no_of_months, $student_id) {
 

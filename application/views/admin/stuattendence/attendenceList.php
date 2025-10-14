@@ -237,7 +237,7 @@
                                                             <?php
                                                         }
                                                         ?>
-                                                        <th><?php echo $this->lang->line('roll_no'); ?></th>
+                                                        <!-- <th><?php echo $this->lang->line('roll_no'); ?></th> -->
                                                         <th><?php echo $this->lang->line('name'); ?></th>
                                                         <th class=""><?php echo $this->lang->line('attendance'); ?></th>
                                                         <th><?php echo $this->lang->line('note'); ?></th>
@@ -272,9 +272,9 @@
                                                                 <?php
                                                             }
                                                             ?>
-                                                            <td>
+                                                            <!-- <td>
                                                                 <?php echo $value['roll_no']; ?>
-                                                            </td>
+                                                            </td> -->
 
                                                             <td>
                                                                 <?php echo $value['firstname'] . " " . $value['lastname']; ?>

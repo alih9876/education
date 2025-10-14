@@ -864,48 +864,213 @@ class Student_model extends MY_Model
         return $query->result_array();
     }
 
-    public function searchByClassSection($class_id = null, $section_id = null)
-    {
+    // public function searchByClassSection($class_id = null, $section_id = null)
+    // {
 
-        $i = 1;
+    //     $i = 1;
 
-        $custom_fields = $this->customfield_model->get_custom_fields('students', 1);
-        $field_var_array = array();
-        if (!empty($custom_fields)) {
-            foreach ($custom_fields as $custom_fields_key => $custom_fields_value) {
-                $tb_counter = "table_custom_" . $i;
-                array_push($field_var_array, 'table_custom_' . $i . '.field_value as ' . $custom_fields_value->name);
-                $this->db->join('custom_field_values as ' . $tb_counter, 'students.id = ' . $tb_counter . '.belong_table_id AND ' . $tb_counter . '.custom_field_id = ' . $custom_fields_value->id, 'left');
-                $i++;
-            }
+    //     $custom_fields = $this->customfield_model->get_custom_fields('students', 1);
+    //     $field_var_array = array();
+    //     if (!empty($custom_fields)) {
+    //         foreach ($custom_fields as $custom_fields_key => $custom_fields_value) {
+    //             $tb_counter = "table_custom_" . $i;
+    //             array_push($field_var_array, 'table_custom_' . $i . '.field_value as ' . $custom_fields_value->name);
+    //             $this->db->join('custom_field_values as ' . $tb_counter, 'students.id = ' . $tb_counter . '.belong_table_id AND ' . $tb_counter . '.custom_field_id = ' . $custom_fields_value->id, 'left');
+    //             $i++;
+    //         }
+    //     }
+
+    //     $field_variable = implode(',', $field_var_array);
+
+    //     $this->db->select('classes.id AS `class_id`,users.name AS `user_name`,users.childs AS `total_students`,users.phone_number AS `user_number`,users.email AS `user_email`,students.family_number,student_session.id as student_session_id,students.id,classes.class,sections.id AS `section_id`,sections.section,students.id,students.admission_no , students.roll_no,students.biometric_id,students.admission_date,students.firstname,  students.lastname,students.image,    students.mobileno, students.email ,students.state ,   students.city , students.pincode ,     students.religion,     students.dob ,students.current_address,    students.permanent_address,IFNULL(students.category_id, 0) as `category_id`,IFNULL(categories.category, "") as `category`,students.adhar_no,students.samagra_id,students.bank_account_no,students.bank_name, students.ifsc_code , students.guardian_name , students.guardian_relation,students.guardian_phone,students.guardian_address,students.is_active ,students.created_at ,students.updated_at,students.father_name,students.app_key,students.parent_app_key,students.rte,students.gender,' . $field_variable)->from('students');
+    //     $this->db->join('student_session', 'student_session.student_id = students.id','left');
+    //     $this->db->join('users', 'users.family_number = students.family_number','left');
+    //     $this->db->join('classes', 'student_session.class_id = classes.id','left');
+    //     $this->db->join('sections', 'sections.id = student_session.section_id','left');
+    //     $this->db->join('categories', 'students.category_id = categories.id', 'left');
+    //     $this->db->where('student_session.session_id', $this->current_session);
+    //     // $this->db->where('students.is_active', "yes");
+    //     if ($class_id != null) {
+    //         $this->db->where('student_session.class_id', $class_id);
+    //     }
+    //     if ($section_id != null) {
+    //         $this->db->where('student_session.section_id', $section_id);
+    //     }
+    
+    //     $this->db->order_by('students.admission_no', 'asc');
+
+    //     $query = $this->db->get();
+
+    //     return $query->result_array();
+    // }
+
+
+
+//     public function searchByClassSection($class_id = null, $section_id = null)
+// {
+//     $i = 1;
+//     $custom_fields = $this->customfield_model->get_custom_fields('students', 1);
+//     $field_var_array = array();
+
+//     if (!empty($custom_fields)) {
+//         foreach ($custom_fields as $custom_fields_key => $custom_fields_value) {
+//             $tb_counter = "table_custom_" . $i;
+//             array_push($field_var_array, $tb_counter . '.field_value as ' . $custom_fields_value->name);
+//             $this->db->join('custom_field_values as ' . $tb_counter, 
+//                 'students.id = ' . $tb_counter . '.belong_table_id 
+//                  AND ' . $tb_counter . '.custom_field_id = ' . $custom_fields_value->id, 
+//                  'left');
+//             $i++;
+//         }
+//     }
+
+//     $field_variable = implode(',', $field_var_array);
+
+//     // 🔹 Add DISTINCT to avoid duplicate student rows
+//     $this->db->select('DISTINCT(students.id), classes.id AS class_id, users.name AS user_name, users.childs AS total_students, users.phone_number AS user_number, users.email AS user_email, 
+//         students.family_number, student_session.id as student_session_id, 
+//         classes.class, sections.id AS section_id, sections.section,
+//         students.admission_no, students.roll_no, students.biometric_id, students.admission_date, 
+//         students.firstname, students.lastname, students.image, students.mobileno, students.email,
+//         students.state, students.city, students.pincode, students.religion, students.dob,
+//         students.current_address, students.permanent_address,
+//         IFNULL(students.category_id, 0) as category_id, IFNULL(categories.category, "") as category,
+//         students.adhar_no, students.samagra_id, students.bank_account_no, students.bank_name, 
+//         students.ifsc_code, students.guardian_name, students.guardian_relation, students.guardian_phone, 
+//         students.guardian_address, students.is_active, students.created_at, students.updated_at, 
+//         students.father_name, students.app_key, students.parent_app_key, students.rte, students.gender'
+//         . (!empty($field_variable) ? ',' . $field_variable : ''))
+//         ->from('students');
+
+//     $this->db->join('student_session', 'student_session.student_id = students.id', 'left');
+//     $this->db->join('users', 'users.family_number = students.family_number', 'left');
+//     $this->db->join('classes', 'student_session.class_id = classes.id', 'left');
+//     $this->db->join('sections', 'sections.id = student_session.section_id', 'left');
+//     $this->db->join('categories', 'students.category_id = categories.id', 'left');
+
+//     $this->db->where('student_session.session_id', $this->current_session);
+//     // $this->db->where('students.is_active', "yes");
+
+//     if ($class_id != null) {
+//         $this->db->where('student_session.class_id', $class_id);
+//     }
+//     if ($section_id != null) {
+//         $this->db->where('student_session.section_id', $section_id);
+//     }
+
+//     $this->db->order_by('students.admission_no', 'asc');
+
+//     $query = $this->db->get();
+
+//     return $query->result_array();
+// }
+
+
+
+public function searchByClassSection($class_id = null, $section_id = null)
+{
+    $i = 1;
+    $custom_fields = $this->customfield_model->get_custom_fields('students', 1);
+    $field_var_array = array();
+
+    if (!empty($custom_fields)) {
+        foreach ($custom_fields as $custom_fields_key => $custom_fields_value) {
+            $tb_counter = "table_custom_" . $i;
+            // Use backticks for alias to prevent SQL error
+            $field_var_array[] = 'MAX(' . $tb_counter . '.field_value) AS `' . $custom_fields_value->name . '`';
+            $this->db->join(
+                'custom_field_values AS ' . $tb_counter,
+                'students.id = ' . $tb_counter . '.belong_table_id 
+                 AND ' . $tb_counter . '.custom_field_id = ' . $custom_fields_value->id,
+                'left'
+            );
+            $i++;
         }
-
-        $field_variable = implode(',', $field_var_array);
-
-        $this->db->select('classes.id AS `class_id`,users.name AS `user_name`,users.childs AS `total_students`,users.phone_number AS `user_number`,users.email AS `user_email`,students.family_number,student_session.id as student_session_id,students.id,classes.class,sections.id AS `section_id`,sections.section,students.id,students.admission_no , students.roll_no,students.biometric_id,students.admission_date,students.firstname,  students.lastname,students.image,    students.mobileno, students.email ,students.state ,   students.city , students.pincode ,     students.religion,     students.dob ,students.current_address,    students.permanent_address,IFNULL(students.category_id, 0) as `category_id`,IFNULL(categories.category, "") as `category`,students.adhar_no,students.samagra_id,students.bank_account_no,students.bank_name, students.ifsc_code , students.guardian_name , students.guardian_relation,students.guardian_phone,students.guardian_address,students.is_active ,students.created_at ,students.updated_at,students.father_name,students.app_key,students.parent_app_key,students.rte,students.gender,' . $field_variable)->from('students');
-        $this->db->join('student_session', 'student_session.student_id = students.id','left');
-        $this->db->join('users', 'users.family_number = students.family_number','left');
-        $this->db->join('classes', 'student_session.class_id = classes.id','left');
-        $this->db->join('sections', 'sections.id = student_session.section_id','left');
-        $this->db->join('categories', 'students.category_id = categories.id', 'left');
-        $this->db->where('student_session.session_id', $this->current_session);
-        // $this->db->where('students.is_active', "yes");
-        if ($class_id != null) {
-            $this->db->where('student_session.class_id', $class_id);
-        }
-        if ($section_id != null) {
-            $this->db->where('student_session.section_id', $section_id);
-        }
-        //$this->db->order_by('students.id');
-        // $this->db->group_by('students.family_number', 'asc');
-        $this->db->order_by('students.admission_no', 'asc');
-
-        $query = $this->db->get();
-
-        return $query->result_array();
     }
 
+    $field_variable = implode(',', $field_var_array);
 
+    $this->db->select("
+        students.id,
+        classes.id AS class_id,
+        users.name AS user_name,
+        users.childs AS total_students,
+        users.phone_number AS user_number,
+        users.email AS user_email,
+        students.family_number,
+        student_session.id AS student_session_id,
+        classes.class,
+        sections.id AS section_id,
+        sections.section,
+        students.admission_no,
+        students.roll_no,
+        students.biometric_id,
+        students.admission_date,
+        students.firstname,
+        students.lastname,
+        students.image,
+        students.mobileno,
+        students.email,
+        students.state,
+        students.city,
+        students.pincode,
+        students.religion,
+        students.dob,
+        students.current_address,
+        students.permanent_address,
+        IFNULL(students.category_id, 0) AS category_id,
+        IFNULL(categories.category, '') AS category,
+        students.adhar_no,
+        students.samagra_id,
+        students.bank_account_no,
+        students.bank_name,
+        students.ifsc_code,
+        students.guardian_name,
+        students.guardian_relation,
+        students.guardian_phone,
+        students.guardian_address,
+        students.is_active,
+        students.created_at,
+        students.updated_at,
+        students.father_name,
+        students.app_key,
+        students.parent_app_key,
+        students.rte,
+        students.gender
+        " . (!empty($field_variable) ? ',' . $field_variable : '') . "
+    ", false);
+
+    $this->db->from('students');
+    $this->db->join('student_session', 'student_session.student_id = students.id', 'left');
+    $this->db->join('users', 'users.family_number = students.family_number', 'left');
+    $this->db->join('classes', 'student_session.class_id = classes.id', 'left');
+    $this->db->join('sections', 'sections.id = student_session.section_id', 'left');
+    $this->db->join('categories', 'students.category_id = categories.id', 'left');
+
+    $this->db->where('student_session.session_id', $this->current_session);
+
+    if ($class_id != null) {
+        $this->db->where('student_session.class_id', $class_id);
+    }
+    if ($section_id != null) {
+        $this->db->where('student_session.section_id', $section_id);
+    }
+
+    // ✅ Fix duplicate issue completely
+    $this->db->group_by('students.id');
+    $this->db->order_by('students.admission_no', 'asc');
+
+    $query = $this->db->get();
+
+    // If query failed, print the last error to debug
+    if (!$query) {
+        $error = $this->db->error();
+        log_message('error', 'DB Error: ' . print_r($error, true));
+        return [];
+    }
+
+    return $query->result_array();
+}
 
 
   public function searchStudentByClassSection($class_id = null, $section_id = null)
@@ -2934,6 +3099,14 @@ class Student_model extends MY_Model
         return $query->result_array();
     }
 
+
+public function getAllStudents()
+{
+    $this->db->select('*');
+    $this->db->from('students');
+    $this->db->where('is_active', 'yes'); // optional
+    return $this->db->get()->result_array();
+}
 
     public function checkAlreadyProgressExists($student_id, $teacher_id,$month_year)
     {
